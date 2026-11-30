@@ -39,6 +39,8 @@ wrangler.jsonc       Cloudflare's configuration: serve dist/ as static assets
   page says so. If that changes, change `public/_headers` and the privacy page in the same commit.
 - **The pages work without JavaScript.** `site.js` only adds the copy buttons and opens tonight's
   advent door. Myths and advent doors are `<details>` elements.
+- **Folders are served by `_redirects`.** Cloudflare's own handling of `.html` names is off, so the
+  builder writes a rewrite for every `index.html`; without it the site's own address is a 404.
 - **Links are relative**, with `.html` names, so the site works from a folder as well as a server.
   `Page::root()` gives the way back to the top. The 404 page alone links from `/`, because it is served
   at any address.
