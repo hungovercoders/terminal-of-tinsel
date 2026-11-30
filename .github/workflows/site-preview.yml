@@ -1,0 +1,108 @@
+name: Website preview
+
+# Builds the website for a pull request and puts it on Cloudflare as a
+# Preview named pr-<number>, then leaves the address in a comment on the pull
+# request. The Preview is deleted when the pull request closes. Production
+# is deployed by site.yml, from main only.
+#
+# Previews are served on workers.dev (preview_urls in wrangler.jsonc), which
+# Cloudflare marks noindex. It uses the same two organisation secrets as
+# site.yml.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: website-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  # wrangler would otherwise report anonymous usage to Cloudflare.
+  WRANGLER_SEND_METRICS: "false"
+  PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+  PR_NUMBER: ${{ github.event.pull_request.number }}
+
+jobs:
+  preview:
+    name: Build and preview
+    # Pull requests from forks and from dependabot are given no secrets.
+    if: >-
+      github.event.action != 'closed'
+      && github.event.pull_request.head.repo.full_name == 'hungovercoders/terminal-of-tinsel'
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build the site
+        run: cargo run --locked --release -p tinsel-site -- --out dist
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Create or update the Preview
+        id: preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+          npx wrangler preview --name "$PREVIEW_NAME" --json | tee preview.json
+          # Empty when the Worker has no Preview host yet: see docs/website.md.
+          url="$(jq -r '.preview.urls[0] // empty' preview.json)"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Check the Preview answers
+        if: steps.preview.outputs.url != ''
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+        run: curl --fail --show-error --silent --retry 5 --retry-all-errors --output /dev/null "$PREVIEW_URL/"
+      - name: Leave the address on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- website-preview -->'
+          if [ -n "$PREVIEW_URL" ]; then
+            body="$(printf '%s\n**Website preview:** %s\n\nBuilt from %s. It is deleted when this pull request closes.' "$marker" "$PREVIEW_URL" "$COMMIT")"
+          else
+            body="$(printf '%s\n**Website preview:** built, but Cloudflare gave it no address. Preview URLs are switched on by the next deploy of `main`; see "Previews" in docs/website.md.' "$marker")"
+          fi
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
+          # One comment, updated on every push.
+          id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
+            --jq "map(select(.body | startswith(\"$marker\"))) | .[0].id // empty" | head -n 1)"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -f body="$body" > /dev/null
+          fi
+
+  cleanup:
+    name: Delete the preview
+    if: >-
+      github.event.action == 'closed'
+      && github.event.pull_request.head.repo.full_name == 'hungovercoders/terminal-of-tinsel'
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Delete the Preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # A pull request that never had a Preview has nothing to delete.
+        run: npx wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation || echo "::notice::No Preview called $PREVIEW_NAME to delete."
