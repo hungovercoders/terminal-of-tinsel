@@ -55,7 +55,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -o pipefail
-          npx wrangler preview --name "$PREVIEW_NAME" --json | tee preview.json
+          npx wrangler preview --name "$PREVIEW_NAME" --json | tee preview.log
+          # wrangler prints its progress ahead of the JSON.
+          sed -n '/^{/,$p' preview.log > preview.json
           # Empty when the Worker has no Preview host yet: see docs/website.md.
           url="$(jq -r '.preview.urls[0] // empty' preview.json)"
           echo "url=$url" >> "$GITHUB_OUTPUT"
