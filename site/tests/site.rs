@@ -236,6 +236,22 @@ fn the_engraving_palette_outranks_a_creature_colours() {
 }
 
 #[test]
+fn every_folder_serves_its_index() {
+    // Without these the site's own address is a 404.
+    let rewrites = fs::read_to_string(built("rewrites").join("_redirects")).unwrap();
+    for line in [
+        "/ /index.html 200",
+        "/creatures/ /creatures/index.html 200",
+        "/night-school/ /night-school/index.html 200",
+    ] {
+        assert!(
+            rewrites.lines().any(|l| l == line),
+            "_redirects is missing {line:?}:\n{rewrites}"
+        );
+    }
+}
+
+#[test]
 fn text_from_the_data_is_escaped() {
     assert_eq!(
         tinsel_site::esc("<b>\"Tom & Jerry's\"</b>"),

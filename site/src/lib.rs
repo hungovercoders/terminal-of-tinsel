@@ -98,6 +98,7 @@ pub fn build(cfg: &Config) -> io::Result<usize> {
     // The README's recordings, for the home page.
     copy_dir(&manifest("../docs/assets"), &cfg.out.join("assets"))?;
     fs::copy(manifest("../public/_headers"), cfg.out.join("_headers"))?;
+    write(&cfg.out.join("_redirects"), &index_rewrites(&pages))?;
     write(&cfg.out.join("sitemap.xml"), &sitemap(&pages, &base))?;
     write(&cfg.out.join("robots.txt"), &robots(&base))?;
     write(
@@ -158,6 +159,18 @@ pub fn themes_css(creatures: &[Creature]) -> String {
         ));
     }
     css
+}
+
+/// Cloudflare's `_redirects` file, serving each folder's `index.html` at the
+/// folder's own address. `wrangler.jsonc` turns off Cloudflare's own
+/// handling of `.html` names, which would otherwise redirect every page to
+/// an address without one, so without this `/` itself is not found.
+pub fn index_rewrites(pages: &[Page]) -> String {
+    pages
+        .iter()
+        .filter_map(|page| page.path.strip_suffix("index.html"))
+        .map(|dir| format!("/{dir} /{dir}index.html 200\n"))
+        .collect()
 }
 
 /// Whether a page belongs in the sitemap and llms.txt.

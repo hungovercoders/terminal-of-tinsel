@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The website's own address, and each folder's, showed the 404 page: the builder now writes the
+  rewrites that serve `index.html` there.
+
 ### Changed
 
 - **Every portrait is redrawn** in the style of Terminal of Terror's: bold pictures stamped out of the
