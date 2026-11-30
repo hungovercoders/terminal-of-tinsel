@@ -73,7 +73,7 @@ pub fn shell(page: &Page, base: &str) -> String {
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{FAVICON}">
 <link rel="preload" href="{root}static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{root}static/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}static/fonts/mountains-of-christmas-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}static/fonts/fonts.css">
 <link rel="stylesheet" href="{root}static/style.css">
 <link rel="stylesheet" href="{root}static/themes.css">

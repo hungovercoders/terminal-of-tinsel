@@ -1,6 +1,7 @@
 /* Terminal of Tinsel: a Christmas annual from a television station.
-   Fir-dark paper, cream ink, antique gold and cranberry. Fraunces sets the
-   headings, Inter the reading text and JetBrains Mono the terminal. Each
+   Fir-dark paper, cream ink, antique gold and cranberry. Mountains of
+   Christmas letters the titles by hand, Fraunces sets the other headings,
+   Inter the reading text and JetBrains Mono the terminal. Each
    creature's colours come from themes.css, which the site builder writes. */
 
 :root {
@@ -22,6 +23,7 @@
   --primary: var(--gold);
   --accent: var(--green);
 
+  --title: "Mountains of Christmas", "Fraunces", Georgia, serif;
   --display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
@@ -133,13 +135,12 @@ a:hover { color: var(--gold-soft); }
   text-decoration: none;
 }
 .brand-name {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
-  font-variation-settings: "opsz" 40;
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1;
 }
-.brand-name em { font-style: italic; color: var(--gold); }
+.brand-name em { font-style: normal; color: #FF6B76; }
 
 .onair {
   display: inline-flex;
@@ -237,8 +238,11 @@ h1, h2, h3 {
 }
 h1 {
   margin: 0.15em 0 0.35em;
-  font-size: var(--step-3);
-  font-variation-settings: "opsz" 144;
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: calc(var(--step-3) * 1.15);
+  letter-spacing: 0;
+  line-height: 1.05;
   color: var(--primary);
 }
 h2 {
@@ -286,19 +290,12 @@ strong { font-weight: 600; }
   .hero { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
 }
 .hero h1 {
-  margin: 0 0 0.3em;
-  font-size: var(--step-4);
-  font-weight: 500;
+  margin: 0 0 0.25em;
+  font-size: calc(var(--step-4) * 1.12);
   line-height: 0.95;
-  letter-spacing: -0.035em;
   color: var(--text);
 }
-.hero h1 em {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold);
-  font-variation-settings: "opsz" 144;
-}
+.hero h1 em { font-style: normal; color: #FF6B76; }
 .tagline {
   max-width: 30rem;
   margin: 0 0 1.6rem;
@@ -593,7 +590,7 @@ code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none
 /* ---- A creature's page ---- */
 
 .creature > header { margin-bottom: 2.5rem; }
-.creature h1 { font-size: var(--step-4); font-weight: 500; line-height: 0.98; letter-spacing: -0.03em; }
+.creature h1 { font-size: var(--step-4); line-height: 1; }
 .creature h1 span { font-size: 0.7em; }
 .creature h2 { margin-top: 3.2rem; color: var(--primary); font-size: var(--step-2); }
 .creature section > p, .creature section > ul { max-width: var(--measure); }
@@ -767,7 +764,7 @@ body.engraving, .card.engraving { --primary: #D9B98A; --accent: #B89B74; }
 /* ---- Night School lessons, rendered from Markdown ---- */
 
 .lesson { max-width: 46rem; }
-.lesson h1 { font-size: var(--step-3); color: var(--text); }
+.lesson h1 { color: var(--text); }
 .lesson h2 { margin-top: 3rem; padding-top: 1.8rem; border-top: 1px solid var(--line-soft); color: var(--gold); }
 .lesson h3 { color: var(--text); }
 .lesson pre {

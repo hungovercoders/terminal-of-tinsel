@@ -1,6 +1,15 @@
-/* Self-hosted variable fonts, each under the SIL Open Font License (see the
-   OFL-*.txt files beside this one). The files come from the
-   @fontsource-variable packages. */
+/* Self-hosted fonts, with their licences beside this file: Fraunces, Inter
+   and JetBrains Mono are variable fonts under the SIL Open Font License
+   (OFL-*.txt), from the @fontsource-variable packages; Mountains of Christmas
+   is under the Apache License 2.0 (Apache-*.txt), from @fontsource. */
+
+@font-face {
+  font-family: "Mountains of Christmas";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("mountains-of-christmas-latin-700-normal.woff2") format("woff2");
+}
 
 @font-face {
   font-family: "Fraunces";
