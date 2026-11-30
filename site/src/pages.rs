@@ -43,21 +43,26 @@ fn list(items: &[String]) -> String {
     format!("<ul>{items}</ul>")
 }
 
-const INSTALL: [(&str, &str); 4] = [
+/// Ways to install: a short name for the tab, who it is for, and the command.
+const INSTALL: [(&str, &str, &str); 4] = [
     (
-        "With Homebrew, on macOS or Linux",
+        "Homebrew",
+        "On macOS or Linux, with Homebrew.",
         "brew install hungovercoders/tap/terminal-of-tinsel",
     ),
     (
-        "With the install script, on macOS or Linux",
+        "Install script",
+        "On macOS or Linux, with the install script.",
         "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/hungovercoders/terminal-of-tinsel/releases/latest/download/terminal-of-tinsel-installer.sh | sh",
     ),
     (
-        "On Windows, in PowerShell",
+        "Windows",
+        "On Windows, in PowerShell.",
         "powershell -ExecutionPolicy Bypass -c \"irm https://github.com/hungovercoders/terminal-of-tinsel/releases/latest/download/terminal-of-tinsel-installer.ps1 | iex\"",
     ),
     (
-        "With Rust 1.88 or newer, from source",
+        "From source",
+        "With Rust 1.88 or newer.",
         "cargo install --locked --git https://github.com/hungovercoders/terminal-of-tinsel",
     ),
 ];
@@ -126,15 +131,34 @@ const PROGRAMMES: [(&str, &str, &str, &str); 8] = [
 
 pub fn home(vault: &Vault) -> Page {
     let greeting = host::greeting(&mut Rng::new(25));
-    let install: String = INSTALL
+    // Radio buttons make the tabs, so they work without a script.
+    let tabs: String = INSTALL
         .iter()
-        .map(|(how, command)| format!("<h3>{}</h3>{}", esc(how), code(command)))
+        .enumerate()
+        .map(|(i, (name, _, _))| {
+            format!(
+                "<input type=\"radio\" name=\"install\" id=\"install-{i}\"{}><label for=\"install-{i}\">{}</label>",
+                if i == 0 { " checked" } else { "" },
+                esc(name)
+            )
+        })
         .collect();
+    let panels: String = INSTALL
+        .iter()
+        .map(|(_, who, command)| {
+            format!(
+                "<div class=\"tab-panel\">{}<p>{}</p></div>",
+                code(command),
+                esc(who)
+            )
+        })
+        .collect();
+    let install = format!("<div class=\"tabs\">{tabs}{panels}</div>");
     let programmes: String = PROGRAMMES
         .iter()
         .map(|(emoji, title, command, text)| {
             format!(
-                "<li class=\"programme\"><h3><span class=\"icon\" aria-hidden=\"true\">{emoji}</span> {}</h3><p>{}</p><p class=\"run\"><code>terminal-of-tinsel {}</code></p></li>",
+                "<li class=\"programme\"><span class=\"icon\" aria-hidden=\"true\">{emoji}</span><h3>{}</h3><p>{}</p><p class=\"run\"><code>terminal-of-tinsel {}</code></p></li>",
                 esc(title),
                 esc(text),
                 esc(command)
@@ -166,64 +190,93 @@ pub fn home(vault: &Vault) -> Page {
         .collect();
     let body = format!(
         r##"<section class="hero">
-  <p class="star" aria-hidden="true">★</p>
-  <p class="kicker">{channel} · The Midwinter Special</p>
-  <h1>Terminal of Tinsel</h1>
-  <p class="tagline">The creatures of Christmas folklore, live in your terminal.</p>
-  <p class="host-line">📺 <em>"{greeting}"</em></p>
-  <p class="cta-row"><a class="btn" href="#install">Unwrap it</a> <a class="btn ghost" href="creatures/index.html">Meet the {count} guests</a></p>
+  <div class="hero-copy">
+    <p class="kicker">{channel} · The Midwinter Special</p>
+    <h1>Terminal of <em>Tinsel</em></h1>
+    <p class="tagline">The creatures of Christmas folklore, live in your terminal.</p>
+    <p class="host-line"><em>"{greeting}"</em><span class="by">{host}, your host</span></p>
+    <p class="cta-row"><a class="btn" href="#install">Unwrap it</a> <a class="btn ghost" href="creatures/index.html">Meet the {count} guests</a></p>
+  </div>
+  <figure class="screen tv">
+    <img src="assets/hero.gif" width="1148" height="848" alt="A recording of the program: Channel 25 tunes in through falling snow, then the explorer pages through Krampus, the Yule Cat and the Tomte, searches for porridge and signs off.">
+    <figcaption><span><span class="tv-dot"></span>On air</span><span>{channel} · from the top of the tree</span></figcaption>
+  </figure>
 </section>
 
-<figure class="screen tv">
-  <img src="assets/hero.gif" width="1148" height="848" alt="A recording of the program: Channel 25 tunes in through falling snow, then the explorer pages through Krampus, the Yule Cat and the Tomte, searches for porridge and signs off.">
-  <figcaption><span class="tv-dot"></span>{channel} · live from the top of the tree</figcaption>
-</figure>
-
-<section class="prose">
-  <p>St Nicholas has grim companions. Iceland has a cat that eats anyone without new clothes, and thirteen lads who come down from the mountains one by one. In Wales a horse's skull knocks at the door and wants a rhyme. Terminal of Tinsel tells their real stories, with what the folklore says and what it doesn't, presented by your host, {host}.</p>
-  <p>It is the Christmas sister of <a href="https://github.com/hungovercoders/terminal-of-terror">Terminal of Terror</a>. Terror is written in Go and Tinsel in Rust, to see how the two compare.</p>
+<section aria-label="In numbers">
+  <ul class="figures">
+    <li><b>{count}</b><span>creatures of Christmas folklore</span></li>
+    <li><b>{packs}</b><span>packs, and room for your own</span></li>
+    <li><b>24</b><span>advent doors to open</span></li>
+    <li><b>3</b><span>games to play by the fire</span></li>
+  </ul>
 </section>
 
-<section id="install" class="prose">
-  <h2>Unwrap it</h2>
-  {install}
+<section class="intro">
+  <p class="lead">St Nicholas has grim companions. Iceland has a cat that eats anyone without <em>new clothes</em>. In Wales a horse's skull knocks at the door and wants a rhyme.</p>
+  <div>
+    <p>Terminal of Tinsel tells their real stories, with what the folklore says and what it doesn't: thirteen lads who come down from the mountains one by one, a log that is fed all December, and the spirits of <cite>A Christmas Carol</cite>. Your host is {host}.</p>
+    <p>It is the Christmas sister of <a href="https://github.com/hungovercoders/terminal-of-terror">Terminal of Terror</a>. Terror is written in Go and Tinsel in Rust, to see how the two compare.</p>
+  </div>
 </section>
 
-<section class="prose">
-  <h2>Your first night</h2>
-  {first_night}
-  <p>Add <code>terminal-of-tinsel random --daily</code> to your shell's startup file and every new terminal opens with the Fact of the Night. From 1 to 24 December it is about the guest behind that night's <a href="advent.html">advent door</a>.</p>
+<section id="install" class="split">
+  <div>
+    <p class="eyebrow">Step one</p>
+    <h2>Unwrap it</h2>
+    {install}
+  </div>
+  <div>
+    <p class="eyebrow">Step two</p>
+    <h2>Your first night</h2>
+    {first_night}
+    <p class="small">Add <code>terminal-of-tinsel random --daily</code> to your shell's startup file and every new terminal opens with the Fact of the Night. From 1 to 24 December it is about the guest behind that night's <a href="advent.html">advent door</a>.</p>
+  </div>
 </section>
 
 <section>
-  <h2>What's on</h2>
+  <div class="section-head">
+    <p class="eyebrow">The schedule</p>
+    <h2>What's on</h2>
+    <p>An explorer, three games, a stocking to fill and a ritual for every night of the season.</p>
+  </div>
   <ul class="programmes">{programmes}</ul>
 </section>
 
 <section>
-  <h2>Tonight's guests</h2>
+  <div class="section-head">
+    <p class="eyebrow">The green room</p>
+    <h2>Tonight's guests</h2>
+    <p>Two from each pack. Every guest has a legend, a portrait, powers, weaknesses and a few myths to sort from the facts.</p>
+  </div>
   <ul class="cards">{guests}</ul>
   <p class="cta-row"><a class="btn ghost" href="creatures/index.html">See the whole roster</a></p>
 </section>
 
-<section class="prose">
-  <h2>Night School</h2>
-  <p>Want to know how the picture gets made? <a href="night-school/index.html">Auntie Aerial's Night School</a> is a free course that teaches Rust by building this program from an empty folder, one lesson for each night of advent.</p>
+<section class="band">
+  <div>
+    <p class="eyebrow">Night School</p>
+    <h2>Want to know how the picture gets made?</h2>
+    <p>Auntie Aerial's Night School is a free course that teaches Rust by building this program from an empty folder, one lesson for each night of advent.</p>
+  </div>
+  <p class="cta-row"><a class="btn" href="night-school/index.html">Open the programme</a></p>
 </section>
 
 <section class="prose">
+  <p class="eyebrow">For reference</p>
   <h2>Every command</h2>
   <table class="commands">
     <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
     <tbody>{commands}</tbody>
   </table>
-  <p>Every command takes <code>--json</code> for scripts, and <code>--no-color</code> for plain output with no colour, no emoji and ASCII borders.</p>
+  <p class="small">Every command takes <code>--json</code> for scripts, and <code>--no-color</code> for plain output with no colour, no emoji and ASCII borders.</p>
 </section>
 "##,
         channel = host::CHANNEL,
         host = host::NAME,
         greeting = esc(greeting),
         count = vault.creatures.len(),
+        packs = vault.packs.len(),
         first_night = code(FIRST_NIGHT),
     );
     Page {
@@ -245,7 +298,7 @@ pub fn roster(vault: &Vault) -> Page {
             let engraving = is_engraving(Some(pack));
             let cards: String = creatures.iter().map(|c| card(c, "../", engraving)).collect();
             format!(
-                "<section><h2>{}</h2><p class=\"pack-text\">{}</p><ul class=\"cards\">{cards}</ul></section>",
+                "<section class=\"pack\"><h2>{}</h2><p class=\"pack-text\">{}</p><ul class=\"cards\">{cards}</ul></section>",
                 esc(&pack.name),
                 esc(&pack.description)
             )
@@ -318,7 +371,7 @@ pub fn creature(vault: &Vault, index: usize) -> Page {
         ));
     }
     sections.push(format!(
-        "<p class=\"host-line\">📺 <em>\"{}\"</em></p>",
+        "<p class=\"host-line\"><em>\"{}\"</em><span class=\"by\">Auntie Aerial, introducing tonight's guest</span></p>",
         esc(&host::intro(c))
     ));
     sections.push(format!(
@@ -504,7 +557,7 @@ pub fn privacy() -> Page {
         r##"<article class="prose">
   <p class="kicker">{channel} · The small print</p>
   <h1>Privacy</h1>
-  <p class="host-line">📺 <em>"I can see a great deal from the top of the tree. You are not part of it."</em></p>
+  <p class="host-line"><em>"I can see a great deal from the top of the tree. You are not part of it."</em><span class="by">Auntie Aerial</span></p>
 
   <h2>What this site collects</h2>
   <p>Nothing of its own. There are no accounts, no forms, no cookies and no analytics or tracking scripts. The site is a set of static pages whose only script is its own <code>site.js</code>, which adds the copy buttons and opens tonight's advent door. Its <a href="{REPO}/blob/main/public/_headers">Content-Security-Policy</a> allows scripts and styles from this site alone and none inline.</p>
@@ -545,7 +598,7 @@ pub fn not_found() -> Page {
         r##"<article class="prose">
   <p class="kicker">{channel} · Lost in the snow</p>
   <h1>Nothing behind this door</h1>
-  <p class="host-line">📺 <em>"We seem to have lost the picture. It'll be the tinsel on the aerial again."</em></p>
+  <p class="host-line"><em>"We seem to have lost the picture. It'll be the tinsel on the aerial again."</em><span class="by">Auntie Aerial</span></p>
   <p class="cta-row"><a class="btn" href="/index.html">Back to {channel}</a> <a class="btn ghost" href="/creatures/index.html">The Roster</a></p>
 </article>
 "##,

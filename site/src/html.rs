@@ -72,8 +72,8 @@ pub fn shell(page: &Page, base: &str) -> String {
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{FAVICON}">
-<link rel="preload" href="{root}static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{root}static/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}static/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}static/fonts/fonts.css">
 <link rel="stylesheet" href="{root}static/style.css">
 <link rel="stylesheet" href="{root}static/themes.css">
@@ -82,7 +82,7 @@ pub fn shell(page: &Page, base: &str) -> String {
 <div class="snow" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
-  <a class="brand" href="{root}index.html"><span class="onair"><span class="dot"></span>ON AIR</span><span class="brand-name">{NAME}</span></a>
+  <a class="brand" href="{root}index.html"><span class="onair"><span class="dot"></span>ON AIR</span><span class="brand-name">Terminal of <em>Tinsel</em></span></a>
   <nav class="topnav" aria-label="Site">
     <a href="{root}index.html"{home}>Tonight</a>
     <a href="{root}creatures/index.html"{creatures}>The Roster</a>
@@ -97,8 +97,15 @@ pub fn shell(page: &Page, base: &str) -> String {
 </main>
 <div class="treeline" aria-hidden="true"></div>
 <footer class="signoff">
-  <p class="host-line">📺 <em>"{sign_off}"</em></p>
-  <p class="small">{NAME} is free software, dedicated to the public domain under CC0. <a href="{REPO}">Source on GitHub</a> · <a href="{REPO}/releases/latest">Releases</a> · <a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute a creature</a> · <a href="{root}privacy.html">Privacy</a><br>No cookies, no tracking scripts, no per-request logs.<br>{host} and {channel} are fictional. The creatures are folklore, and the quotations are from books long out of copyright.</p>
+  <p class="host-line"><em>"{sign_off}"</em><span class="by">{host}, {channel}</span></p>
+  <ul class="foot-nav">
+    <li><a href="{REPO}">Source on GitHub</a></li>
+    <li><a href="{REPO}/releases/latest">Releases</a></li>
+    <li><a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute a creature</a></li>
+    <li><a href="{root}night-school/index.html">Night School</a></li>
+    <li><a href="{root}privacy.html">Privacy</a></li>
+  </ul>
+  <p class="small">{NAME} is free software, dedicated to the public domain under CC0. No cookies, no tracking scripts, no per-request logs. {host} and {channel} are fictional. The creatures are folklore, and the quotations are from books long out of copyright.</p>
 </footer>
 <script src="{root}static/site.js" defer></script>
 </body>

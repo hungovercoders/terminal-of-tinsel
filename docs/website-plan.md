@@ -12,7 +12,7 @@ deployed. [website.md](website.md) says how to change it.
 | [x] | course pages rendered from `course/` | `site/src/course.rs` renders each lesson with pulldown-cmark into `night-school/`; no code highlighter, so nothing is loaded from another site |
 | [x] | `sitemap.xml`, `robots.txt`, `llms.txt` generated | the same |
 | [x] | no inline styles or scripts; CSP in `public/_headers`; per-monster colours as generated CSS classes | the same, and stricter: nothing is loaded from another site |
-| [x] | self-hosted fonts with their licences | Playfair Display, IBM Plex Sans and IBM Plex Mono, with their OFL texts |
+| [x] | self-hosted fonts with their licences | Fraunces, Inter and JetBrains Mono, as variable fonts, with their OFL texts |
 | [x] | README install, games and rituals copy repeated on the landing page | the same; the command table is generated from clap |
 | [ ] | hero GIF and screenshots from `docs/assets`; a social card | the hero GIF is on the home page and `docs/assets/` is copied to the site; there is no social card yet, so pages carry no `og:image` |
 | [x] | `go test ./site` builds the site and checks every internal link | `cargo test -p tinsel-site`: links, the CSP, colour contrast, the sitemap and llms.txt |
