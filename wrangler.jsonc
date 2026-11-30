@@ -13,8 +13,12 @@
     "html_handling": "none",
     "not_found_handling": "404-page"
   },
-  // Add the custom domain here once one is agreed, as Terminal of Terror does:
-  // "routes": [{ "pattern": "example.com", "custom_domain": true }],
+  // The site's address. Cloudflare creates the DNS record and certificate
+  // for a custom domain on the first deploy; the zone must be on the same
+  // account. BASE_URL in site/src/lib.rs has to match.
+  "routes": [{ "pattern": "terminaloftinsel.com", "custom_domain": true }],
+  // Served on the custom domain only, with no workers.dev address beside it.
+  "workers_dev": false,
   // Workers Logs stay off: the Worker only serves the built site, and off
   // means Cloudflare keeps no per-request records that the maintainers can
   // read. The privacy page and the footer say so.

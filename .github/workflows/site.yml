@@ -1,12 +1,11 @@
 name: Website
 
 # Builds the website from the repository and deploys it to Cloudflare as
-# static assets. It does nothing until the repository has:
-#   - a variable SITE_URL, the address the site is served from
-#     (for example https://example.com/), and
-#   - secrets CLOUDFLARE_API_TOKEN (permission: Workers Scripts, Edit) and
-#     CLOUDFLARE_ACCOUNT_ID.
-# docs/website.md says how to set them.
+# static assets, served at https://terminaloftinsel.com (the route is in
+# wrangler.jsonc, the address pages are built for is BASE_URL in
+# site/src/lib.rs). It needs two secrets, set for the organisation:
+# CLOUDFLARE_API_TOKEN (permission: Workers Scripts, Edit, and for the first
+# deploy Workers Routes, Edit on the zone) and CLOUDFLARE_ACCOUNT_ID.
 
 on:
   push:
@@ -28,16 +27,15 @@ env:
 jobs:
   deploy:
     name: Build and deploy
-    if: vars.SITE_URL != ''
+    # Forks have neither the secrets nor the domain.
+    if: github.repository == 'hungovercoders/terminal-of-tinsel'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build the site
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-        run: cargo run --locked --release -p tinsel-site -- --out dist --base-url "$SITE_URL"
+        run: cargo run --locked --release -p tinsel-site -- --out dist
       - uses: actions/setup-node@v5
         with:
           node-version: 22

@@ -16,15 +16,15 @@ deployed. [website.md](website.md) says how to change it.
 | [x] | README install, games and rituals copy repeated on the landing page | the same; the command table is generated from clap |
 | [ ] | hero GIF and screenshots from `docs/assets`; a social card | the hero GIF is on the home page and `docs/assets/` is copied to the site; there is no social card yet, so pages carry no `og:image` |
 | [x] | `go test ./site` builds the site and checks every internal link | `cargo test -p tinsel-site`: links, the CSP, colour contrast, the sitemap and llms.txt |
-| [ ] | `wrangler.jsonc`, Workers Builds deploys `main` | `.github/workflows/site.yml` builds in GitHub Actions and deploys with wrangler; it is skipped until the `SITE_URL` variable and the two Cloudflare secrets are set, and has never run |
+| [x] | `wrangler.jsonc`, Workers Builds deploys `main` | `.github/workflows/site.yml` builds in GitHub Actions and deploys with wrangler to `terminaloftinsel.com` on every push to `main` |
 | [ ] | slopstopper profile `ui`: smoke, e2e, accessibility, SEO, links, web vitals, DAST | switch the profile and set the production URL once the site is live |
 | [x] | a doc on changing the website | [website.md](website.md) |
 
-## Before it goes live
+## Still to do
 
-- **The address.** `BASE_URL` in `site/src/lib.rs` is `https://terminaloftinsel.com/`, by analogy with
-  Terror's. It is a placeholder until a domain is agreed: the canonical links, the sitemap and llms.txt
-  are built from it. Change the constant, or pass `--base-url`.
-- **The custom domain** goes in `wrangler.jsonc` as a route.
+- **Check the first deploy**: that the domain attached, the pages load and the headers in
+  `public/_headers` are served.
 - **The privacy page** says per-request logs are off and nothing is loaded from other sites. Both are
-  true of the configuration in the repository; check them again against the Cloudflare project.
+  true of the configuration in the repository; check them against the Cloudflare project.
+- **A social card**, so pages can carry an `og:image`.
+- **slopstopper's `ui` profile**, now that there is an address for its checks.
