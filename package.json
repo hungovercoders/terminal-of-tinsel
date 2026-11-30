@@ -1,12 +1,18 @@
 {
   "name": "terminal-of-tinsel",
   "private": true,
+  "description": "Tooling: slopstopper's checks, the demo recorder (docs/demos) and the website's deploy",
+  "scripts": {
+    "build": "cargo run --locked --release -p tinsel-site -- --out dist --base-url \"${SITE_BASE_URL:-https://terminaloftinsel.com/}\""
+  },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.40.0",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/addon-unicode-graphemes": "^0.4.0",
     "@xterm/xterm": "^6.0.0",
     "markdownlint-cli": "^0.47.0",
     "wrangler": "^4.166.0"
-  },
-  "description": "Tooling: slopstopper's checks, the demo recorder (docs/demos) and the website's deploy"
+  }
 }
