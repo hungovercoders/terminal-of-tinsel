@@ -48,7 +48,7 @@ wrangler.jsonc       Cloudflare's configuration: serve dist/ as static assets
   aligned columns would need an inline style, so lessons don't align columns.
 - **Fonts** are self-hosted, from the `@fontsource` packages: Mountains of Christmas for titles
   (Apache 2.0), and the variable fonts Fraunces for other headings, Inter for text and JetBrains Mono
-  for the terminal (OFL), each with its OFL text beside it. A new
+  for the terminal (OFL), each with its licence beside it. A new
   font needs its licence file and an entry in `static/fonts/fonts.css`.
 - The house rules still hold: British English, no em dashes, and no copyrighted characters or quotes.
 
