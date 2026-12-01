@@ -54,26 +54,27 @@
     }
   }
 
-  // The recording starts once the page has finished loading, so its download
-  // never holds up the first paint. Until then, and for anyone who has asked
-  // for less motion, it is a still with controls to start it.
+  // The recording starts a moment after the page has loaded, so its download
+  // never holds up the first paint. It shows no controls unless it needs
+  // them: for anyone who has asked for less motion, and where the browser
+  // won't play it unasked.
   function playRecording() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelectorAll(".tv video").forEach(function (video) {
+      if (still) {
+        video.controls = true;
+        return;
+      }
       var start = function () {
-        video.controls = false;
         var playing = video.play();
         if (playing && playing.catch) {
           playing.catch(function () {
-            // The browser won't play it unasked: leave the controls.
             video.controls = true;
           });
         }
       };
-      // A moment after the load, not at it: on a quick connection the still
-      // has not been painted yet when the load event fires.
+      // Not at the load itself: on a quick connection the still has not been
+      // painted yet when that event fires.
       var soon = function () {
         setTimeout(start, 1500);
       };

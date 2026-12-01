@@ -198,8 +198,8 @@ pub fn home(vault: &Vault) -> Page {
     <p class="cta-row"><a class="btn" href="#install">Unwrap it</a> <a class="btn ghost" href="creatures/index.html">Meet the {count} guests</a></p>
   </div>
   <figure class="screen tv">
-    <video src="static/hero.mp4" poster="static/hero-poster.webp" width="960" height="710" controls muted loop playsinline preload="none" aria-label="A recording of the program: Channel 25 tunes in through falling snow, then the explorer pages through Krampus, the Yule Cat and the Tomte, searches for porridge and signs off."></video>
-    <figcaption><span><span class="tv-dot"></span>On air</span><span>{channel} · from the top of the tree</span></figcaption>
+    <video src="static/hero.mp4" poster="static/hero-poster.webp" width="960" height="710" muted loop playsinline preload="none" aria-label="A recording of the program: Channel 25 tunes in through falling snow, then the explorer pages through Krampus, the Yule Cat and the Tomte, searches for porridge and signs off."></video>
+    <figcaption><span><span class="tv-dot"></span>Now showing</span><span>The explorer, from the top of the tree</span></figcaption>
   </figure>
 </section>
 
