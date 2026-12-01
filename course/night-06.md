@@ -384,7 +384,7 @@ Add a method to `Vault` that finds a creature by its exact id:
 pub fn get(&self, id: &str) -> Option<&Creature>
 ```
 
-Hint: iterators have a `find` method that takes a closure and returns an `Option`. The finished one is a single line in [`src/creatures.rs`](../src/creatures.rs). Try it from `main` with `dbg!(vault.get("lussi"))`, then take both out again: tomorrow we write its cleverer sibling.
+Hint: iterators have a `find` method that takes a closure and returns an `Option`. The finished one is a single line in [`src/creatures.rs`](../src/creatures.rs). Try it from `main` with `dbg!(vault.get("lussi"))`, then take both out again, as tomorrow we write its cleverer sibling.
 
 > 📺 *"Everybody has a room, and the coats are off the floor. Tomorrow a viewer rings in asking for 'the cat one', and we shall have to work out who they mean."*
 

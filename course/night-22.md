@@ -201,7 +201,7 @@ fn read_pack(files: &dyn PackFiles, dir: &str, source: &str) -> (Pack, Vec<Creat
 
 `&dyn PackFiles` is a **trait object**: a reference to some value that implements `PackFiles`, with the concrete type decided at run time. The call `files.read("pack.json")` looks up the right `read` through a small table of function pointers. The other way to write it, `files: &impl PackFiles`, would have the compiler make two copies of `read_pack`, one per type. Either works here. `dyn` keeps one copy of a long function, and the cost of the lookup is nothing next to reading a file.
 
-The return type is unusual too, because `read_pack` doesn't return a `Result`. It returns the pack, the creatures it could read, and a list of problems as text. One broken file should not sink the whole pack, so problems are collected and the caller decides how serious they are. The two callers decide differently:
+Notice too that `read_pack` doesn't return a `Result`. It returns the pack, the creatures it could read, and a list of problems as text. One broken file should not sink the whole pack, so problems are collected and the caller decides how serious they are. The two callers decide differently:
 
 ```rust
             let (pack, members, problems) = read_pack(&Embedded(dir), pack_id, BUILT_IN);

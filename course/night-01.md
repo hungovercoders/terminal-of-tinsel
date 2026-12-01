@@ -108,7 +108,7 @@ cargo run
 🎄 The tree is lit.
 ```
 
-`cargo run` compiles the program if anything has changed, then runs it. The first three lines are Cargo talking, and the last is your program. (The path and the time will be your own.) Add `-q`, for quiet, and Cargo keeps its remarks to itself:
+`cargo run` compiles the program if anything has changed, then runs it. The first two lines are Cargo talking, and the last is your program. (The path and the time will be your own.) Add `-q`, for quiet, and Cargo keeps its remarks to itself:
 
 ```bash
 cargo run -q
