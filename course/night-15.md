@@ -54,9 +54,9 @@ On Night 11 the `App` trait had a method with a default: `tick_every`, returning
     }
 ```
 
-The event loop asks this question every time round. During the intro the answer is `INTRO_TICK`, 70 milliseconds. On the gallery and on most pages it is `None`, and the loop goes back to sleeping until a key arrives. Nothing has to be started or cancelled: the animation stops because the screen changed and the answer changed with it.
+The event loop asks this question every time round. During the intro the answer is `INTRO_TICK`, 70 milliseconds. On the gallery and on most pages it is `None`, and the loop goes back to sleeping until a key arrives. Nothing has to be started or cancelled. The animation stops because the screen changed and the answer changed with it.
 
-A tick does one thing: it adds one to `frame`. That number is the only animation state the explorer has.
+All a tick does is add one to `frame`, and that number is the only animation state the explorer has.
 
 ## A timeline in ticks
 
@@ -74,7 +74,7 @@ pub fn done_frame(greeting: &str) -> usize {
 }
 ```
 
-Eighteen frames of static, two with the title flashed in gold, then the greeting at three characters a tick. `div_ceil` is division that rounds up: four characters at three a tick need two ticks. Every drawing function below asks "what does frame N look like?" and nothing else, so any moment can be drawn directly. A key press during the intro uses this: it sets `frame` to `done_frame`, and the finished card appears.
+Eighteen frames of static, two with the title flashed in gold, then the greeting at three characters a tick. `div_ceil` is division that rounds up, so four characters at three a tick need two ticks. Every drawing function below asks "what does frame N look like?" and nothing else, so any moment can be drawn directly. A key press during the intro uses this by setting `frame` to `done_frame`, and the finished card appears.
 
 ## Static
 
@@ -114,7 +114,7 @@ pub fn flake(seed: u64, x: usize, y: usize, height: usize, frame: usize) -> Opti
 }
 ```
 
-It answers one question: is there a flake in this cell on this frame? `h` depends on the seed and the column only, and everything about that column's flake is read from different bits of it:
+It answers whether there is a flake in this cell on this frame. `h` depends on the seed and the column only, and everything about that column's flake is read from different bits of it:
 
 - `h.is_multiple_of(3)`: about one column in three has a flake at all.
 - `slowness` is 1, 2 or 3: how many frames the flake takes to fall one row.
@@ -129,12 +129,12 @@ If `at` is the row being asked about, there is a flake. `h >> 8` shifts the bits
 pub fn mix(seed: u64, a: u64, b: u64) -> u64 {
 ```
 
-There is no `&mut self`. It keeps nothing, so the same inputs always give the same output. That one property pays for itself four times:
+There is no `&mut self`. It keeps nothing, so the same inputs always give the same output. That property is useful in four ways:
 
-- **Drawing stays read-only.** `draw` takes `&self`, and there is no list of flakes to move.
-- **Resizing costs nothing.** Drag the window wider and the new columns already have their flakes.
-- **It can be tested.** `the_same_frame_always_has_the_same_snow` asserts that frame 7 equals frame 7 and differs from frame 8.
-- **It can be reused.** On the Dickens pages, drawn as engravings, `portrait` in `view.rs` calls the same `flake` to drift snow round the figure, at the slower `SNOW_TICK`.
+- Drawing stays read-only, because `draw` takes `&self` and there is no list of flakes to move.
+- Resizing costs nothing. Drag the window wider and the new columns already have their flakes.
+- It can be tested. `the_same_frame_always_has_the_same_snow` asserts that frame 7 equals frame 7 and differs from frame 8.
+- It can be reused. On the Dickens pages, drawn as engravings, `portrait` in `view.rs` calls the same `flake` to drift snow round the figure, at the slower `SNOW_TICK`.
 
 The seed is one number taken from the `Rng` when the model is made, so `TERMINAL_OF_TINSEL_SEED` fixes the snow along with everything else.
 
@@ -209,7 +209,7 @@ The finished card, at the test's seed of 25 and date of 12 November 2026.
 
 ## Plain mode, after the drawing
 
-`--no-color` and `NO_COLOR` promise three things: no colour, no emoji and ASCII borders. Each is done at a different moment. Colour is left out where styles are made, and emoji where text is built, through `icon`. The drawing characters are handled last: `view::draw` calls `plainify`, in [`src/plain.rs`](../src/plain.rs), once the screen is complete. It can wait until then because swapping `│` for `|` or `░` for `:` changes one cell into one cell, and no layout moves. An emoji is two columns wide, so taking one out shifts everything after it, and that has to happen before anything is measured. Doing the swap afterwards also means the static, the borders and the scroll markers need no `if plain` of their own: there is one table, and a test, `no_colour_also_means_no_emoji_and_ascii_borders`, that checks every cell against it.
+`--no-color` and `NO_COLOR` promise three things: no colour, no emoji and ASCII borders. Each is done at a different moment. Colour is left out where styles are made, and emoji where text is built, through `icon`. The drawing characters are handled last, when `view::draw` calls `plainify`, in [`src/plain.rs`](../src/plain.rs), once the screen is complete. It can wait until then because swapping `│` for `|` or `░` for `:` changes one cell into one cell, and no layout moves. An emoji is two columns wide, so taking one out shifts everything after it, and that has to happen before anything is measured. Doing the swap afterwards also means the static, the borders and the scroll markers need no `if plain` of their own. There is one table, and a test, `no_colour_also_means_no_emoji_and_ascii_borders`, that checks every cell against it.
 
 The logo is the exception. Swapped, the block letters would be rows of `#`, so in plain mode the intro passes `logo` a width of 0 and gets the spelled-out title.
 

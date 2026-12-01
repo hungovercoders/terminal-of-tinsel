@@ -10,7 +10,7 @@
 - A quota, with an array for a counter
 - Tests that check a property of every question, not one question
 
-**Where we are:** the explorer is finished and the host has her lines. Tonight is logic only, with no screen: by the end there are questions, as data.
+**Where we are:** the explorer is finished and the host has her lines. Tonight is logic only, with no screen, and by the end there are questions, as data.
 
 ## Questions for free
 
@@ -44,7 +44,7 @@ pub struct Question {
 }
 ```
 
-`answer` is an index into `options`. `creature_id` is what Night 20 uses to give credit for a right answer. `Kind` is an enum of six variants (`Fact`, `Quote`, `Debut`, `Myth`, `Film`, `Year`), not a string, so a misspelt kind is a compile error; serde writes it as `"fact"` or `"myth"` for `--json`.
+`answer` is an index into `options`. `creature_id` is what Night 20 uses to give credit for a right answer. `Kind` is an enum of six variants (`Fact`, `Quote`, `Debut`, `Myth`, `Film`, `Year`), not a string, so a misspelt kind is a compile error. For `--json`, serde writes it as `"fact"` or `"myth"`.
 
 ## One builder, a fixed order
 
@@ -74,7 +74,7 @@ First it gathers the terms to hide:
         .collect();
 ```
 
-`strip_prefix` returns an `Option<&str>`, and an `Option` can be chained onto an iterator: it yields one item or none. So "The Yule Cat" contributes itself and "Yule Cat". `fold` is the accent folding from Night 7: it lowercases and turns `ý` into `y`, always one character for one character, so a position in the folded text is the same position in the original. That is why the terms are `Vec<char>`: a match found in the folded text is the same range in the real one.
+`strip_prefix` returns an `Option<&str>`, and an `Option` can be chained onto an iterator, where it yields one item or none. So "The Yule Cat" contributes itself and "Yule Cat". `fold` is the accent folding from Night 7. It lowercases and turns `ý` into `y`, always one character for one character, so a position in the folded text is the same position in the original. That is why the terms are `Vec<char>`, since a match found in the folded text is the same range in the real one.
 
 Then each telling word of the name is added on its own (the `bool` marks these), because the facts say "the Mari" and "the Lads". Small words such as "the" and "of" are skipped, terms shorter than three characters are dropped, and the list is sorted longest first, so "Yule Cat" is hidden as one blank before "Cat" can leave "Yule ▒▒▒▒" behind.
 
@@ -96,7 +96,7 @@ A single-word name takes the rest of its compound with it, so "Krampusnacht" doe
 
 ## Wrong answers that stay wrong
 
-The wrong options for "which creature is this about?" are other creatures' names. Which ones? Not all of them:
+The wrong options for "which creature is this about?" are other creatures' names, but not all of them:
 
 ```rust
     // The wrong answers to "which creature is this about?". A creature from
@@ -120,7 +120,7 @@ The wrong options for "which creature is this about?" are other creatures' names
 
 Four creatures have the origin "A Christmas Carol by Charles Dickens", and a fact about the book can be true of all of them. If the answer is one ghost and a distractor is another, the player who picks the distractor is right and is told they are wrong. The program cannot read a fact and decide whether it also fits someone else, so it uses what it can compare: creatures with the same `origin` are never offered against each other, and creatures of the same pack are kept out too while there are at least three others to choose from.
 
-`names` is a closure: it uses `all` and `c` without being passed them, because a closure captures the variables around it. It also takes a closure. `&dyn Fn(&Creature) -> bool` means "a reference to anything callable with a creature that returns a bool"; the `dyn` is needed because each closure has its own unnamed type, and `names` is called with two different ones.
+`names` is a closure. It uses `all` and `c` without being passed them, because a closure captures the variables around it. It also takes a closure. `&dyn Fn(&Creature) -> bool` means "a reference to anything callable with a creature that returns a bool". The `dyn` is needed because each closure has its own unnamed type, and `names` is called with two different ones.
 
 `choice` then turns an answer and a list of candidates into shuffled options:
 
@@ -146,9 +146,9 @@ fn choice(rng: &mut Rng, mut q: Question, answer: &str, distractors: &[&str]) ->
 }
 ```
 
-Remove the answer under any capitalisation, remove repeats, shuffle, keep three, add the answer, shuffle again, find where the answer landed. With fewer than two wrong options it returns `None`, and the caller's `out.extend(choice(...))` adds nothing: `extend` accepts an `Option` for the same reason `chain` did. A test with only the Dickens pack loaded checks that no who-is-it question is asked.
+Remove the answer under any capitalisation, remove repeats, shuffle, keep three, add the answer, shuffle again, find where the answer landed. With fewer than two wrong options it returns `None`, and the caller's `out.extend(choice(...))` adds nothing. `extend` accepts an `Option` for the same reason `chain` did. A test with only the Dickens pack loaded checks that no who-is-it question is asked.
 
-One kind of question is missing on purpose. A comment in `questions_about` explains that there are no "which is its weakness?" questions, because weaknesses written for different creatures overlap in meaning. Two strings cannot be compared for meaning, so the question is not asked. Leaving a feature out is sometimes the fix.
+One kind of question is missing on purpose. A comment in `questions_about` explains that there are no "which is its weakness?" questions, because weaknesses written for different creatures overlap in meaning. Two strings cannot be compared for meaning, so the question is not asked.
 
 ## A mix, not a pile
 
@@ -174,9 +174,9 @@ There are far more facts than films. A ten-question quiz drawn at random from th
     out
 ```
 
-`q.kind as usize` turns an enum variant into its position, 0 for `Fact` to 5 for `Year`, so an array of six counters does the work of a map. `div_ceil` divides and rounds up: a third of 10 is 4. Questions over the quota go to `spare`, and if the first pass comes up short (a quiz about one creature cannot fill every kind's share) the spares top it up.
+`q.kind as usize` turns an enum variant into its position, 0 for `Fact` to 5 for `Year`, so an array of six counters does the work of a map. `div_ceil` divides and rounds up, so a third of 10 is 4. Questions over the quota go to `spare`, and if the first pass comes up short (a quiz about one creature cannot fill every kind's share) the spares top it up.
 
-The shuffle is `Rng::shuffle` in [`src/rng.rs`](../src/rng.rs): three lines of Fisher-Yates on top of the generator from Night 4. Same seed, same shuffle, same quiz.
+The shuffle is `Rng::shuffle` in [`src/rng.rs`](../src/rng.rs), three lines of Fisher-Yates on top of the generator from Night 4, so the same seed gives the same shuffle and the same quiz.
 
 ## Testing every question
 
@@ -232,7 +232,7 @@ Two of tonight's helpers are recent arrivals in the standard library. `div_ceil`
 
 ## 🕯️ Before morning
 
-Write a test for `nearby_years`: for seeds 0 to 99, it returns three different years, none of them the real one, all within eight of it. Hint: the `tests` module is inside `quiz.rs`, so it can call the private function directly; loop with `for seed in 0..100` and make a fresh `Rng::new(seed)` each time.
+Write a test for `nearby_years`: for seeds 0 to 99, it returns three different years, none of them the real one, all within eight of it. Hint: the `tests` module is inside `quiz.rs`, so it can call the private function directly. Loop with `for seed in 0..100` and make a fresh `Rng::new(seed)` each time.
 
 > 📺 *"More than a hundred and fifty questions, and I wrote none of them. Tomorrow night we put them on screen, with a score in the corner and a rank at the end."*
 

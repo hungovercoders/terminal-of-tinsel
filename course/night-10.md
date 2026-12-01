@@ -61,7 +61,7 @@ There are now `Serialize` derives, and some new attributes. We'll come back to b
 
 ## The portrait
 
-Beside every `krampus.json` there's a `krampus.txt`: a portrait stamped out of the letter `x`, in the same style as Terminal of Terror's, at most 46 columns by 20 lines. In `Vault::load`, add the lines between `c.pack = pack.id.clone();` and `creatures.push(c);`:
+Beside every `krampus.json` there's a `krampus.txt`, a portrait stamped out of the letter `x`, in the same style as Terminal of Terror's, at most 46 columns by 20 lines. In `Vault::load`, add the lines between `c.pack = pack.id.clone();` and `creatures.push(c);`:
 
 ```rust
                 c.pack = pack.id.clone();
@@ -150,7 +150,7 @@ In `src/render.rs`, add a method to `impl Painter`, after `boxed`:
     }
 ```
 
-textwrap can indent for us: the first line of each fact starts with the bullet, and the lines after it with three spaces, so the text hangs neatly.
+textwrap can indent for us. The first line of each fact starts with the bullet, and the lines after it with three spaces, so the text hangs neatly.
 
 Now the page. Add it above `fact_card`:
 
@@ -191,7 +191,7 @@ pub fn creature(p: &Painter, c: &Creature, pack_name: &str) -> String {
 }
 ```
 
-There's nothing new in it: lines pushed onto a `Vec`, each wrapped and painted by the `Painter`. The difference from last night is the colours. The title and the portrait use the creature's `primary`, the headings its `accent`. The portrait's lines are painted but never wrapped: a drawing has to keep its shape.
+It has nothing new, only lines pushed onto a `Vec`, each wrapped and painted by the `Painter`. The difference from last night is the colours. The title and the portrait use the creature's `primary`, and the headings its `accent`. The portrait's lines are painted but never wrapped, because a drawing has to keep its shape.
 
 The other pages should wear the creature's colours too. In `list`, change `p.bold(&name, SNOW)` to:
 
@@ -227,7 +227,7 @@ pub fn fact_card(p: &Painter, title: &str, c: &Creature, fact: &str, quip: &str)
 
 ## Speaking to machines
 
-A person wants a page. A script wants data. `--json` gives every command a second output: the same information as JSON, with no decoration.
+A person wants a page and a script wants data, so `--json` gives every command a second output, the same information as JSON with no decoration.
 
 In `src/cli.rs`, add a flag as the first field of `Cli`:
 
@@ -237,7 +237,7 @@ In `src/cli.rs`, add a flag as the first field of `Cli`:
     pub json: bool,
 ```
 
-Now those `Serialize` derives. **`Serialize`** is `Deserialize` backwards: the ability to be written out as data. With both, a `Creature` makes the round trip from JSON to struct and back. The attributes on its fields tidy the output:
+**`Serialize`** is `Deserialize` backwards, the ability to be written out as data. With both, a `Creature` makes the round trip from JSON to struct and back. The attributes on its fields tidy the output:
 
 - `rename_all = "camelCase"` works in both directions, so `host_intro` is written as `hostIntro`.
 - `skip_serializing_if = "Vec::is_empty"` leaves a field out when the named function says so. A creature with no aliases has no `aliases` key, instead of an empty list.
@@ -288,7 +288,7 @@ Add a method to `impl TinselError`, after `with_hint`, and a test in the tests m
     }
 ```
 
-`Wrapped` is a struct declared inside a function, used once, to put the error under an `"error"` key. It holds a *reference*, and a struct that holds a reference must say how long the reference lives: `<'a>` names a lifetime, and `&'a TinselError` uses it. Read it as "a `Wrapped` can't outlive the error it points at". The compiler checks that; we only had to give it a name to check with. `r#"..."#` is a raw string, in which quotes need no escaping.
+`Wrapped` is a struct declared inside a function, used once, to put the error under an `"error"` key. It holds a *reference*, and a struct that holds a reference must say how long the reference lives, so `<'a>` names a lifetime and `&'a TinselError` uses it. Read it as "a `Wrapped` can't outlive the error it points at". The compiler checks that. We only had to give it a name to check with. `r#"..."#` is a raw string, in which quotes need no escaping.
 
 ## main
 
@@ -412,11 +412,11 @@ fn print_json<T: Serialize + ?Sized>(value: &T) -> Result<()> {
 }
 ```
 
-Every command now starts the same way: if `self.json`, print the data and return; otherwise draw.
+Every command now starts the same way. If `self.json` is set it prints the data and returns. Otherwise it draws.
 
 - **`FactJson<'a>`** borrows its three strings, with the same lifetime annotation as `Wrapped`.
 - **`serde_json::json!`** builds a one-off value from something that looks like JSON, for the welcome, which has no struct.
-- **`print_json<T: Serialize + ?Sized>`** is a **generic** function: it works for any type `T` that can be serialised. `?Sized` relaxes the usual rule that a generic type has a size known at compile time, so a slice such as `[Creature]` is welcome too.
+- **`print_json<T: Serialize + ?Sized>`** is a **generic** function that works for any type `T` that can be serialised. `?Sized` relaxes the usual rule that a generic type has a size known at compile time, so a slice such as `[Creature]` is welcome too.
 - **`map_err`** converts serde's error into ours, so that `?` can pass it on.
 - In `creature`, `map_or(c.pack.as_str(), |p| &p.name)` gives the pack's display name, or its id if the pack can't be found.
 
@@ -545,21 +545,21 @@ git commit -m "feat: creature pages, portraits and --json"
 
 ## The end of the build-along
 
-That's the last line you type from a lesson. What you have is a small, complete program: three commands and a welcome, 22 creatures in four embedded packs, a `Vault`, a seeded `Rng`, a `TinselError` with stable codes, lookup with aliases and "did you mean", a `Painter` with a plain mode, `--json` throughout, and 24 tests.
+That's the last line you type from a lesson. You have a small, complete program: three commands and a welcome, 22 creatures in four embedded packs, a `Vault`, a seeded `Rng`, a `TinselError` with stable codes, lookup with aliases and "did you mean", a `Painter` with a plain mode, `--json` throughout, and 24 tests.
 
-It's also a faithful miniature of the finished one. Your seven files have the same names, and most of your functions the same signatures, as [`src/cli.rs`](../src/cli.rs), [`src/creatures.rs`](../src/creatures.rs), [`src/error.rs`](../src/error.rs), [`src/host.rs`](../src/host.rs), [`src/render.rs`](../src/render.rs), [`src/rng.rs`](../src/rng.rs) and [`src/main.rs`](../src/main.rs). Open any of them beside yours. The finished `Creature` reads the fields we skipped (`debut`, `film`, `myths`, `quotes`, `stats`, `powers`, `weaknesses`, `legacy`), and its page has sections for them. One difference is deliberate: the finished page doesn't print the portrait, because the portrait's home is the full-screen explorer.
+It's also a faithful miniature of the finished one. Your seven files have the same names, and most of your functions the same signatures, as [`src/cli.rs`](../src/cli.rs), [`src/creatures.rs`](../src/creatures.rs), [`src/error.rs`](../src/error.rs), [`src/host.rs`](../src/host.rs), [`src/render.rs`](../src/render.rs), [`src/rng.rs`](../src/rng.rs) and [`src/main.rs`](../src/main.rs). Open any of them beside yours. The finished `Creature` reads the fields we skipped (`debut`, `film`, `myths`, `quotes`, `stats`, `powers`, `weaknesses`, `legacy`), and its page has sections for them. One difference is deliberate. The finished page doesn't print the portrait, because its home is the full-screen explorer.
 
-**From tomorrow the lessons change.** The program becomes too big to type in an evening, so Nights 11 to 24 teach each idea with the key code quoted from the finished repository, the clone you made on Night 5, and point at the file for the rest. Keep your own project: it's the best place to try things.
+**From tomorrow the lessons change.** The program becomes too big to type in an evening, so Nights 11 to 24 teach each idea with the key code quoted from the finished repository, the clone you made on Night 5, and point at the file for the rest. Keep your own project, as it's the best place to try things.
 
 ## Try it
 
 - If you have `jq`: `cargo run -q -- list --json | jq '.[].name'`.
-- Run `cargo run -q -- --json` and compare the order of the keys with the order in the `json!` call. They've been sorted: see tonight's fact.
+- Run `cargo run -q -- --json` and compare the order of the keys with the order in the `json!` call. Tonight's fact explains why they're sorted.
 - Change a `primary` colour in a creature's JSON to `"#12345"` and run `cargo test`. The data test names the creature and the bad value. Restore it with `git checkout packs`.
 
 ## 🎄 Festive fact
 
-When serde serialises a struct, the keys come out in the order the fields are declared, which is why `id` is first in `creature --json`. A `json!` object is different: serde_json keeps it in a map sorted by key, so the welcome's keys come out alphabetically, `channel`, `greeting`, `host`, whatever order you wrote them in. (serde_json has an optional feature, `preserve_order`, that keeps insertion order instead.)
+When serde serialises a struct, the keys come out in the order the fields are declared, which is why `id` is first in `creature --json`. A `json!` object is different, as serde_json keeps it in a map sorted by key, so the welcome's keys come out alphabetically, `channel`, `greeting`, `host`, whatever order you wrote them in. (serde_json has an optional feature, `preserve_order`, that keeps insertion order instead.)
 
 ## 🕯️ Before morning
 

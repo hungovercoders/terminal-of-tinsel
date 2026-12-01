@@ -84,13 +84,13 @@ impl std::error::Error for TinselError {}
 pub type Result<T> = std::result::Result<T, TinselError>;
 ```
 
-**`Code`** is an enum of the things that can go wrong. A script can't be expected to read our prose, and we'd like to be free to reword it, so each failure gets a code that will never change. The finished program has eight; we need three.
+**`Code`** is an enum of the things that can go wrong. A script can't be expected to read our prose, and we'd like to be free to reword it, so each failure gets a code that will never change. The finished program has eight, and we need three.
 
 **`TinselError`** carries a code, a message, and sometimes a hint about what to try.
 
 **`impl Into<String>`** in `new` means "anything that can be turned into a `String`". Callers may pass a `&str` literal or a `String` from `format!`, and `.into()` does the conversion. `with_hint` takes `mut self` and hands itself back, the same chaining trick as `fact` on Night 3.
 
-**`impl fmt::Display for TinselError`** is the first trait we've implemented by hand instead of deriving. `Display` is the ability to be printed with `{}`, and it can't be derived, because only we know how our error should read. The trait requires one method, `fmt`, and `write!` is `println!` aimed at a destination. `impl std::error::Error` then marks the type as a proper error; it needs no methods of its own.
+**`impl fmt::Display for TinselError`** is the first trait we've implemented by hand instead of deriving. `Display` is the ability to be printed with `{}`, and it can't be derived, because only we know how our error should read. The trait requires one method, `fmt`, and `write!` is `println!` aimed at a destination. `impl std::error::Error` then marks the type as a proper error, and needs no methods of its own.
 
 **`pub type Result<T> = ...`** is an alias. Every fallible function here fails with a `TinselError`, so we write `Result<&Creature>` instead of spelling out both halves each time.
 
@@ -168,13 +168,13 @@ Now two methods. They go inside `impl Vault`, after `by_pack`:
     }
 ```
 
-`find` returns `Result<&Creature>`: a borrowed creature, or an error saying why not. It works in three steps.
+`find` returns `Result<&Creature>`, a borrowed creature or an error saying why not. It works in three steps.
 
 First, **normalise** the query (below), so that case, accents and punctuation don't matter. `names` is a closure that lists everything a creature answers to, normalised the same way: its id, its name and its aliases.
 
-Second, an **exact match** on any of those wins at once. `if let Some(c) = ...` is a one-armed `match`: it runs the block only when the pattern fits.
+Second, an **exact match** on any of those wins at once. `if let Some(c) = ...` is a one-armed `match` that runs the block only when the pattern fits.
 
-Third, a **partial match**: every word of the query must appear in one of the creature's names. `any` and `all` are iterator methods that answer yes or no. Then a `match` on a slice sorts out what we found: `[one]` fits a list of exactly one item, `[]` an empty list, and a bare name such as `many` fits anything else.
+Third, a **partial match**, where every word of the query must appear in one of the creature's names. `any` and `all` are iterator methods that answer yes or no. Then a `match` on a slice sorts out what we found. `[one]` fits a list of exactly one item, `[]` an empty list, and a bare name such as `many` fits anything else.
 
 `suggest` is only reached when nothing matched. It scores every creature by the smallest edit distance from the query to any of its names, keeps those within three edits (more for a long query) and takes the nearest three.
 
@@ -249,7 +249,7 @@ fn levenshtein(a: &str, b: &str) -> usize {
 
 **`levenshtein`** counts the fewest single-letter insertions, deletions and substitutions that turn one string into another. "krampsu" is two edits from "krampus".
 
-**`unknown`** builds the error. Its slice patterns include `[first @ .., last]`: "at least one item; call the last one `last` and the rest `first`". That's how three suggestions become "A, B or C". `{query:?}` prints the query in quotes.
+**`unknown`** builds the error. Its slice patterns include `[first @ .., last]`, meaning "at least one item; call the last one `last` and the rest `first`". That's how three suggestions become "A, B or C". `{query:?}` prints the query in quotes.
 
 ## The command
 
@@ -308,11 +308,11 @@ fn run(cli: Cli) -> Result<()> {
 }
 ```
 
-`run` does the work and returns `Result<()>`, where `()` is the empty value: "it worked, and there's nothing to hand back". `main` is the only place that prints an error. Errors go to **stderr** with `eprintln!`, so that a script reading the program's output never mistakes a complaint for data.
+`run` does the work and returns `Result<()>`, where `()` is the empty value, meaning "it worked, and there's nothing to hand back". `main` is the only place that prints an error. Errors go to **stderr** with `eprintln!`, so that a script reading the program's output never mistakes a complaint for data.
 
-Then `main` returns an **exit code**. A misused command exits with 2, as clap's own errors do, and our other errors with 1. (The finished program is plainer still: it exits with 1 for every error of its own.)
+Then `main` returns an **exit code**. A misused command exits with 2, as clap's own errors do, and our other errors with 1. (The finished program is plainer still and exits with 1 for every error of its own.)
 
-Now the `?` at the end of two arms. It means: if this is an `Err`, return it from the current function straight away; otherwise carry on with the value inside. It's the whole of error handling in most Rust code, and it only works in a function that itself returns a `Result`.
+The `?` at the end of two arms returns an `Err` from the current function straight away, and otherwise carries on with the value inside. It's the whole of error handling in most Rust code, and it only works in a function that itself returns a `Result`.
 
 Last, replace `random` and add `creature`, at the end of the file:
 
@@ -378,7 +378,7 @@ error: no creature called "krampsu" is out tonight. Did you mean Krampus?
 hint: try 'terminal-of-tinsel list' for tonight's guests
 ```
 
-Afterwards `echo $?` prints `1`. Try `creature ghost` too: four guests answer to that, and the error names them all.
+Afterwards `echo $?` prints `1`. Try `creature ghost` too. Four guests answer to that, and the error names them all.
 
 ```bash
 git add .
@@ -387,8 +387,8 @@ git commit -m "feat: find a creature by name, with errors and exit codes"
 
 ## Try it
 
-- Run `cargo run -q -- creature krampsu > out.txt`. The error still appears on screen and `out.txt` is empty: stdout was redirected, stderr was not. Delete the file.
-- Remove the `?` after `creature(&vault, &name.join(" "))`. The compiler complains that the `match` arms have different types: `()` from the others, a `Result` from this one. Put it back.
+- Run `cargo run -q -- creature krampsu > out.txt`. The error still appears on screen and `out.txt` is empty, as stdout was redirected and stderr was not. Delete the file.
+- Remove the `?` after `creature(&vault, &name.join(" "))`. The compiler complains that the `match` arms have different types, `()` from the others and a `Result` from this one. Put it back.
 - Add a fourth variant to `Code` and build. The `match` in `exit_code` no longer covers everything, and the compiler says so.
 
 ## 🎄 Festive fact

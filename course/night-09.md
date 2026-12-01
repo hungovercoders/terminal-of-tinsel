@@ -14,7 +14,7 @@
 
 ## How a terminal does colour
 
-A terminal shows the characters it's sent. Some sequences of characters are instructions instead: the escape character followed by `[38;2;233;196;106m` means "from here on, draw text in the colour with red 233, green 196, blue 106", and escape `[0m` means "back to normal". That's **true colour**, any of 16 million shades, and every modern terminal understands it.
+A terminal shows the characters it's sent. Some sequences of characters are instructions instead. The escape character followed by `[38;2;233;196;106m` means "from here on, draw text in the colour with red 233, green 196, blue 106", and escape `[0m` means "back to normal". That's **true colour**, any of 16 million shades, and every modern terminal understands it.
 
 Two things follow. A coloured string is longer than it looks, so text must be measured and wrapped *before* it's coloured. And if the output isn't going to a terminal (it's piped into a file or another program) those sequences are litter, so we leave them out.
 
@@ -163,11 +163,11 @@ impl Painter {
 }
 ```
 
-A `Painter` is two facts: are we plain, and how wide is the page. Everything that draws takes one, and **no other code asks whether colour is on**. It calls `p.paint(text, GOLD)` and gets back coloured text or the same text.
+A `Painter` holds two facts, whether we're plain and how wide the page is. Everything that draws takes one, and **no other code asks whether colour is on**. It calls `p.paint(text, GOLD)` and gets back coloured text or the same text.
 
-- **`styled`** is where colour happens. In plain mode it returns the text untouched. Otherwise it builds a `Style` and applies it with `.style(...)`, a method that owo-colors adds to anything printable through its `OwoColorize` trait. That's why the trait is imported though its name is never used: a trait's methods are only available where the trait is in scope.
+- **`styled`** is where colour happens. In plain mode it returns the text untouched. Otherwise it builds a `Style` and applies it with `.style(...)`, a method that owo-colors adds to anything printable through its `OwoColorize` trait. The trait is imported though its name is never used, because a trait's methods are only available where the trait is in scope.
 - **`glyph`** gives an emoji and a space, or nothing in plain mode.
-- **`wrap`** takes a third argument, `paint: impl Fn(&str) -> String`: any function or closure from a line to a painted line. It wraps first and paints each line after, which is the rule from above. Callers pass a closure such as `|l| p.italic(l, GOLD)`.
+- **`wrap`** takes a third argument, `paint: impl Fn(&str) -> String`, which is any function or closure from a line to a painted line. It wraps first and paints each line after, which is the rule from above. Callers pass a closure such as `|l| p.italic(l, GOLD)`.
 - **`heading`** rules a title across the page. `title.width()` is from unicode-width, and `saturating_sub` is subtraction that stops at zero instead of overflowing, for the day a title is wider than the page.
 - **`boxed`** draws a frame. Each line is padded on the right to the box's inner width, measured with `visible_width` so that colour codes don't count. In plain mode the corners are `+` and the sides `-` and `|`.
 
@@ -225,7 +225,7 @@ pub fn truncate(text: &str, max: usize) -> String {
 }
 ```
 
-**`parse_hex`** turns `#E9C46A` into three numbers. It returns an `Option`, and uses `?` on options: inside a function that returns `Option`, `?` means "if this is `None`, return `None`". `&h[i..i + 2]` slices two bytes out of the string. Slicing a string through the middle of a multi-byte character would panic, which is what the `is_ascii` check is there to prevent.
+**`parse_hex`** turns `#E9C46A` into three numbers. It returns an `Option`, and inside a function that returns `Option`, `?` means "if this is `None`, return `None`". `&h[i..i + 2]` slices two bytes out of the string. Slicing a string through the middle of a multi-byte character would panic, which is what the `is_ascii` check is there to prevent.
 
 **`visible_width`** copies a string while skipping escape sequences, then measures what's left. `while let Some(c) = chars.next()` loops for as long as the pattern fits. **`truncate`** cuts text to a number of columns and adds an ellipsis.
 
@@ -515,7 +515,7 @@ fn terminal_width() -> usize {
 - the environment variable `NO_COLOR` is set to something, a convention many programs honour (see [no-color.org](https://no-color.org))
 - stdout is not a terminal. `is_terminal()` comes from the standard library's `IsTerminal` trait.
 
-`terminal_width` asks the terminal, falls back to the `COLUMNS` variable, then to 80. The `creature` page still prints directly; tomorrow it gets the full treatment.
+`terminal_width` asks the terminal, falls back to the `COLUMNS` variable, then to 80. The `creature` page still prints directly. Tomorrow it gets the full treatment.
 
 ## Run it
 

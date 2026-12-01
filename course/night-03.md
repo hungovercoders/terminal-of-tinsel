@@ -30,10 +30,10 @@ struct Creature {
 
 Two new types:
 
-- **`String`** is text that the struct *owns*: it's stored on the heap, it can grow, and it lives as long as the creature does.
+- **`String`** is text that the struct *owns*. It's stored on the heap, it can grow, and it lives as long as the creature does.
 - **`Vec<String>`** is a growable list of strings. `Vec` (say "vector") is the list type you'll use most. The angle brackets say what it's a list of.
 
-Last night's constant was a `&str`, and this is the first thing that confuses everybody, so here it is plainly. A `String` owns its text. A `&str` (say "string slice") is a *view* of text that lives somewhere else: inside a `String`, or, for text written in quotes in the source, inside the program file itself. A `&str` is two numbers, where the text starts and how long it is. It's cheap to hand around, but it can't outlive the text it points at.
+Last night's constant was a `&str`, and the difference between the two is the first thing that confuses everybody. A `String` owns its text. A `&str` (say "string slice") is a *view* of text that lives somewhere else: inside a `String`, or, for text written in quotes in the source, inside the program file itself. A `&str` is two numbers, where the text starts and how long it is. It's cheap to hand around, but it can't outlive the text it points at.
 
 So a struct that should keep its text holds `String`s, and a function that only wants to read some text asks for a `&str`.
 
@@ -70,22 +70,22 @@ impl Creature {
 
 `impl Creature` holds functions that belong to `Creature`. There are three, and each shows a different way of receiving a creature.
 
-**`new`** has no `self` at all. It's called as `Creature::new(...)` and builds a creature, like a constructor. `Self` (capital S) is shorthand for the type being implemented. Each argument arrives as a borrowed `&str`, and `.to_string()` makes an owned copy for the struct to keep. `Vec::new()` is an empty list. The struct literal at the end has no semicolon and no `return`: the last expression in a function is its value.
+**`new`** has no `self` at all. It's called as `Creature::new(...)` and builds a creature, like a constructor. `Self` (capital S) is shorthand for the type being implemented. Each argument arrives as a borrowed `&str`, and `.to_string()` makes an owned copy for the struct to keep. `Vec::new()` is an empty list. The struct literal at the end has no semicolon and no `return`, because the last expression in a function is its value.
 
 **`fact`** takes `mut self`: the creature itself, by value, and changeable. It pushes a fact onto the list and hands the creature back. Because it takes a creature and returns a creature, calls can be chained, which you'll see in a moment.
 
-**`line`** takes `&self`: a *borrowed* creature. It may look but not change, and when it returns, the creature is still where it was. `format!` works like `println!` but returns a `String` instead of printing. `{:<14}` pads the name with spaces on the right to 14 columns, so the next column lines up.
+**`line`** takes `&self`, a *borrowed* creature. It may look but not change, and when it returns, the creature is still where it was. `format!` works like `println!` but returns a `String` instead of printing. `{:<14}` pads the name with spaces on the right to 14 columns, so the next column lines up.
 
 ## Ownership, in one page
 
-Those three kinds of `self` are Rust's central idea, so let's say it straight.
+Those three kinds of `self` are Rust's central idea at work. It has four rules.
 
 1. Every value has exactly one **owner**: a variable, a field, or a list it sits in.
 2. When the owner goes away (the variable goes out of scope at a closing brace), the value is cleaned up. There's no garbage collector, and you never free memory by hand.
 3. Assigning a value to another variable, or passing it to a function, **moves** it. The old name can't be used afterwards.
 4. If you want to let a function use a value without giving it away, you **borrow** it with `&`. Any number of readers may borrow at once (`&`), or exactly one writer (`&mut`), never both.
 
-The compiler checks all four. That's the whole trick: memory safety without a garbage collector, paid for with some arguments at compile time.
+The compiler checks all four, and that is how Rust gets memory safety without a garbage collector. You pay for it with some arguments at compile time.
 
 Small values such as numbers and `bool` are copied instead of moved, which is why you've never had to think about this with an integer.
 
@@ -131,9 +131,9 @@ fn creatures() -> Vec<Creature> {
 }
 ```
 
-`vec![...]` is a macro that builds a `Vec` from the values listed. Each creature is made by `Creature::new` and then passed through `.fact(...)` three times: each call takes the creature, adds a fact and returns it to the next call. The function returns the whole list, moving it out to whoever called.
+`vec![...]` is a macro that builds a `Vec` from the values listed. Each creature is made by `Creature::new` and then passed through `.fact(...)` three times. Each call takes the creature, adds a fact and returns it to the next call. The function returns the whole list, moving it out to whoever called.
 
-The facts are true to the folklore, with the usual caution: tellings vary from valley to valley. Krampus walks with St Nicholas on the evening of 5 December. The Yule Cat eats those who got no new clothes for Christmas. The Mari Lwyd's party trades verses at the door in a contest called the pwnco.
+The facts are true to the folklore, with the usual caution that tellings vary from valley to valley. Krampus walks with St Nicholas on the evening of 5 December. The Yule Cat eats those who got no new clothes for Christmas. The Mari Lwyd's party trades verses at the door in a contest called the pwnco.
 
 ## The list command
 
@@ -162,7 +162,7 @@ fn list(creatures: &[Creature]) {
 }
 ```
 
-`let guests = creatures();` makes `main` the owner of the list. `list(&guests)` lends it: the `&` borrows the list for the length of the call. Nothing is copied, and `main` still owns it afterwards.
+`let guests = creatures();` makes `main` the owner of the list. `list(&guests)` lends it, with the `&` borrowing the list for the length of the call. Nothing is copied, and `main` still owns it afterwards.
 
 `list` asks for `&[Creature]`, a **slice**: a borrowed view of some creatures in a row. A `&Vec<Creature>` turns into one automatically. Asking for a slice is the convention, because then the function doesn't care whether the creatures came from a `Vec`, an array or part of either. It's the same relationship as `&str` has to `String`.
 
@@ -200,7 +200,7 @@ git commit -m "feat: three creatures and a list command"
 
 ## 🎄 Festive fact
 
-Rust's string types are honest about what text is. A `String` is UTF-8, so `"Grýla".len()` is 6, not 5: `len` counts bytes, and `ý` takes two. To count characters you write `"Grýla".chars().count()`. That's also why Rust won't let you write `name[0]` to get the first letter of a string: the first byte isn't always a whole character. We'll need this on Night 7, when Grýla has to be found by people who can't type the accent, and on Night 9, when emoji turn out to be two columns wide.
+Rust's string types expose how text is stored. A `String` is UTF-8, so `"Grýla".len()` is 6, not 5, because `len` counts bytes and `ý` takes two. To count characters you write `"Grýla".chars().count()`. That's also why Rust won't let you write `name[0]` to get the first letter of a string, because the first byte isn't always a whole character. We'll need this on Night 7, when Grýla has to be found by people who can't type the accent, and on Night 9, when emoji turn out to be two columns wide.
 
 ## 🕯️ Before morning
 
@@ -208,7 +208,7 @@ Add a fourth guest: Grýla, the Icelandic ogress, with the id `gryla` and the em
 
 Then make the title line say "4 creatures" without your changing it. (It already does. Work out why.)
 
-Hint: the list is built in one place and counted in another. Take Grýla out again before tomorrow if you'd like your output to match the lessons; from Night 5 she arrives with the rest of the data.
+Hint: the list is built in one place and counted in another. Take Grýla out again before tomorrow if you'd like your output to match the lessons. From Night 5 she arrives with the rest of the data.
 
 > 📺 *"Three guests, and the list goes back to its owner at the end of the night. Tomorrow we pull a cracker and see which fact falls out. Mind the bang."*
 

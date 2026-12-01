@@ -33,7 +33,7 @@ On Night 10 you added `--json`. In the finished program it is still one global f
     }
 ```
 
-Last night's pure functions pay a second time here: the drawing and the JSON call the same functions in `calendar.rs`, so they can't disagree.
+Last night's pure functions pay a second time here, because the drawing and the JSON call the same functions in `calendar.rs` and so can't disagree.
 
 The shape of the output is a struct of its own:
 
@@ -56,9 +56,9 @@ struct CountdownJson<'a> {
 }
 ```
 
-Three things to notice. `rename_all = "camelCase"` turns `sleeps_until_christmas` into `sleepsUntilChristmas`, as it did for the creature files on Night 5. `skip_serializing_if` names a function; when it returns true the field is left out altogether, so on a night outside the Twelve Days there is no `"twelveDays": null` to trip over. And the `'a` is a lifetime: `AdventJson<'a>` holds `&'a str` fields that point into the vault instead of copying the strings. The struct lives for one function call, the vault outlives it, and the compiler checks that.
+`rename_all = "camelCase"` turns `sleeps_until_christmas` into `sleepsUntilChristmas`, as it did for the creature files on Night 5. `skip_serializing_if` names a function, and when it returns true the field is left out altogether, so on a night outside the Twelve Days there is no `"twelveDays": null` to trip over. The `'a` is a lifetime. `AdventJson<'a>` holds `&'a str` fields that point into the vault instead of copying the strings. The struct lives for one function call, the vault outlives it, and the compiler checks that.
 
-Why not serialise the calendar's own types directly? Because the JSON is a promise to other people's scripts, and a separate struct lets `calendar::Moon` change inside without changing what a script sees.
+The calendar's own types are not serialised directly, because the JSON is a promise to other people's scripts, and a separate struct lets `calendar::Moon` change inside without changing what a script sees.
 
 ```bash
 terminal-of-tinsel tonight --date 2026-12-21 --json
@@ -118,7 +118,7 @@ A script that asks for JSON needs its failures in JSON as well. The top of `main
     }
 ```
 
-`wants_json` is found by looking through the raw arguments, before clap has parsed anything. It has to be: if the arguments are wrong (`--questions many`), parsing fails and there is no `cli.json` to read, yet the error must still come out as JSON. `Err(e) if wants_json && !is_help(&e)` is a match arm with a guard; `--help` and `--version` arrive as "errors" from clap and are left to print normally.
+`wants_json` is found by looking through the raw arguments, before clap has parsed anything. It has to be, because if the arguments are wrong (`--questions many`), parsing fails and there is no `cli.json` to read, yet the error must still come out as JSON. `Err(e) if wants_json && !is_help(&e)` is a match arm with a guard. `--help` and `--version` arrive as "errors" from clap and are left to print normally.
 
 The object itself comes from [`src/error.rs`](../src/error.rs):
 
@@ -145,7 +145,7 @@ pub enum Code {
     }
 ```
 
-A struct can be declared inside a function when nothing else needs it; `Wrapped` exists only to put the error under an `"error"` key. Ask for a guest who isn't on the roster (and, being somebody's property, never will be):
+A struct can be declared inside a function when nothing else needs it, and `Wrapped` exists only to put the error under an `"error"` key. Ask for a guest who isn't on the roster (and, being somebody's property, never will be):
 
 ```bash
 terminal-of-tinsel creature rudolph --json
@@ -199,9 +199,9 @@ The loader takes either:
 fn read_pack(files: &dyn PackFiles, dir: &str, source: &str) -> (Pack, Vec<Creature>, Vec<String>) {
 ```
 
-`&dyn PackFiles` is a **trait object**: a reference to some value that implements `PackFiles`, with the concrete type decided at run time. The call `files.read("pack.json")` looks up the right `read` through a small table of function pointers. The other way to write it, `files: &impl PackFiles`, would have the compiler make two copies of `read_pack`, one per type. Either works here; `dyn` keeps one copy of a long function, and the cost of the lookup is nothing next to reading a file.
+`&dyn PackFiles` is a **trait object**: a reference to some value that implements `PackFiles`, with the concrete type decided at run time. The call `files.read("pack.json")` looks up the right `read` through a small table of function pointers. The other way to write it, `files: &impl PackFiles`, would have the compiler make two copies of `read_pack`, one per type. Either works here. `dyn` keeps one copy of a long function, and the cost of the lookup is nothing next to reading a file.
 
-Look at the return type too. `read_pack` doesn't return a `Result`. It returns the pack, the creatures it could read, and a list of problems as text. One broken file should not sink the whole pack, so problems are collected and the caller decides how serious they are. The two callers decide differently:
+Notice too that `read_pack` doesn't return a `Result`. It returns the pack, the creatures it could read, and a list of problems as text. One broken file should not sink the whole pack, so problems are collected and the caller decides how serious they are. The two callers decide differently:
 
 ```rust
             let (pack, members, problems) = read_pack(&Embedded(dir), pack_id, BUILT_IN);
@@ -270,7 +270,7 @@ Under `--json` those warnings are kept quiet, so that stderr holds nothing but t
 
 One check is about safety, not tidiness. An id becomes a file name (`<id>.txt` for the portrait), so `read_pack` refuses any id that `is_slug` rejects. Without that, an id of `"../../secret"` would make the program read a file outside the pack.
 
-The built-in creatures get none of this leniency: the data tests from Night 8 hold them to the full set of fields.
+The built-in creatures get none of this leniency, because the data tests from Night 8 hold them to the full set of fields.
 
 ## packs new
 
@@ -292,7 +292,7 @@ Only name, description and facts are required.
 
 (That is the path on Linux. With `TERMINAL_OF_TINSEL_HOME` set, the pack goes in its `packs` folder.)
 
-Every check comes before the first write, and a test asserts that a refusal creates nothing. The example creature is written from a text template, not built with serde_json's `json!` macro, for a human reason: `json!` sorts keys alphabetically by default, which would put `aliases` first and bury `name`. The template keeps the fields in the order a person fills them in. [CONTRIBUTING.md](../CONTRIBUTING.md) describes every field.
+Every check comes before the first write, and a test asserts that a refusal creates nothing. The example creature is written from a text template instead of serde_json's `json!` macro, because `json!` sorts keys alphabetically by default, which would put `aliases` first and bury `name`. The template keeps the fields in the order a person fills them in. [CONTRIBUTING.md](../CONTRIBUTING.md) describes every field.
 
 ## Try it
 
@@ -302,7 +302,7 @@ Every check comes before the first write, and a test asserts that a refusal crea
 
 ## 🎄 Festive fact
 
-serde does no reflection at run time. `#[derive(Serialize)]` is a procedural macro: while your crate compiles, it writes an ordinary `impl Serialize` for the struct, with one call per field. That is why `rename_all` and `skip_serializing_if` cost nothing when the program runs, and why a typo in a field attribute is a compile error.
+serde does no reflection at run time. `#[derive(Serialize)]` is a procedural macro. While your crate compiles, it writes an ordinary `impl Serialize` for the struct, with one call per field. That is why `rename_all` and `skip_serializing_if` cost nothing when the program runs, and why a typo in a field attribute is a compile error.
 
 ## 🕯️ Before morning
 

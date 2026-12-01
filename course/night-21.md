@@ -16,7 +16,7 @@
 
 Rust's standard library can measure time (`std::time::Instant`, `SystemTime`) but it has no calendar. For that the program uses the **jiff** crate, and mostly one type from it, `jiff::civil::Date`: a year, a month and a day, with no time of day and no time zone.
 
-"Is it Christmas?" is a question about a date. With a full timestamp, an hour's difference between two time zones could give two answers. So [`src/calendar.rs`](../src/calendar.rs) touches the clock in two small functions, `today()` and `now()`, and everything else takes a `Date`. `today()` is one line, `jiff::Zoned::now().date()`: the moment and the zone, with both thrown away and the day kept. Here is the function that decides which date a command is about:
+"Is it Christmas?" is a question about a date. With a full timestamp, an hour's difference between two time zones could give two answers. So [`src/calendar.rs`](../src/calendar.rs) touches the clock in two small functions, `today()` and `now()`, and everything else takes a `Date`. `today()` is one line, `jiff::Zoned::now().date()`, which takes the moment and the zone and keeps only the day. Here is the function that decides which date a command is about:
 
 ```rust
 /// Parses `--date YYYY-MM-DD`, or returns today when it's absent.
@@ -33,7 +33,7 @@ pub fn parse_date(arg: Option<&str>) -> Result<Date> {
 
 `parse::<Date>()` works because jiff implements the standard `FromStr` trait for `Date`, the same trait behind `"25".parse::<u64>()`. `map_err` swaps jiff's error for a `TinselError` with the `bad-date` code and a hint the player can act on.
 
-`countdown`, `advent`, `tonight` and `random` all start here. That is what `--date` is for: it lets you, and the tests, pretend it's any night of the year.
+`countdown`, `advent`, `tonight` and `random` all start here. `--date` is there so that you, and the tests, can pretend it's any night of the year.
 
 ## Pure functions of a date
 
@@ -90,7 +90,7 @@ pub fn twelve_days(d: Date) -> Option<u8> {
 }
 ```
 
-The value matched is a tuple of month and day. `25..=31` is a range pattern, and `day @ 25..=31` means "match a day in that range and call it `day`". Most dates aren't one of the Twelve Days at all, hence `Option<u8>`. This is the commonest reckoning, with Christmas Day as the first day; some traditions start counting on 26 December, which puts Twelfth Night on 6 January.
+The value matched is a tuple of month and day. `25..=31` is a range pattern, and `day @ 25..=31` means "match a day in that range and call it `day`". Most dates aren't one of the Twelve Days at all, hence `Option<u8>`. This is the commonest reckoning, with Christmas Day as the first day. Some traditions start counting on 26 December, which puts Twelfth Night on 6 January.
 
 ## The moon, near enough
 
@@ -115,13 +115,13 @@ pub fn moon_age(d: Date) -> f64 {
 
 Count the days since a known new moon, then take the remainder after dividing by the length of a lunar month. `rem_euclid` is used instead of `%` because it never returns a negative number, so dates before 2000 work too.
 
-This is an approximation and the doc comment says so. The real time between new moons varies by several hours either side of the average, because the moon's orbit is not a circle. Expect the answer to be right to within about a day: good enough to say "the Cold Moon is full tonight" (the Cold Moon being a traditional name for December's full moon), not good enough to plan an eclipse. The test only asks for what the method can deliver: the full moon of 24 December 2026 must be reported on the 23rd or the 24th.
+This is an approximation and the doc comment says so. The real time between new moons varies by several hours either side of the average, because the moon's orbit is not a circle. Expect the answer to be right to within about a day, which is good enough to say "the Cold Moon is full tonight" (the Cold Moon being a traditional name for December's full moon) and not good enough to plan an eclipse. The test asks only for what the method can deliver, so the full moon of 24 December 2026 must be reported on the 23rd or the 24th.
 
 `moon(d)` turns the age into a named phase and an illumination from 0 to 1.
 
 ## The same all day
 
-`random` on its own seeds the generator from the clock (unless `TERMINAL_OF_TINSEL_SEED` is set), so every run is different. `random --daily` is the Fact of the Night, and it should be the same all day, for everyone. The whole trick is the seed:
+`random` on its own seeds the generator from the clock (unless `TERMINAL_OF_TINSEL_SEED` is set), so every run is different. `random --daily` is the Fact of the Night, and it should be the same all day, for everyone. That comes from the seed:
 
 ```rust
 /// The seed for the Fact of the Night: the same all day, for everyone.
@@ -130,9 +130,9 @@ pub fn daily_seed(d: Date) -> u64 {
 }
 ```
 
-Christmas Eve 2026 becomes the number 20261224. Feed that to the `Rng` you wrote on Night 4 and the "random" pick is fixed for the day and changes at midnight. This is also why the project keeps its own SplitMix64: a library generator may change its sequence between versions, and then two people on different releases would get different facts.
+Christmas Eve 2026 becomes the number 20261224. Feed that to the `Rng` you wrote on Night 4 and the "random" pick is fixed for the day and changes at midnight. This is also why the project keeps its own SplitMix64. A library generator may change its sequence between versions, and then two people on different releases would get different facts.
 
-In advent the fact comes from the guest behind the night's door: `advent_guest` finds the door, then picks one of that creature's facts with `Rng::new(daily_seed(d))`. The doors themselves are data, in [`packs/advent.json`](../packs/advent.json): 24 entries, each with a night, a creature id and a note.
+In advent the fact comes from the guest behind the night's door. `advent_guest` finds the door, then picks one of that creature's facts with `Rng::new(daily_seed(d))`. The doors themselves are data, in [`packs/advent.json`](../packs/advent.json), which holds 24 entries, each with a night, a creature id and a note.
 
 `tonight`'s double bill uses a related idea. `double_bill` shuffles the creatures once with a fixed seed, `Rng::new(25).shuffle(&mut order)`, so the running order is the same for everyone, then moves along it one place a night by counting days since 1 January 2000. A test checks every night of more than two years for a repeated bill.
 
@@ -172,7 +172,7 @@ pub fn big_number(p: &Painter, n: i64) -> Vec<String> {
 }
 ```
 
-A terminal prints a line at a time, so the function works row by row: for row 0, take row 0 of every digit and join them. Each `#` becomes two characters wide because terminal cells are about twice as tall as they are wide.
+A terminal prints a line at a time, so the function works row by row. For row 0 it takes row 0 of every digit and joins them. Each `#` becomes two characters wide because terminal cells are about twice as tall as they are wide.
 
 Here it is, piped and so in plain mode:
 
@@ -201,9 +201,9 @@ Tonight's moon: Waxing Gibbous (94% lit)
 Next special night: Christmas Eve on 24 December (3 sleeps)
 ```
 
-The lines under the door come from `calendar::notes`, which gathers whatever is true of the date: a feast, a film anniversary, a full moon, the Yule Lads, the Twelve Days. The solstice note is hedged in the code as well as on screen: the solstice usually falls on 21 or 22 December, depending on the year, and the table holds one fixed date. (Under the old Julian calendar the longest night had drifted to about 13 December, which is why St Lucy's night is also Lussi's long night.)
+The lines under the door come from `calendar::notes`, which gathers whatever is true of the date: a feast, a film anniversary, a full moon, the Yule Lads, the Twelve Days. The solstice note is hedged in the code as well as on screen, because the solstice usually falls on 21 or 22 December, depending on the year, and the table holds one fixed date. (Under the old Julian calendar the longest night had drifted to about 13 December, which is why St Lucy's night is also Lussi's long night.)
 
-`render::ticket` draws `tonight`'s double bill as a cinema ticket: the box from Night 9 with a double border and rows of `- - -` for the perforation. As everywhere, `calendar.rs` decides what is true of a date and `render.rs` only turns those values into lines.
+`render::ticket` draws `tonight`'s double bill as a cinema ticket, using the box from Night 9 with a double border and rows of `- - -` for the perforation. As everywhere, `calendar.rs` decides what is true of a date and `render.rs` only turns those values into lines.
 
 ## Try it
 

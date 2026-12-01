@@ -36,7 +36,7 @@ cargo add clap@4.6.7 --features derive,wrap_help
 clap = { version = "4.6.7", features = ["derive", "wrap_help"] }
 ```
 
-A **crate** is a Rust library, published on [crates.io](https://crates.io). The version `4.6.7` means "4.6.7 or any newer 4.x": Cargo trusts that releases with the same first number are compatible, and `Cargo.lock` records the one it picked.
+A **crate** is a Rust library, published on [crates.io](https://crates.io). The version `4.6.7` means "4.6.7 or any newer 4.x", because Cargo trusts that releases with the same first number are compatible. `Cargo.lock` records the one it picked.
 
 **Features** are optional parts of a crate. `derive` is the part of clap that lets us describe the command line as a struct, and `wrap_help` makes the help text wrap to the width of the terminal. We use the same versions and features as the finished program all the way through, so its code and yours stay interchangeable.
 
@@ -99,17 +99,17 @@ Start here:  terminal-of-tinsel list
 
 The first build takes a little while, because Cargo compiles clap and the crates clap uses. After that, only your own code is rebuilt.
 
-There's a lot of new Rust in those thirty-odd lines, so let's take it from the top.
+There's a lot of new Rust in those thirty-odd lines, so here it is from the top.
 
 **`use clap::{Parser, Subcommand};`** brings two names from the clap crate into this file, so we can write `Parser` instead of `clap::Parser`.
 
-**`const GREETING: &str = "...";`** is a constant: a value fixed at compile time, with its name in capitals. Its type is `&str`, a piece of text. Constants must have their type written out. There's more to say about `&str`, and tomorrow we'll say it.
+**`const GREETING: &str = "...";`** is a constant: a value fixed at compile time, with its name in capitals. Its type is `&str`, a piece of text. Constants must have their type written out. There's more to say about `&str`, which waits until tomorrow.
 
 **`struct Cli { ... }`** declares a struct: a named bundle of fields. This one has a single field, `command`. The struct is the *description* of our command line, and the lines above it turn that description into a parser:
 
-- `#[derive(Debug, Parser)]` is an attribute. It asks the compiler to write some code for this struct: `Debug`, so the struct can be printed for debugging, and `Parser`, which is clap's and gives the struct a `parse()` function. Night 5 explains derives properly. For now: it's code you didn't have to type.
+- `#[derive(Debug, Parser)]` is an attribute. It asks the compiler to write some code for this struct: `Debug`, so the struct can be printed for debugging, and `Parser`, which is clap's and gives the struct a `parse()` function. Night 5 explains derives properly. For now, treat it as code you didn't have to type.
 - `#[command(name = "terminal-of-tinsel", version)]` passes settings to clap: the program's name, and that it should have a `--version` flag.
-- The `///` lines are **doc comments**. Ordinary comments start with `//` and are ignored. Doc comments are attached to the thing below them, and clap reads them: this one becomes the description at the top of `--help`.
+- The `///` lines are **doc comments**. Ordinary comments start with `//` and are ignored. Doc comments are attached to the thing below them, and clap reads them. This one becomes the description at the top of `--help`.
 
 **`enum Command { List }`** declares an enum: a type whose value is exactly one of a list of **variants**. Tonight there's one variant, `List`. By Night 10 there will be three, and the finished program has twelve. Its doc comment becomes the subcommand's line in the help.
 
@@ -131,7 +131,7 @@ fn main() {
 
 `match` looks at a value and runs the first arm whose **pattern** fits. `None` fits when no subcommand was given. `Some(Command::List)` fits when one was, and it was `List`. The `::` in `Command::List` means "the `List` inside `Command`", the same `::` as in `Cli::parse`.
 
-A `match` must cover every possibility. Tonight's "Try it" has you add a variant and watch the compiler point at the `match` you forgot to update. This is the best thing about enums in Rust: add a command and the compiler lists every place that needs to know.
+A `match` must cover every possibility. Tonight's "Try it" has you add a variant and watch the compiler point at the `match` you forgot to update. This is the best thing about enums in Rust, because when you add a command the compiler lists every place that needs to know.
 
 `welcome` is an ordinary function. Inside `println!`, `{GREETING}` puts the constant's text into the line, and an empty `println!()` prints a blank line. The curly quotation marks are ordinary characters in the text.
 
@@ -208,7 +208,7 @@ git commit -m "feat: a command line with a welcome"
 
 - Run `cargo run -q -- help list`. Every subcommand gets its own help page.
 - Change the doc comment on `List` and look at `--help` again.
-- Add a second variant, `Random`, with a doc comment, and build. The compiler refuses with "non-exhaustive patterns: `Some(Command::Random)` not covered" and points at the `match`. Add an arm that prints a line, or take the variant out again: we add it for real on Night 4.
+- Add a second variant, `Random`, with a doc comment, and build. The compiler refuses with "non-exhaustive patterns: `Some(Command::Random)` not covered" and points at the `match`. Add an arm that prints a line, or take the variant out again, because we add it properly on Night 4.
 - Replace `cli.command` with `dbg!(cli.command)` and run it with and without `list`. `dbg!` prints a value in its `Debug` form and passes it on, which is what the `Debug` derive is for.
 
 ## 🎄 Festive fact

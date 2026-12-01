@@ -28,7 +28,7 @@ Rust is installed with **rustup**, a small tool that fetches the compiler and ke
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-On Windows, download and run `rustup-init.exe` from [rustup.rs](https://rustup.rs). It will ask to install Microsoft's C++ build tools if you don't have them; say yes, because Rust uses their linker.
+On Windows, download and run `rustup-init.exe` from [rustup.rs](https://rustup.rs). It will ask to install Microsoft's C++ build tools if you don't have them. Say yes, because Rust uses their linker.
 
 Then open a *new* terminal and check:
 
@@ -72,7 +72,7 @@ edition = "2024"
 [dependencies]
 ```
 
-Rust calls a project like this a **package**, and the thing it compiles a **crate**. The `name` is what the program file will be called. The `version` starts at `0.1.0`; on Night 2 the program will learn to print it.
+Rust calls a project like this a **package**, and the thing it compiles a **crate**. The `name` is what the program file will be called. The `version` starts at `0.1.0`, and on Night 2 the program will learn to print it.
 
 The **edition** is which dialect of Rust the code is written in. Every few years the language makes changes that would break old code, such as new keywords, and bundles them into an edition: 2015, 2018, 2021 and 2024. Your code opts in by naming one, and old code keeps compiling under its old edition. We use 2024, the newest.
 
@@ -91,10 +91,10 @@ fn main() {
 Three things to know:
 
 - **`fn main()`** is where the program starts. `fn` declares a function, and Rust looks for one called `main`.
-- **`println!`** prints a line. The `!` means it's a *macro*, not a function: code that writes code at compile time. `println!` needs to be one because it checks its text against its arguments before the program ever runs. You'll use macros long before you need to write one.
-- Statements end with a **semicolon**, and blocks are wrapped in braces. Indentation is four spaces. There's a tool that settles all of that, `cargo fmt`, which we'll meet properly on Night 8; run it whenever you like.
+- **`println!`** prints a line. The `!` marks it as a *macro* and not a function. A macro is code that writes code at compile time. `println!` needs to be one because it checks its text against its arguments before the program ever runs. You'll use macros long before you need to write one.
+- Statements end with a **semicolon**, and blocks are wrapped in braces. Indentation is four spaces. There's a tool that settles all of that, `cargo fmt`. We'll meet it properly on Night 8, but you can run it whenever you like.
 
-A string in Rust is always UTF-8, so the tree emoji needs no special handling. If your terminal shows a box instead of a tree, its font has no emoji; the program is still correct.
+A string in Rust is always UTF-8, so the tree emoji needs no special handling. If your terminal shows a box instead of a tree, its font has no emoji, and the program is still correct.
 
 Run it:
 
@@ -108,7 +108,7 @@ cargo run
 🎄 The tree is lit.
 ```
 
-`cargo run` compiles the program if anything has changed, then runs it. The first three lines are Cargo talking; the last is your program. (The path and the time will be your own.) Add `-q`, for quiet, and Cargo keeps its remarks to itself:
+`cargo run` compiles the program if anything has changed, then runs it. The first two lines are Cargo talking, and the last is your program. (The path and the time will be your own.) Add `-q`, for quiet, and Cargo keeps its remarks to itself:
 
 ```bash
 cargo run -q
@@ -128,14 +128,14 @@ cargo run -q
 
 On Windows it's `.\target\debug\terminal-of-tinsel.exe`.
 
-This is a **debug** build: quick to compile, slow to run, and full of information for debuggers. `cargo build` makes the same file without running it. When you want the one you'd give to somebody, ask for a **release** build:
+This is a **debug** build, which is quick to compile, slow to run and full of information for debuggers. `cargo build` makes the same file without running it. When you want the one you'd give to somebody, ask for a **release** build:
 
 ```bash
 cargo build --release
 ./target/release/terminal-of-tinsel
 ```
 
-The release build takes longer to compile because the compiler spends the time optimising. On Linux tonight's debug program is about four megabytes and the release one about 450 kilobytes; yours will differ. Either file is the whole program. Nothing else needs installing to run it.
+The release build takes longer to compile because the compiler spends the time optimising. On Linux tonight's debug program is about four megabytes and the release one about 450 kilobytes, though yours will differ. Either file is the whole program, and nothing else needs installing to run it.
 
 The `target` folder is disposable. Delete it (or run `cargo clean`) and the next build makes it again. That's why `.gitignore` lists it.
 
@@ -157,7 +157,7 @@ The commit message follows a convention called [Conventional Commits](https://ww
 - Change the message and run `cargo run -q` again.
 - Break something: delete the closing `"` and run it. Read the whole error. Rust's compiler errors name the file, the line and the column, draw an arrow at the spot and often suggest the fix. They're long because they're trying to help.
 - Print two things: `println!("{} sleeps until {}", 24, "Christmas");`. Each `{}` is filled by the next argument. If you give it too few, the program won't compile, which is the macro doing its checking.
-- Run `cargo run` twice in a row. The second time there's no "Compiling" line: nothing changed, so nothing was rebuilt.
+- Run `cargo run` twice in a row. The second time there's no "Compiling" line, because nothing changed and so nothing was rebuilt.
 
 ## 🎄 Festive fact
 

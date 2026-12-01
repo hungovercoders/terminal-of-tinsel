@@ -33,7 +33,7 @@ Your own copy is not finished with. The names you have used since Night 3 are th
 ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
 ```
 
-ratatui is a library for drawing full-screen terminal programs. It does not talk to the terminal itself: a *backend* does, and crossterm is the backend that works on Linux, macOS and Windows. Asking for the `crossterm` feature brings it in and re-exports it as `ratatui::crossterm`, which is why you will not see a separate `crossterm` line in [`Cargo.toml`](../Cargo.toml). There is one copy, and it is always the version ratatui was built against.
+ratatui is a library for drawing full-screen terminal programs. It does not talk to the terminal itself. A *backend* does, and crossterm is the backend that works on Linux, macOS and Windows. Asking for the `crossterm` feature brings it in and re-exports it as `ratatui::crossterm`, which is why you will not see a separate `crossterm` line in [`Cargo.toml`](../Cargo.toml). There is one copy, and it is always the version ratatui was built against.
 
 `default-features = false` switches off what ratatui would otherwise add: a calendar widget, macros, a layout cache and coloured underlines. The program uses none of them, and the house rule is to keep dependencies few.
 
@@ -61,7 +61,7 @@ pub fn run(app: &mut impl App, what: &str) -> Result<()> {
 }
 ```
 
-`ratatui::try_init()` enables raw mode, enters the alternate screen and returns a `Terminal` to draw on. `ratatui::restore()` reverses both. Look at the order of the last three lines. There is no `?` on the `event_loop` line: the result is kept in a variable, the terminal is restored, and only then is the error passed up. With a `?` there, a failure would return early and skip the restore.
+`ratatui::try_init()` enables raw mode, enters the alternate screen and returns a `Terminal` to draw on. `ratatui::restore()` reverses both. Look at the order of the last three lines. There is no `?` on the `event_loop` line. The result is kept in a variable, the terminal is restored, and only then is the error passed up. With a `?` there, a failure would return early and skip the restore.
 
 `try_init` also installs a panic hook that restores the terminal before a panic message is printed, so even a bug leaves the shell usable.
 
@@ -87,9 +87,9 @@ pub trait App {
 }
 ```
 
-Four methods have no body, so every `App` must write them. Two have a body, which is a **default**: a screen that never animates leaves them alone and gets `None` and "do nothing".
+Four methods have no body, so every `App` must write them. Two have a body, which is a **default**, so a screen that never animates leaves them alone and gets `None` and "do nothing".
 
-Read the `self` in each signature, because the borrowing rules from Night 3 are doing real work here. `on_key` and `on_tick` take `&mut self`: they change the state. `draw` takes `&self`: it may look at the state and may not change it. The compiler enforces that, so "drawing never changes anything" is a fact about this program, not a convention somebody might forget. Tomorrow night's tests lean on it.
+Read the `self` in each signature, because the borrowing rules from Night 3 matter here. `on_key` and `on_tick` take `&mut self` because they change the state. `draw` takes `&self`, so it may look at the state and may not change it. The compiler enforces that, so "drawing never changes anything" is a fact about this program, not a convention somebody might forget. Tomorrow night's tests lean on it.
 
 `run` takes `app: &mut impl App`, which reads as "a mutable borrow of any type that implements `App`". The explorer, the quiz and Guess the Guest are three such types, and they share this one loop.
 
@@ -129,15 +129,13 @@ fn event_loop(terminal: &mut DefaultTerminal, app: &mut impl App) -> io::Result<
 }
 ```
 
-That is the whole engine. Each time round:
+Each time round, the loop does three things:
 
-1. **Measure and draw.** The app is told the terminal's size, then asked to draw. `terminal.draw` hands the closure a `Frame`, and the app paints the *entire* screen onto it, every time. This is called immediate mode: there are no widgets that live between frames and need updating, only a function from the state to a picture. ratatui keeps the previous frame and sends the terminal only the cells that changed.
+1. It measures and draws. The app is told the terminal's size, then asked to draw. `terminal.draw` hands the closure a `Frame`, and the app paints the *entire* screen onto it, every time. This is called immediate mode, in which there are no widgets that live between frames and need updating, only a function from the state to a picture. ratatui keeps the previous frame and sends the terminal only the cells that changed.
 
-2. **Wait.** `event::read()` blocks until something happens. A still screen (`tick_every()` is `None`) goes straight to it and sleeps there, using no processor at all. An animated screen first calls `event::poll` with the time left until its next tick, which returns `true` if an event arrived in that time and `false` if the time ran out.
+2. It waits. `event::read()` blocks until something happens. A still screen (`tick_every()` is `None`) goes straight to it and sleeps there, using no processor at all. An animated screen first calls `event::poll` with the time left until its next tick, which returns `true` if an event arrived in that time and `false` if the time ran out.
 
-3. **Update.** A key goes to `on_key`. If a tick is due, `on_tick` runs. Then round again, where the new state is drawn.
-
-Two details are worth a second look.
+3. It updates. A key goes to `on_key`. If a tick is due, `on_tick` runs. Then round again, where the new state is drawn.
 
 The `if let ... && ...` tests a pattern and a condition in one go: "if this event is a key, and the key is a press". Windows reports a key going down and coming back up as two events, and without the second half every key there would count twice.
 
@@ -183,7 +181,7 @@ fn require_terminal(what: &str, instead: &str) -> Result<()> {
 }
 ```
 
-`is_terminal` comes from the standard library's `IsTerminal` trait. Both ends are checked: the output must be a screen and the input must be a keyboard. You can see it refuse by taking the keyboard away:
+`is_terminal` comes from the standard library's `IsTerminal` trait. Both ends are checked, because the output must be a screen and the input a keyboard. You can see it refuse by taking the keyboard away:
 
 ```bash
 cargo run -q -- creature < /dev/null
@@ -194,7 +192,7 @@ error: the Midwinter Special needs a terminal to play on (stdout or stdin is not
 hint: use --json for the data, name a creature to print its page, or tune in from a shell
 ```
 
-The exit code is 1. `Code::NoTerminal` is one of the stable codes from Night 7, spelled `no-terminal` when an error is printed as JSON. The hint says what a script should do instead, and it is true: in `main.rs` the `--json` branch returns the data before `require_terminal` is ever reached, so `creature --json` works in a pipe.
+The exit code is 1. `Code::NoTerminal` is one of the stable codes from Night 7, spelled `no-terminal` when an error is printed as JSON. The hint says what a script should do instead, and the advice holds. In `main.rs` the `--json` branch returns the data before `require_terminal` is ever reached, so `creature --json` works in a pipe.
 
 ## Try it
 
@@ -204,7 +202,7 @@ The exit code is 1. `Code::NoTerminal` is one of the stable codes from Night 7, 
 
 ## 🎄 Festive fact
 
-The `if let ... && ...` in the loop is a *let chain*. They became stable in Rust 1.88, in June 2025, and only for code on the 2024 edition. That is one reason `Cargo.toml` says `rust-version = "1.88"`: an older compiler stops with a clear message about the version instead of a confusing syntax error.
+The `if let ... && ...` in the loop is a *let chain*. They became stable in Rust 1.88, in June 2025, and only for code on the 2024 edition. That is one reason `Cargo.toml` says `rust-version = "1.88"`, so that an older compiler stops with a clear message about the version instead of a confusing syntax error.
 
 ## 🕯️ Before morning
 

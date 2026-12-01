@@ -33,7 +33,7 @@ Four fields of the model belong to search: whether it is on, what has been typed
         }
 ```
 
-That `return` is the whole idea of a mode. While searching, `q` does not quit and `g` does not open the gallery, because the ordinary `match` is never reached. They are letters, and somebody may be looking for a goat. Only Ctrl+C is checked before this line, so it still works, and one of the tests is named for it: `ctrl_c_quits_from_anywhere_even_a_search`.
+That `return` is what makes it a mode. While searching, `q` does not quit and `g` does not open the gallery, because the ordinary `match` is never reached. They are letters, and somebody may be looking for a goat. Only Ctrl+C is checked before this line, so it still works, and one of the tests is named for it: `ctrl_c_quits_from_anywhere_even_a_search`.
 
 ## Typing
 
@@ -119,7 +119,7 @@ pub fn fold(ch: char) -> char {
 }
 ```
 
-The doc comment carries the design: one character in, exactly one out. That promise is what the search is built on.
+The doc comment states the design, which is one character in and exactly one out. The search depends on that promise.
 
 ## Finding the needle
 
@@ -150,13 +150,13 @@ pub fn search(creatures: &[Creature], query: &str) -> Vec<Hit> {
 
 Start in the middle. Each text is turned into two vectors of characters: `chars`, as written, and `folded`, lowercased and unaccented. Because `fold` is one for one, position 12 in `folded` is position 12 in `chars`. The match is found in the folded copy and the snippet is cut from the original, so a search for `gryla` shows `Grýla` in its results with the accent intact.
 
-Why vectors of `char` at all? A Rust `String` is UTF-8 bytes, and a character takes between one and four of them: `a` is one byte, `ý` is two. Positions in a string are byte positions, and slicing in the middle of a character panics. Tonight's code wants "thirty characters either side", which is simple arithmetic on a `Vec<char>` and a hazard on a `&str`.
+The vectors of `char` are there because a Rust `String` is UTF-8 bytes, and a character takes between one and four of them. `a` is one byte and `ý` is two. Positions in a string are byte positions, and slicing in the middle of a character panics. Tonight's code wants "thirty characters either side", which is simple arithmetic on a `Vec<char>` and a hazard on a `&str`.
 
 Now the iterator methods, from the inside out:
 
-- `folded.windows(n)` gives every run of `n` neighbouring items: for `[k, r, a, m]` and 2, that is `[k, r]`, `[r, a]`, `[a, m]`. If the needle is longer than the text there are no windows at all, and no panic.
+- `folded.windows(n)` gives every run of `n` neighbouring items. For `[k, r, a, m]` and 2, that is `[k, r]`, `[r, a]`, `[a, m]`. If the needle is longer than the text there are no windows at all, and no panic.
 - `.position(|w| w == needle)` returns the index of the first window equal to the needle, as an `Option<usize>`.
-- The `?` after it is the operator you know from `Result`, working on an `Option`: if there is no match, the closure returns `None` straight away.
+- The `?` after it is the operator you know from `Result`, working on an `Option`. If there is no match, the closure returns `None` straight away.
 - `find_map` runs that closure over a creature's fields and stops at the first `Some`. Each creature appears at most once.
 - `filter_map` runs over the creatures and keeps only those that produced a hit.
 
@@ -216,7 +216,7 @@ fn snippet(chars: &[char], at: usize, len: usize) -> String {
 }
 ```
 
-Thirty characters each side of the match. Both ends are clamped: `saturating_sub` stops `from` at zero, and `.min(chars.len())` stops `to` at the end. An ellipsis goes on only where something was cut, which is why `Grýla` alone has none and the Tomte's line has one at the front. A `const` inside a function is visible only there.
+Thirty characters each side of the match. Both ends are clamped, with `saturating_sub` stopping `from` at zero and `.min(chars.len())` stopping `to` at the end. An ellipsis goes on only where something was cut, which is why `Grýla` alone has none and the Tomte's line has one at the front. A `const` inside a function is visible only there.
 
 ## Showing the results
 
@@ -262,11 +262,11 @@ The typing is tested separately, in `search_finds_lore_and_opens_the_creature` i
 
 ## 🎄 Festive fact
 
-`char::to_lowercase` returns an iterator, not a `char`, because lowercasing one character can produce more than one. The capital dotted İ used in Turkish (U+0130) lowercases to two: an `i` followed by a combining dot. That is why `fold` says `.next().unwrap_or(ch)`: it takes the first character and keeps its one-in, one-out promise.
+`char::to_lowercase` returns an iterator, not a `char`, because lowercasing one character can produce more than one. The capital dotted İ used in Turkish (U+0130) lowercases to two: an `i` followed by a combining dot. That is why `fold` says `.next().unwrap_or(ch)`, which takes the first character and keeps its one-in, one-out promise.
 
 ## 🕯️ Before morning
 
-A creature's `powers` and `weaknesses` are on its Stat Card, but search does not look there: `riding company`, one of Lussi's powers, finds nobody. Add both to `fields`, and write a test that proves it.
+A creature's `powers` and `weaknesses` are on its Stat Card, but search does not look there, so `riding company`, one of Lussi's powers, finds nobody. Add both to `fields`, and write a test that proves it.
 
 Hint: copy the `c.legacy` line at the end of `fields` twice and change the label and the field. Where you put them in the list is their rank, so decide whether a power should beat a quote. For the test, copy `film_notes_are_searched` and expect `hits[0].field` to be your new label.
 
