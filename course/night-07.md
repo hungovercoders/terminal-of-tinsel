@@ -168,7 +168,7 @@ Now two methods. They go inside `impl Vault`, after `by_pack`:
     }
 ```
 
-`find` returns `Result<&Creature>`, which is a borrowed creature or an error saying why not. It works in three steps.
+`find` returns `Result<&Creature>`, a borrowed creature or an error saying why not. It works in three steps.
 
 First, **normalise** the query (below), so that case, accents and punctuation don't matter. `names` is a closure that lists everything a creature answers to, normalised the same way: its id, its name and its aliases.
 
@@ -249,7 +249,7 @@ fn levenshtein(a: &str, b: &str) -> usize {
 
 **`levenshtein`** counts the fewest single-letter insertions, deletions and substitutions that turn one string into another. "krampsu" is two edits from "krampus".
 
-**`unknown`** builds the error. Its slice patterns include `[first @ .., last]`, meaning "at least one item, with the last one called `last` and the rest `first`". That's how three suggestions become "A, B or C". `{query:?}` prints the query in quotes.
+**`unknown`** builds the error. Its slice patterns include `[first @ .., last]`, meaning "at least one item; call the last one `last` and the rest `first`". That's how three suggestions become "A, B or C". `{query:?}` prints the query in quotes.
 
 ## The command
 
@@ -312,7 +312,7 @@ fn run(cli: Cli) -> Result<()> {
 
 Then `main` returns an **exit code**. A misused command exits with 2, as clap's own errors do, and our other errors with 1. (The finished program is plainer still and exits with 1 for every error of its own.)
 
-Now the `?` at the end of two arms. If the value is an `Err`, it returns it from the current function straight away, and otherwise it carries on with the value inside. It's the whole of error handling in most Rust code, and it only works in a function that itself returns a `Result`.
+The `?` at the end of two arms returns an `Err` from the current function straight away, and otherwise carries on with the value inside. It's the whole of error handling in most Rust code, and it only works in a function that itself returns a `Result`.
 
 Last, replace `random` and add `creature`, at the end of the file:
 
@@ -387,7 +387,7 @@ git commit -m "feat: find a creature by name, with errors and exit codes"
 
 ## Try it
 
-- Run `cargo run -q -- creature krampsu > out.txt`. The error still appears on screen and `out.txt` is empty, because stdout was redirected and stderr was not. Delete the file.
+- Run `cargo run -q -- creature krampsu > out.txt`. The error still appears on screen and `out.txt` is empty, as stdout was redirected and stderr was not. Delete the file.
 - Remove the `?` after `creature(&vault, &name.join(" "))`. The compiler complains that the `match` arms have different types, `()` from the others and a `Result` from this one. Put it back.
 - Add a fourth variant to `Code` and build. The `match` in `exit_code` no longer covers everything, and the compiler says so.
 

@@ -191,7 +191,7 @@ pub fn creature(p: &Painter, c: &Creature, pack_name: &str) -> String {
 }
 ```
 
-There's nothing new in it, only lines pushed onto a `Vec`, each wrapped and painted by the `Painter`. The difference from last night is the colours. The title and the portrait use the creature's `primary`, and the headings its `accent`. The portrait's lines are painted but never wrapped, because a drawing has to keep its shape.
+It has nothing new, only lines pushed onto a `Vec`, each wrapped and painted by the `Painter`. The difference from last night is the colours. The title and the portrait use the creature's `primary`, and the headings its `accent`. The portrait's lines are painted but never wrapped, because a drawing has to keep its shape.
 
 The other pages should wear the creature's colours too. In `list`, change `p.bold(&name, SNOW)` to:
 
@@ -237,7 +237,7 @@ In `src/cli.rs`, add a flag as the first field of `Cli`:
     pub json: bool,
 ```
 
-Now those `Serialize` derives. **`Serialize`** is `Deserialize` backwards, the ability to be written out as data. With both, a `Creature` makes the round trip from JSON to struct and back. The attributes on its fields tidy the output:
+**`Serialize`** is `Deserialize` backwards, the ability to be written out as data. With both, a `Creature` makes the round trip from JSON to struct and back. The attributes on its fields tidy the output:
 
 - `rename_all = "camelCase"` works in both directions, so `host_intro` is written as `hostIntro`.
 - `skip_serializing_if = "Vec::is_empty"` leaves a field out when the named function says so. A creature with no aliases has no `aliases` key, instead of an empty list.
@@ -288,7 +288,7 @@ Add a method to `impl TinselError`, after `with_hint`, and a test in the tests m
     }
 ```
 
-`Wrapped` is a struct declared inside a function, used once, to put the error under an `"error"` key. It holds a *reference*, and a struct that holds a reference must say how long the reference lives, so `<'a>` names a lifetime and `&'a TinselError` uses it. Read it as "a `Wrapped` can't outlive the error it points at". The compiler checks that, and we only had to give it a name to check with. `r#"..."#` is a raw string, in which quotes need no escaping.
+`Wrapped` is a struct declared inside a function, used once, to put the error under an `"error"` key. It holds a *reference*, and a struct that holds a reference must say how long the reference lives, so `<'a>` names a lifetime and `&'a TinselError` uses it. Read it as "a `Wrapped` can't outlive the error it points at". The compiler checks that. We only had to give it a name to check with. `r#"..."#` is a raw string, in which quotes need no escaping.
 
 ## main
 
@@ -412,7 +412,7 @@ fn print_json<T: Serialize + ?Sized>(value: &T) -> Result<()> {
 }
 ```
 
-Every command now starts the same way. If `self.json` is set it prints the data and returns, and otherwise it draws.
+Every command now starts the same way. If `self.json` is set it prints the data and returns. Otherwise it draws.
 
 - **`FactJson<'a>`** borrows its three strings, with the same lifetime annotation as `Wrapped`.
 - **`serde_json::json!`** builds a one-off value from something that looks like JSON, for the welcome, which has no struct.
@@ -545,16 +545,16 @@ git commit -m "feat: creature pages, portraits and --json"
 
 ## The end of the build-along
 
-That's the last line you type from a lesson. What you have is a small, complete program: three commands and a welcome, 22 creatures in four embedded packs, a `Vault`, a seeded `Rng`, a `TinselError` with stable codes, lookup with aliases and "did you mean", a `Painter` with a plain mode, `--json` throughout, and 24 tests.
+That's the last line you type from a lesson. You have a small, complete program: three commands and a welcome, 22 creatures in four embedded packs, a `Vault`, a seeded `Rng`, a `TinselError` with stable codes, lookup with aliases and "did you mean", a `Painter` with a plain mode, `--json` throughout, and 24 tests.
 
-It's also a faithful miniature of the finished one. Your seven files have the same names, and most of your functions the same signatures, as [`src/cli.rs`](../src/cli.rs), [`src/creatures.rs`](../src/creatures.rs), [`src/error.rs`](../src/error.rs), [`src/host.rs`](../src/host.rs), [`src/render.rs`](../src/render.rs), [`src/rng.rs`](../src/rng.rs) and [`src/main.rs`](../src/main.rs). Open any of them beside yours. The finished `Creature` reads the fields we skipped (`debut`, `film`, `myths`, `quotes`, `stats`, `powers`, `weaknesses`, `legacy`), and its page has sections for them. One difference is deliberate. The finished page doesn't print the portrait, because the portrait's home is the full-screen explorer.
+It's also a faithful miniature of the finished one. Your seven files have the same names, and most of your functions the same signatures, as [`src/cli.rs`](../src/cli.rs), [`src/creatures.rs`](../src/creatures.rs), [`src/error.rs`](../src/error.rs), [`src/host.rs`](../src/host.rs), [`src/render.rs`](../src/render.rs), [`src/rng.rs`](../src/rng.rs) and [`src/main.rs`](../src/main.rs). Open any of them beside yours. The finished `Creature` reads the fields we skipped (`debut`, `film`, `myths`, `quotes`, `stats`, `powers`, `weaknesses`, `legacy`), and its page has sections for them. One difference is deliberate. The finished page doesn't print the portrait, because its home is the full-screen explorer.
 
 **From tomorrow the lessons change.** The program becomes too big to type in an evening, so Nights 11 to 24 teach each idea with the key code quoted from the finished repository, the clone you made on Night 5, and point at the file for the rest. Keep your own project, as it's the best place to try things.
 
 ## Try it
 
 - If you have `jq`: `cargo run -q -- list --json | jq '.[].name'`.
-- Run `cargo run -q -- --json` and compare the order of the keys with the order in the `json!` call. They've been sorted, as tonight's fact explains.
+- Run `cargo run -q -- --json` and compare the order of the keys with the order in the `json!` call. Tonight's fact explains why they're sorted.
 - Change a `primary` colour in a creature's JSON to `"#12345"` and run `cargo test`. The data test names the creature and the bad value. Restore it with `git checkout packs`.
 
 ## 🎄 Festive fact
