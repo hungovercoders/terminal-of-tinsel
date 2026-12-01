@@ -16,7 +16,7 @@ fn is_engraving(pack: Option<&Pack>) -> bool {
 /// A block of terminal text with a button to copy it.
 fn code(text: &str) -> String {
     format!(
-        "<div class=\"code\"><pre><code>{}</code></pre><button class=\"copy\" type=\"button\" hidden>Copy</button></div>",
+        "<div class=\"code\"><pre tabindex=\"0\"><code>{}</code></pre><button class=\"copy\" type=\"button\" hidden>Copy</button></div>",
         esc(text)
     )
 }

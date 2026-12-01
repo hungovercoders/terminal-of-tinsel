@@ -70,7 +70,14 @@ pub fn shell(page: &Page, base: &str) -> String {
 <meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{NAME}: the creatures of Christmas folklore, live in your terminal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{og_title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{image}">
 <link rel="icon" href="{FAVICON}">
 <link rel="preload" href="{root}static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}static/fonts/mountains-of-christmas-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -113,6 +120,8 @@ pub fn shell(page: &Page, base: &str) -> String {
 "##,
         title = esc(&title),
         og_title = esc(&page.title),
+        // The card other sites show beside a link. They need its full address.
+        image = esc(&format!("{base}static/og-image.png")),
         description = esc(&page.description),
         background = crate::BACKGROUND,
         home = current("home"),

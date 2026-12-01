@@ -38,7 +38,7 @@ pages:
 
 # The site-wide share image the smoke test asserts. '' skips the assertion.
 smoke:
-  og_image_path: /og-image.png
+  og_image_path: /static/og-image.png
 
 # Your security-headers file, for the CSP-drift check: public/_headers
 # (Cloudflare Pages / Netlify), worker/headers.json, or on a host that can't
@@ -47,6 +47,11 @@ smoke:
 headers:
   source: public/_headers
   format: cloudflare-text
+
+# The privacy page is written in Rust, in the site generator, so it has no
+# privacy.html in the repository for the check to find by name.
+privacy:
+  page: site/src/pages.rs
 
 # If you serve an API, copy the `api:` block from the schema reference
 # above. Under `ui` the four API checks are installed once the repo shows an

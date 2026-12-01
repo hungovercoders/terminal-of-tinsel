@@ -79,6 +79,19 @@ built in GitHub Actions, not by Cloudflare's own builds, because the build needs
 - **wrangler** is pinned in `package-lock.json`; dependabot proposes its updates.
 - To deploy by hand, run the "Website" workflow from the Actions tab.
 
+### The checks on the website
+
+slopstopper's `ui` profile checks the site on every pull request: smoke, navigation journeys, accessibility,
+SEO tags, broken links, the sitemap, robots.txt and llms.txt, Core Web Vitals, a security scan, and that the
+privacy page and the CSP register match the configuration. Each one runs `npm run build`, which builds the
+site for `http://localhost:8080/`, and serves it with `slopstopper serve`.
+
+- To run one locally: `npm run build`, then `slopstopper serve` in another terminal, then for example
+  `slopstopper run reliability:accessibility http://localhost:8080`.
+- `npm run build` is for the checks only. The deploy and the previews build with `cargo run`, for the real
+  address.
+- The share card is `site/static/og-image.png`, 1200 by 630. Every page names it in its `og:image` tag.
+
 ### Previews
 
 `.github/workflows/site-preview.yml` builds every pull request and puts it up with `wrangler preview`

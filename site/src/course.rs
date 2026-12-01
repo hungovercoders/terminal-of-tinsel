@@ -139,7 +139,10 @@ fn render(markdown: &str) -> String {
     });
     let mut out = String::new();
     html::push_html(&mut out, events);
-    out
+    // A listing that scrolls sideways has to be reachable from the keyboard.
+    // Raw HTML in a lesson was turned into text above, so every `<pre>` here
+    // is one the renderer wrote.
+    out.replace("<pre>", "<pre tabindex=\"0\">")
 }
 
 /// Where a link in a lesson leads on the website.

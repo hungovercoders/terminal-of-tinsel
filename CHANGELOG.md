@@ -2,10 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- Links to the website now show a share card on social sites and in chat apps.
+
 ### Fixed
 
 - The website's own address, and each folder's, showed the 404 page: the builder now writes the
   rewrites that serve `index.html` there.
+- On the website, the host's name under the closing line was too faint to read, and code blocks that scroll
+  sideways could not be reached from the keyboard.
 
 ### Changed
 
@@ -21,6 +27,8 @@
 - A workflow that builds the website and deploys it to Cloudflare, at terminaloftinsel.com, on every
   push to `main`.
 - Every pull request gets a preview of the website on Cloudflare, with its address in a comment.
+- slopstopper now checks the website too (the `ui` profile): accessibility, SEO, broken links, smoke and
+  navigation tests, Core Web Vitals, a security scan and the privacy page.
 - The website is dressed for Christmas: fairy lights, heavier snow, a gold-foil title, the recording
   in a television set, gift-wrapped cards, advent doors in red and green and a snowy treeline.
 

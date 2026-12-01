@@ -3,7 +3,7 @@
   "private": true,
   "description": "Tooling: slopstopper's checks, the demo recorder (docs/demos) and the website's deploy",
   "scripts": {
-    "build": "cargo run --locked --release -p tinsel-site -- --out dist --base-url \"${SITE_BASE_URL:-https://terminaloftinsel.com/}\""
+    "build": "cargo run --locked --release -p tinsel-site -- --out dist --base-url \"${SITE_BASE_URL:-http://localhost:8080/}\""
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",

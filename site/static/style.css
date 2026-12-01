@@ -810,6 +810,7 @@ body.engraving, .card.engraving { --primary: #D9B98A; --accent: #B89B74; }
 }
 .signoff > * { max-width: 44rem; margin-inline: auto; }
 .signoff .host-line { color: #1B2B26; border-color: var(--cranberry); margin-bottom: 1.8rem; }
+.signoff .host-line .by { color: #40534C; }
 .signoff .small { color: #40534C; line-height: 1.8; }
 .signoff a { color: var(--cranberry-deep); font-weight: 500; }
 .signoff a:hover { color: #1B2B26; }
