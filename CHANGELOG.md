@@ -20,6 +20,7 @@
 
 - A workflow that builds the website and deploys it to Cloudflare, at terminaloftinsel.com, on every
   push to `main`.
+- Every pull request gets a preview of the website on Cloudflare, with its address in a comment.
 - The website is dressed for Christmas: fairy lights, heavier snow, a gold-foil title, the recording
   in a television set, gift-wrapped cards, advent doors in red and green and a snowy treeline.
 

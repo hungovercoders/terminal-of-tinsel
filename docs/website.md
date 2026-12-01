@@ -79,4 +79,17 @@ built in GitHub Actions, not by Cloudflare's own builds, because the build needs
 - **wrangler** is pinned in `package-lock.json`; dependabot proposes its updates.
 - To deploy by hand, run the "Website" workflow from the Actions tab.
 
+### Previews
+
+`.github/workflows/site-preview.yml` builds every pull request and puts it up with `wrangler preview`
+as a Cloudflare Preview called `pr-<number>`. The address goes in a comment on the pull request, which
+is updated on each push, and the Preview is deleted when the pull request closes.
+
+- Previews are served on `workers.dev`, switched on by `preview_urls` in `wrangler.jsonc`. Cloudflare
+  applies that setting when `main` is deployed, so a change to it does nothing until it is merged. A
+  pull request whose comment says the Preview has no address is waiting for that deploy.
+- Cloudflare marks `workers.dev` Previews `noindex`. The pages are still built for the real address,
+  so their canonical links, sitemap and llms.txt point at the live site.
+- Pull requests from forks and from dependabot get no Preview: GitHub gives them no secrets.
+
 [website-plan.md](website-plan.md) lists what is still left.
