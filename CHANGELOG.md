@@ -25,6 +25,8 @@
   cards, tables and lessons.
 - **Every portrait is redrawn** in the style of Terminal of Terror's: bold pictures stamped out of the
   letter `x`, in place of the thin line drawings.
+- Five of those portraits are drawn again to read more clearly: the Wild Hunt, the Yule Lads, Lussi, the
+  Ghost of Christmas Past and the Ghost of Christmas Yet to Come.
 
 ### For contributors
 
