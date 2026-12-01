@@ -129,6 +129,17 @@ for name in "${names[@]}"; do
       "split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" \
       "$assets/$name.gif"
     echo "   → $assets/$name.gif ($(du -h "$assets/$name.gif" | cut -f1))"
+    if [ "$name" = hero ]; then
+      # The website plays the hero as a video, a third of the GIF's size,
+      # behind a still: the GIF alone made the home page slow to paint.
+      static="$demos/../../site/static"
+      ffmpeg -loglevel error -y -i "$assets/hero.gif" -c:v libx264 -pix_fmt yuv420p -crf 30 \
+        -preset veryslow -tune animation -movflags +faststart -vf "scale=960:-2:flags=lanczos" -an \
+        "$static/hero.mp4"
+      ffmpeg -loglevel error -y -ss 14 -i "$static/hero.mp4" -frames:v 1 -c:v libwebp -quality 78 \
+        "$static/hero-poster.webp"
+      echo "   → $static/hero.mp4 and hero-poster.webp"
+    fi
   fi
   rm -rf "$frames"
 done

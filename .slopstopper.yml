@@ -15,7 +15,7 @@
 # api has JSON/gRPC endpoints and no browser surface, so it drops the nine
 # browser checks; library deploys nothing and drops every URL-driven check.
 # `install.sh --profile api` writes this; re-run install.sh after changing it.
-profile: library
+profile: ui
 
 # Where the deployed app lives. production is what scheduled and post-deploy
 # runs audit (and the API checks on a push to main); preview is where your
@@ -23,29 +23,35 @@ profile: library
 # the API checks and DAST's API mode (api.openapi.spec) hit preview on a PR,
 # and skip there without it. Leave it blank if you have no preview.
 urls:
-  production:
+  production: https://terminaloftinsel.com
   preview:
 
 # Paths each browser check audits, comma-separated. `/` is the default.
 # For a larger site, `reliability.coverage.*` in the schema reference
 # derives these from your sitemap or the PR's diff instead.
 pages:
-  smoke:         /
+  smoke:         /,/creatures/,/creatures/krampus.html,/advent.html,/night-school/,/privacy.html
   e2e:           /
-  accessibility: /
-  seo:           /
+  accessibility: /,/creatures/,/creatures/krampus.html,/creatures/marley.html,/advent.html,/night-school/,/night-school/night-01.html,/privacy.html
+  seo:           /,/creatures/,/creatures/krampus.html,/advent.html,/night-school/
   broken_links:  /
 
 # The site-wide share image the smoke test asserts. '' skips the assertion.
 smoke:
-  og_image_path: /og-image.png
+  og_image_path: /static/og-image.png
 
 # Your security-headers file, for the CSP-drift check: public/_headers
 # (Cloudflare Pages / Netlify), worker/headers.json, or on a host that can't
 # send headers the built HTML root (e.g. dist) with `format: meta`, which
 # reads each page's <meta> CSP. null skips the check.
 headers:
-  source: null
+  source: public/_headers
+  format: cloudflare-text
+
+# The privacy page is written in Rust, in the site generator, so it has no
+# privacy.html in the repository for the check to find by name.
+privacy:
+  page: site/src/pages.rs
 
 # If you serve an API, copy the `api:` block from the schema reference
 # above. Under `ui` the four API checks are installed once the repo shows an

@@ -62,6 +62,9 @@ fn there_is_a_page_for_everything() {
         "static/site.js",
         "static/themes.css",
         "static/fonts/fonts.css",
+        "static/og-image.png",
+        "static/hero.mp4",
+        "static/hero-poster.webp",
         "night-school/index.html",
         "assets/hero.gif",
     ] {
@@ -155,6 +158,12 @@ fn every_page_has_what_a_search_engine_and_a_screen_reader_need() {
         );
         assert!(
             html.contains("<link rel=\"canonical\" href=\"https://"),
+            "{name}"
+        );
+        assert!(
+            html.contains(&format!(
+                "<meta property=\"og:image\" content=\"{BASE_URL}static/og-image.png\">"
+            )),
             "{name}"
         );
         let start = html.find("<title>").unwrap() + 7;
