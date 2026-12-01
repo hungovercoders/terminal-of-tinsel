@@ -52,7 +52,7 @@ mod tests {
 The three tests each say something we care about:
 
 - The same seed gives the same sequence. `assert_eq!` compares two values and, on failure, prints both.
-- The sequence is *pinned*: seed 0 must give this exact number. If anybody "improves" the generator, this fails, and it should, because every seeded run would change.
+- The sequence is *pinned*, so seed 0 must give this exact number. If anybody "improves" the generator, this fails, and it should, because every seeded run would change.
 - `below(13)` stays below 13, a thousand times over.
 
 Run them:
@@ -179,9 +179,9 @@ mod tests {
 }
 ```
 
-The first four are unit tests of last night's work. Notice that they call `levenshtein`, which is private: the tests are inside the module.
+The first four are unit tests of last night's work. They can call `levenshtein`, which is private, because the tests are inside the module.
 
-`find_takes_ids_names_aliases_and_parts` is a **table test**: a list of (query, expected id) pairs and one loop. Adding a case is adding a line. The third argument to `assert_eq!` is a message, shown on failure, so you know *which* query broke. `.unwrap()` takes the value out of an `Ok` and panics on an `Err`, which in a test is exactly right, and `unwrap_err()` is its opposite.
+`find_takes_ids_names_aliases_and_parts` is a **table test**, a list of (query, expected id) pairs and one loop, so adding a case is adding a line. The third argument to `assert_eq!` is a message, shown on failure, so you know *which* query broke. `.unwrap()` takes the value out of an `Ok` and panics on an `Err`, which is what a test wants, and `unwrap_err()` is its opposite.
 
 ## Data tests
 
@@ -192,9 +192,9 @@ The last four tests don't test code. They test the *data*:
 - every creature has a name, an emoji, a description, an origin, a legend, a host line and at least five facts
 - every creature can be found by its own id, name and each of its aliases
 
-Remember Night 5: `#[serde(default)]` means a missing field loads as an empty one. That's kind to people writing their own packs, and it would let a typo in ours through. So the parser stays lenient and these tests are strict. Add a 23rd creature with four facts and `cargo test` will name it.
+Remember from Night 5 that `#[serde(default)]` means a missing field loads as an empty one. That's kind to people writing their own packs, and it would let a typo in ours through. So the parser stays lenient and these tests are strict. Add a 23rd creature with four facts and `cargo test` will name it.
 
-The last test is the one that earns its keep. An alias that also matches another creature would make `find` ambiguous, and nobody would notice until a player typed it. With 22 creatures and 60-odd aliases, a loop notices.
+The last test matters most. An alias that also matches another creature would make `find` ambiguous, and nobody would notice until a player typed it. With 22 creatures and 60-odd aliases, a loop notices.
 
 Add one more, at the end of `src/error.rs`:
 
@@ -288,11 +288,11 @@ fn a_misused_command_exits_with_two() {
 }
 ```
 
-Files in `tests/` are **integration tests**. Each is compiled as its own little crate, outside the program, so it can't see private functions. It doesn't need to: it runs the binary.
+Files in `tests/` are **integration tests**. Each is compiled as its own little crate, outside the program, so it can't see private functions. It doesn't need to, because it runs the binary.
 
 `Command::cargo_bin("terminal-of-tinsel")` finds the program Cargo built. Our helper `tinsel()` sets the seed on every command, so nothing in these tests depends on chance. `.assert()` runs it and returns something to make claims about: `.success()` for exit code 0, `.code(1)` for a particular one, and `.stdout(...)` or `.stderr(...)` with a **predicate**, a small rule such as "contains this text" or "is empty".
 
-Look at what `an_unknown_creature_fails_with_a_suggestion` pins down: the exit code, that the suggestion appears, that it appears on stderr, and that stdout stays empty. That's the whole contract a script relies on.
+`an_unknown_creature_fails_with_a_suggestion` pins down everything a script relies on: the exit code, that the suggestion appears, that it appears on stderr, and that stdout stays empty.
 
 `the_same_seed_tells_the_same_fact` uses a closure, `run`, to run the command twice and compare the raw output.
 
@@ -311,11 +311,11 @@ running 5 tests
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 ```
 
-Two groups: the unit tests inside the program, then `tests/cli.rs`. To run a few, give part of a name: `cargo test find` runs every test with "find" in its name.
+There are two groups, the unit tests inside the program and then `tests/cli.rs`. To run a few, give part of a name, so `cargo test find` runs every test with "find" in its name.
 
 ## Two more tools
 
-**Clippy** is Rust's linter: a few hundred checks for code that compiles but could be clearer, faster or less surprising.
+**Clippy** is Rust's linter, a few hundred checks for code that compiles but could be clearer, faster or less surprising.
 
 ```bash
 cargo clippy --all-targets -- -D warnings
@@ -346,11 +346,11 @@ git commit -m "test: unit, data and end-to-end tests"
 - Break something on purpose: in `fold`, change `'ý' | 'ÿ' => 'y'` to give `'i'`, and run `cargo test`. A test fails, and the failure prints the file and line and both values, left and right. Mend it.
 - Delete two facts from `packs/nordic/lussi.json`, leaving her with four. The data test names her. Restore the file with `git checkout packs`.
 - Write `let x = vec.len() == 0;` somewhere (with any `Vec`) and run clippy. It suggests `is_empty()`.
-- Run `cargo test -- --nocapture`. Normally the output of passing tests is hidden; this shows it.
+- Run `cargo test -- --nocapture`. The output of passing tests is normally hidden, and this shows it.
 
 ## 🎄 Festive fact
 
-`cargo test` runs the tests inside each test binary in parallel, on several threads, which is why they finish in a different order each time you run them. It's also why tests mustn't share anything they change, such as a file or an environment variable. If you ever need them one at a time, `cargo test -- --test-threads=1` does it. The finished program's end-to-end tests give each test that saves progress its own scratch folder for exactly this reason: see [`tests/cli.rs`](../tests/cli.rs).
+`cargo test` runs the tests inside each test binary in parallel, on several threads, which is why they finish in a different order each time you run them. It's also why tests mustn't share anything they change, such as a file or an environment variable. If you ever need them one at a time, `cargo test -- --test-threads=1` does it. The finished program's end-to-end tests give each test that saves progress its own scratch folder for this reason, as [`tests/cli.rs`](../tests/cli.rs) shows.
 
 ## 🕯️ Before morning
 

@@ -6,9 +6,9 @@
 
 This is a course in writing a real Rust command-line application, taught by building **Terminal of Tinsel** from an empty folder to a released program. Every night opens one door and adds one idea. Along the way you'll meet the standard library, [clap](https://docs.rs/clap) for commands, [serde](https://serde.rs) for data, [ratatui](https://ratatui.rs) for interactive screens and [jiff](https://docs.rs/jiff) for dates, and you'll learn how to test, ship and release the lot.
 
-**Who it's for:** anyone who can open a terminal and has written a little code in any language. No Rust experience is needed; Rust is taught as we go, ownership and borrowing included. If you already know Rust, skip to Night 11, where the interactive terminal starts.
+**Who it's for:** anyone who can open a terminal and has written a little code in any language. No Rust experience is needed, because Rust is taught as we go, ownership and borrowing included. If you already know Rust, skip to Night 11, where the interactive terminal starts.
 
-**How it works:** each night takes 30 to 60 minutes. Nights 1 to 10 are *build-along*: type the code, run it, see it work. From Night 11 the program is too big to type, so those nights teach the *ideas* with the key code, and point at the finished files in this repository for the rest. Every night ends with an exercise ("Before morning") and a Rust fact ("Festive fact").
+**How it works:** each night takes 30 to 60 minutes. Nights 1 to 10 are *build-along*, where you type the code, run it and see it work. From Night 11 the program is too big to type, so those nights teach the *ideas* with the key code, and point at the finished files in this repository for the rest. Every night ends with an exercise ("Before morning") and a Rust fact ("Festive fact").
 
 Call your project `terminal-of-tinsel`, as this repository does, so the commands and paths in the lessons match yours. You can rename it on the last night.
 
@@ -69,7 +69,7 @@ You'll need:
 - [Rust 1.88 or newer](https://www.rust-lang.org/tools/install). Night 1 walks you through installing it.
 - [Git](https://git-scm.com), so you can save your progress and look at the finished code.
 
-The finished program is in this repository. Whenever a lesson says "the full file in the repo", it means the file at the same path here, for example [`src/creatures.rs`](../src/creatures.rs). Reading ahead is allowed. Copying is encouraged. Understanding is the point.
+The finished program is in this repository. Whenever a lesson says "the full file in the repo", it means the file at the same path here, for example [`src/creatures.rs`](../src/creatures.rs). Reading ahead is allowed and copying is encouraged, as long as you understand what you copy.
 
 You don't have to wait for December, and you don't have to keep to one door a night.
 

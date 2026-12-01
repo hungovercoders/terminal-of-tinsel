@@ -37,7 +37,7 @@ A `pack.json` is short:
 
 ## Rooms for the code
 
-A **module** is a named box of code. Declaring `mod rng;` in `main.rs` tells the compiler: there's a module called `rng`, and its contents are in `src/rng.rs`. Everything in a module is private to it unless marked `pub`. Other modules reach in with a path, `crate::rng::Rng`, where `crate` means the root of this program.
+A **module** is a named box of code. Declaring `mod rng;` in `main.rs` tells the compiler that there's a module called `rng` and that its contents are in `src/rng.rs`. Everything in a module is private to it unless marked `pub`. Other modules reach in with a path, `crate::rng::Rng`, where `crate` means the root of this program.
 
 We'll make four modules. The program won't compile until all five files are in place.
 
@@ -134,13 +134,13 @@ pub fn intro(c: &Creature) -> String {
 }
 ```
 
-`&[&str]` is a slice of string slices. `GREETINGS[rng.below(GREETINGS.len())]` picks one by position. The return type `&'static str` has a **lifetime** in it: `'static` means "borrowed from something that lives for the whole run of the program", which text compiled into the binary does. Usually Rust works lifetimes out without being told. Here there's no borrowed argument the text could have come from, so we say.
+`&[&str]` is a slice of string slices. `GREETINGS[rng.below(GREETINGS.len())]` picks one by position. The return type `&'static str` has a **lifetime** in it. `'static` means "borrowed from something that lives for the whole run of the program", which text compiled into the binary does. Usually Rust works lifetimes out without being told. Here there's no borrowed argument the text could have come from, so we say.
 
 `intro` returns an owned `String`, so it has to `.clone()` the creature's line instead of handing out the original.
 
 ### `src/creatures.rs`
 
-This is tonight's real work. Add the crate that embeds directories:
+Most of tonight's work is here. Add the crate that embeds directories:
 
 ```bash
 cargo add include_dir@0.7.4
@@ -234,23 +234,23 @@ fn read(path: &str) -> &'static str {
 }
 ```
 
-**`include_dir!`** is `include_str!` for a whole folder: at compile time it reads every file under `packs/` into the program. `$CARGO_MANIFEST_DIR` is the folder holding `Cargo.toml`. The result is kept in a `static`, a single value that lives for the whole run.
+**`include_dir!`** is `include_str!` for a whole folder. At compile time it reads every file under `packs/` into the program. `$CARGO_MANIFEST_DIR` is the folder holding `Cargo.toml`. The result is kept in a `static`, a single value that lives for the whole run.
 
-**`Creature`** has gained `pub` on every field and one new field, `pack`. No JSON file has a `pack` field: we fill it in from the folder the file was found in.
+**`Creature`** has gained `pub` on every field and one new field, `pack`. No JSON file has a `pack` field, so we fill it in from the folder the file was found in.
 
 **`Vault`** is the name the finished program uses for "everything loaded". `load` walks `PACK_ORDER`. For each pack it reads `pack.json`, then one creature file per id in that pack's `order`, and stamps each creature with the pack's id. `pack.id.clone()` makes a copy because the pack still needs its own.
 
-`unwrap_or_else(|e| panic!(...))` is `expect` with a message that can name the file: the closure receives the error `e` and only runs if there is one.
+`unwrap_or_else(|e| panic!(...))` is `expect` with a message that can name the file. The closure receives the error `e` and only runs if there is one.
 
 **`read`** asks the embedded directory for a file. `get_file` returns an `Option` (the file may not exist), and `contents_utf8` another (it may not be text). `and_then` chains them, as on Night 4.
 
-**`by_pack`** is our first real iterator chain. Read it from the inside out:
+**`by_pack`** is our first iterator chain. Read it from the inside out:
 
 - `self.creatures.iter()` visits each creature by reference.
 - `.filter(|c| c.pack == p.id)` keeps the ones in this pack.
 - `.collect()` gathers them into the `Vec<&Creature>` the return type asks for.
 
-Around that, `self.packs.iter().map(...)` does it once per pack and pairs each pack with its members. The result borrows from the vault throughout: nothing is copied.
+Around that, `self.packs.iter().map(...)` does it once per pack and pairs each pack with its members. The result borrows from the vault throughout, so nothing is copied.
 
 ### `src/main.rs`
 
@@ -336,7 +336,7 @@ fn random(vault: &Vault) {
 }
 ```
 
-The four `mod` lines are what make the other files part of the program: a file in `src/` that no `mod` names is not compiled. `for (pack, creatures) in vault.by_pack()` unpacks each pair as it goes.
+The four `mod` lines are what make the other files part of the program, because a file in `src/` that no `mod` names is not compiled. `for (pack, creatures) in vault.by_pack()` unpacks each pair as it goes.
 
 ## Run it
 
@@ -358,7 +358,7 @@ The saint brings the presents. These are the ones he brings along for everybody 
 ...
 ```
 
-Twenty-two creatures in four packs (the output is cut short here), and every one of them is inside the binary. `random` now chooses among all 22, and the welcome draws on the generator too: run `cargo run -q` a few times and Auntie Aerial varies her greeting.
+Twenty-two creatures in four packs (the output is cut short here), and every one of them is inside the binary. `random` now chooses among all 22, and the welcome draws on the generator too. Run `cargo run -q` a few times and Auntie Aerial varies her greeting.
 
 ```bash
 git add .
@@ -368,13 +368,13 @@ git commit -m "feat: packs, a vault and modules"
 ## Try it
 
 - Remove `pub` from `pub fn load` and build. The error, "function `load` is private", names the function and where it's defined.
-- Remove `"krampus"` from the `order` in `packs/companions/pack.json` and run `list`. He's gone: the order is the roster. Put him back.
+- Remove `"krampus"` from the `order` in `packs/companions/pack.json` and run `list`. He's gone, because the order is the roster. Put him back.
 - Swap two names in `PACK_ORDER` and run `list`.
 - One caution with `include_dir`: Cargo notices when an embedded file is edited, but may not notice a brand-new file until something else changes. If a new file seems invisible, run `cargo clean -p terminal-of-tinsel` and build again.
 
 ## 🎄 Festive fact
 
-Before the 2018 edition, a module with submodules had to live in a file called `mod.rs` inside a folder, so a large project had a dozen editor tabs all labelled `mod.rs`. Since Rust 1.30 you may write `src/explorer.rs` beside a folder `src/explorer/` instead. Both styles still work: the finished program's explorer uses the older one, [`src/explorer/mod.rs`](../src/explorer/mod.rs), which keeps all its files in one folder.
+Before the 2018 edition, a module with submodules had to live in a file called `mod.rs` inside a folder, so a large project had a dozen editor tabs all labelled `mod.rs`. Since Rust 1.30 you may write `src/explorer.rs` beside a folder `src/explorer/` instead. Both styles still work, and the finished program's explorer uses the older one, [`src/explorer/mod.rs`](../src/explorer/mod.rs), which keeps all its files in one folder.
 
 ## 🕯️ Before morning
 

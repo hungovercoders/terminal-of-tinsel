@@ -24,7 +24,7 @@ A `Line` is ratatui's type for one row of text. It holds a list of `Span`s, and 
 pub type Lines = Vec<Line<'static>>;
 ```
 
-`type` makes an alias, not a new type. The `'static` is a lifetime. A `Span` can either borrow its text or own it. A borrowed one would tie every line to the `Creature` the text came from, and every function that passed lines around would have to say so in its signature. `Line<'static>` promises that the line borrows nothing short-lived: its text is an owned `String`, or a literal compiled into the program. That costs a copy of each string per frame, and in return lines can be built, joined, boxed and returned with no lifetime notes at all.
+`type` makes an alias, not a new type. The `'static` is a lifetime. A `Span` can either borrow its text or own it. A borrowed one would tie every line to the `Creature` the text came from, and every function that passed lines around would have to say so in its signature. `Line<'static>` promises that the line borrows nothing short-lived, so its text is an owned `String` or a literal compiled into the program. That costs a copy of each string per frame, and in return lines can be built, joined, boxed and returned with no lifetime notes at all.
 
 Here is a whole section of a creature's page:
 
@@ -38,9 +38,9 @@ Here is a whole section of a creature's page:
 
 It reads a creature and a width, and returns lines. It does not know where on the screen it will go, or whether a terminal exists. Three things follow:
 
-- **It can be measured.** `lines.len()` is the page's height, which scrolling needs.
-- **It can be combined.** A function that takes lines and returns lines can put a box round them or set them beside a portrait.
-- **It can be tested.** Call it and look at what comes back.
+- It can be measured, because `lines.len()` is the page's height, which scrolling needs.
+- It can be combined, because a function that takes lines and returns lines can put a box round them or set them beside a portrait.
+- It can be tested by calling it and looking at what comes back.
 
 ## Wrapping
 
@@ -55,7 +55,7 @@ pub fn wrap(text: &str, width: usize, style: Style) -> Lines {
 }
 ```
 
-`textwrap::wrap` returns rows that may borrow from `text`. `into_owned()` turns each into a `String`, which is what makes the result `'static`. `width.max(10)` is a floor: on a terminal three columns wide there is no good answer, but there must be *an* answer, and it must not be a panic. Its neighbour `hanging` wraps text under a bullet, indenting every row after the first.
+`textwrap::wrap` returns rows that may borrow from `text`. `into_owned()` turns each into a `String`, which is what makes the result `'static`. `width.max(10)` is a floor. On a terminal three columns wide there is no good answer, but there must be *an* answer, and it must not be a panic. Its neighbour `hanging` wraps text under a bullet, indenting every row after the first.
 
 ## Wide and narrow
 
@@ -131,7 +131,7 @@ The keys only change the number. Down adds one, `End` sets it to `usize::MAX / 2
     }
 ```
 
-`saturating_sub` is subtraction that stops at zero: a page shorter than the screen has a maximum scroll of 0. `clamp_scroll` runs after a key and after every change of size, so no key handler has to know where the end is. The model asks the view how long the page is, which it can do because the page is a function.
+`saturating_sub` is subtraction that stops at zero, so a page shorter than the screen has a maximum scroll of 0. `clamp_scroll` runs after a key and after every change of size, so no key handler has to know where the end is. The model asks the view how long the page is, which it can do because the page is a function.
 
 ## Onto the frame
 
@@ -153,9 +153,9 @@ Only the last few lines of `view.rs` touch the frame. By then there are three bl
 
 A `Rect` is a rectangle of the screen: x, y, width, height. `Paragraph` is a widget that draws lines into one. Every height is capped with `.min(...)` before it is subtracted from anything.
 
-ratatui also has a `Layout` type that splits an area by constraints. The explorer does not use it: its header is as tall as its lines happen to be at this width, so the heights are known before anything is placed, and three rectangles are quickly worked out by hand.
+ratatui also has a `Layout` type that splits an area by constraints. The explorer does not use it, because its header is as tall as its lines happen to be at this width. The heights are known before anything is placed, and three rectangles are quickly worked out by hand.
 
-The last step of all is in `draw`: in plain mode, `plain::plainify` swaps box-drawing characters for ASCII once the screen is drawn. Night 15 comes back to why that happens afterwards.
+The last step of all is in `draw`, where in plain mode `plain::plainify` swaps box-drawing characters for ASCII once the screen is drawn. Night 15 comes back to why that happens afterwards.
 
 ## Testing a screen
 
@@ -207,7 +207,7 @@ fn every_page_draws_at_every_size() {
 }
 ```
 
-Every section of every creature, at six sizes, scrolled to the end. At the small sizes it asserts nothing about the text: the test is that drawing returns at all. A subtraction below zero or an index past the end of a vector panics, and a panic fails the test. The `(1, 1)` terminal is there to find exactly those.
+That is every section of every creature, at six sizes, scrolled to the end. At the small sizes it asserts nothing about the text, because the test is that drawing returns at all. A subtraction below zero or an index past the end of a vector panics, and a panic fails the test. The `(1, 1)` terminal is there to find those.
 
 One test prints sample screens when asked:
 
@@ -243,7 +243,7 @@ Festive Facts
 q quit
 ```
 
-That is Krampus at 70 columns by 24 rows: a squeezed header, short tab names, and the keys wrapped onto two rows.
+That is Krampus at 70 columns by 24 rows, with a squeezed header, short tab names and the keys wrapped onto two rows.
 
 ## Try it
 
@@ -253,7 +253,7 @@ That is Krampus at 70 columns by 24 rows: a squeezed header, short tab names, an
 
 ## 🎄 Festive fact
 
-In a debug build, Rust checks integer arithmetic: taking 5 from a `usize` that holds 3 panics with "attempt to subtract with overflow". In a release build the check is off by default and the value wraps round to a very large number. That is why this code says what it wants each time, with `saturating_sub` and `min`, and does not leave it to the build profile.
+In a debug build, Rust checks integer arithmetic, so taking 5 from a `usize` that holds 3 panics with "attempt to subtract with overflow". In a release build the check is off by default and the value wraps round to a very large number. That is why this code says what it wants each time, with `saturating_sub` and `min`, and does not leave it to the build profile.
 
 ## 🕯️ Before morning
 

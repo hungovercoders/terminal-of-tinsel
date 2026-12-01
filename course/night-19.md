@@ -10,7 +10,7 @@
 - Dramatic pauses, `--fast`, and why a pipe never waits
 - A test that runs two hundred seeds
 
-**Where we are:** two games take over the screen. Tonight's does not: it prints, like `creature` and `list`, so it works in a pipe and needs no `App`.
+**Where we are:** two games take over the screen. Tonight's prints instead, like `creature` and `list`, so it works in a pipe and needs no `App`.
 
 ## Stats and a die
 
@@ -44,7 +44,7 @@ const CONTESTS: [Contest; 4] = [
 ];
 ```
 
-`type Contest` is an alias: a short name for a tuple of three things. The middle one, `fn(&Stats) -> u8`, is a function pointer: "any function that takes a stat card and returns a number". Each entry supplies one as a closure, `|s| s.strength`. A closure that captures nothing can be used where a plain function is expected, which is what lets it sit in a `const`. The table pairs each stat's name with how to read it and how to tell it, so the loop below has no `match` on the stat and a fifth contest would be one more entry.
+`type Contest` is an alias, a short name for a tuple of three things. The middle one, `fn(&Stats) -> u8`, is a function pointer, meaning "any function that takes a stat card and returns a number". Each entry supplies one as a closure, `|s| s.strength`. A closure that captures nothing can be used where a plain function is expected, which is what lets it sit in a `const`. The table pairs each stat's name with how to read it and how to tell it, so the loop below has no `match` on the stat and a fifth contest would be one more entry.
 
 ## The fight
 
@@ -74,9 +74,9 @@ pub fn fight<'a>(rng: &mut Rng, a: &'a Creature, b: &'a Creature) -> Bout<'a> {
 
 Shuffling `[0, 1, 2, 3]` and taking three gives three different contests in a random order, with no "have we had this one?" check.
 
-`.min(10)` is there because a `u8` holds up to 255 and nothing in the type says a stat stops at 10. The loader turns away a community creature with a stat over 10 (Night 22), but `fight` is a public function and does not lean on that. Without the cap, `255 + rng.die()` would overflow: a panic in a debug build, a small wrapped number in a release build. With it, the largest roll is 16.
+`.min(10)` is there because a `u8` holds up to 255 and nothing in the type says a stat stops at 10. The loader turns away a community creature with a stat over 10 (Night 22), but `fight` is a public function and does not lean on that. Without the cap, `255 + rng.die()` would overflow, which is a panic in a debug build and a small wrapped number in a release build. With it, the largest roll is 16.
 
-`roll` is a closure that borrows `rng` mutably, so it is declared `let mut`: calling it changes something it captured. A tie is re-rolled up to five times. If the rolls still match, the better stat takes it, and if the stats match too, the round goes to the first creature. A loop that re-rolled "until different" would almost always stop, and "almost always" is a poor property for a loop. `u8::from(true)` is 1 and `u8::from(false)` is 0, so the long condition yields the winner's side directly.
+`roll` is a closure that borrows `rng` mutably, so it is declared `let mut`, because calling it changes something it captured. A tie is re-rolled up to five times. If the rolls still match, the better stat takes it, and if the stats match too, the round goes to the first creature. A loop that re-rolled "until different" would almost always stop, and "almost always" is a poor property for a loop. `u8::from(true)` is 1 and `u8::from(false)` is 0, so the long condition yields the winner's side directly.
 
 After three rounds:
 
@@ -85,11 +85,11 @@ After three rounds:
     bout.winner = u8::from(wins_b * 2 > bout.rounds.len());
 ```
 
-More than half the rounds, written without division.
+That is "more than half the rounds", written without division.
 
 ## One Krampus, thirteen Yule Lads
 
-Now the writing, which holds tonight's most useful lesson. The comment above `CONTESTS` reads:
+The writing holds tonight's most useful lesson. The comment above `CONTESTS` reads:
 
 ```rust
 /// A stat to contest and how the round is told: {A} and {B} are the
@@ -97,7 +97,7 @@ Now the writing, which holds tonight's most useful lesson. The comment above `CO
 /// past tense so they read the same for one Krampus or thirteen Yule Lads.
 ```
 
-Try the strength line in the present tense. "Krampus hurls the Tomte into a snowdrift" is fine. "The Yule Lads hurls the Tomte" is not: a plural subject wants "hurl". In English the present tense changes with the number of the subject and the past tense does not: "Krampus hurled", "the Yule Lads hurled" (only "was" and "were" differ, and the lines avoid them). The program could carry a `plural` flag on every creature and two forms of every verb. Writing in the past tense means the data needs no flag, a community pack cannot get it wrong, and the template needs no logic. The lines also avoid "he", "she", "it" and "they" by using names.
+Try the strength line in the present tense. "Krampus hurls the Tomte into a snowdrift" is fine. "The Yule Lads hurls the Tomte" is not, because a plural subject wants "hurl". In English the present tense changes with the number of the subject and the past tense does not, as in "Krampus hurled" and "the Yule Lads hurled" (only "was" and "were" differ, and the lines avoid them). The program could carry a `plural` flag on every creature and two forms of every verb. Writing in the past tense means the data needs no flag, a community pack cannot get it wrong, and the template needs no logic. The lines also avoid "he", "she", "it" and "they" by using names.
 
 The same care shows in two more places in `fight`:
 
@@ -147,7 +147,7 @@ fn fill(line: &str, a: &Creature, b: &Creature, w: &Creature, l: &Creature) -> S
 }
 ```
 
-`while let` loops for as long as the pattern matches: here, while there is another `{`. `rest` is a `&str` that shrinks from the front, a view onto the same template, with nothing copied. A name starts a sentence if nothing has been written yet, or if what has been written ends in a full stop, an exclamation mark or a question mark.
+`while let` loops for as long as the pattern matches, which here means while there is another `{`. `rest` is a `&str` that shrinks from the front, a view onto the same template, with nothing copied. A name starts a sentence if nothing has been written yet, or if what has been written ends in a full stop, an exclamation mark or a question mark.
 
 ## Telling it slowly
 
@@ -169,7 +169,7 @@ fn fill(line: &str, a: &Creature, b: &Creature, w: &Creature, l: &Creature) -> S
         self.record(&Outcome::new(Kind::Mash, calendar::now()));
 ```
 
-The suspense is theatre. The result was settled before the first line appeared, which is what makes `--json` simple: the same `Bout` is serialised and returned a few lines earlier, with no pauses to skip. `pause` sleeps only if `--fast` was not given and the output is a terminal. A script piping the output has no use for drama, and an end-to-end test, `piped_mash_is_plain_and_does_not_pause`, runs a showdown through a pipe and fails if it takes three seconds.
+The suspense is theatre, since the result was settled before the first line appeared. That also makes `--json` simple, because the same `Bout` is serialised and returned a few lines earlier, with no pauses to skip. `pause` sleeps only if `--fast` was not given and the output is a terminal. A script piping the output has no use for drama, and an end-to-end test, `piped_mash_is_plain_and_does_not_pause`, runs a showdown through a pipe and fails if it takes three seconds.
 
 One detail in `Round`: the signature move is a field called `signature`, written to JSON as `"move"` with `#[serde(rename = "move")]`, because `move` is a Rust keyword.
 
@@ -227,8 +227,6 @@ the Tomte gave up, puffing, by the weathervane.
 Signature move from the Yule Lads: Thirteen nights of mischief!
 ```
 
-Thirteen brothers, and not a verb out of place.
-
 ## Try it
 
 - Run `cargo run -- mash` with no names, then with one. The empty corners are filled from the creatures not already chosen.
@@ -238,7 +236,7 @@ Thirteen brothers, and not a verb out of place.
 
 ## 🎄 Festive fact
 
-A closure that captures no variables can be converted to a plain function pointer, which is how `|s| s.strength` fits a field of type `fn(&Stats) -> u8`. That conversion was added in Rust 1.19, in 2017. A closure that does capture something, like tonight's `roll` with its borrowed `rng`, cannot be converted: it is more than a function, since it carries data.
+A closure that captures no variables can be converted to a plain function pointer, which is how `|s| s.strength` fits a field of type `fn(&Stats) -> u8`. That conversion was added in Rust 1.19, in 2017. A closure that does capture something, like tonight's `roll` with its borrowed `rng`, cannot be converted, because it carries data and so is more than a function.
 
 ## 🕯️ Before morning
 

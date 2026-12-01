@@ -14,7 +14,7 @@
 
 ## Why write our own?
 
-Rust's standard library has no stable way to make random numbers. Most programs add the `rand` crate. We won't, for two reasons. The first is that the generator we need is ten lines long, and writing it teaches integers, mutation and `Option` in one go. The second is the real one: later in the course the program shows a Fact of the Night that's the same for everybody all day. That only works if the numbers never change between releases, and the way to be certain is to own the code that makes them.
+Rust's standard library has no stable way to make random numbers. Most programs add the `rand` crate. We won't, for two reasons. The first is that the generator we need is ten lines long, and writing it teaches integers, mutation and `Option` in one go. The second matters more. Later in the course the program shows a Fact of the Night that's the same for everybody all day. That only works if the numbers never change between releases, and the way to be certain is to own the code that makes them.
 
 ## The generator
 
@@ -74,13 +74,13 @@ impl Rng {
 
 **`struct Rng(u64);`** is a *tuple struct*: a struct whose fields have positions instead of names. It has one field, a `u64`, reached as `self.0`. Wrapping a number in a struct gives it a type of its own, so nobody can mistake a generator for a count.
 
-**`u64`** is an unsigned 64-bit integer: a whole number from 0 to about 18 quintillion. Rust's integer types say their size and sign in their names: `u8`, `i32`, `u64`, and `usize`, which is whatever size the machine uses to index memory. Lists are indexed and counted with `usize`.
+**`u64`** is an unsigned 64-bit integer, a whole number from 0 to about 18 quintillion. Rust's integer types say their size and sign in their names: `u8`, `i32`, `u64`, and `usize`, which is whatever size the machine uses to index memory. Lists are indexed and counted with `usize`.
 
-**`next_u64`** takes `&mut self`, a *mutable borrow*: it may change the generator, and it must, since the state has to move on. The recipe is SplitMix64. It adds a large odd constant to the state, then mixes the bits with three rounds of "shift right, XOR, multiply" (`>>` shifts bits, `^` is XOR). The constants are the published ones; the underscores in `0x9E37_79B9_7F4A_7C15` are only there to make the hexadecimal readable.
+**`next_u64`** takes `&mut self`, a *mutable borrow*. It may change the generator, and it must, since the state has to move on. The recipe is SplitMix64. It adds a large odd constant to the state, then mixes the bits with three rounds of "shift right, XOR, multiply" (`>>` shifts bits, `^` is XOR). The constants are the published ones, and the underscores in `0x9E37_79B9_7F4A_7C15` are only there to make the hexadecimal readable.
 
-Adding a huge constant to a `u64` will soon pass the largest value it can hold. Rust won't guess what you meant: in a debug build, a plain `+` that overflows stops the program with a panic. `wrapping_add` and `wrapping_mul` say "wrap round to zero and carry on", which is exactly what the recipe wants.
+Adding a huge constant to a `u64` will soon pass the largest value it can hold. Rust won't guess what you meant. In a debug build, a plain `+` that overflows stops the program with a panic. `wrapping_add` and `wrapping_mul` say "wrap round to zero and carry on", which is what the recipe wants.
 
-**`below`** turns a huge number into one from 0 to `n - 1` with `%`, the remainder. `as` converts between number types: `n as u64` widens `n` for the sum, and `as usize` turns the answer back into something that can index a list. `assert!` stops the program if its condition is false: asking for a number below zero is a mistake in the code, not something to carry on from.
+**`below`** turns a huge number into one from 0 to `n - 1` with `%`, the remainder. `as` converts between number types. Here `n as u64` widens `n` for the sum, and `as usize` turns the answer back into something that can index a list. `assert!` stops the program if its condition is false, because asking for a number below zero is a mistake in the code, not something to carry on from.
 
 `let mut z` is the first `mut` on a variable. Variables can't be changed unless you say so.
 
@@ -108,11 +108,11 @@ On Night 2 `Option` let a subcommand be absent. Here it's a seed that may be abs
 - `.ok()` turns that into an `Option<String>`: `Some(text)` if it was set, `None` if not.
 - `.and_then(...)` runs only if there is a value, and its answer is itself an `Option`. Inside it, `|text| text.trim().parse().ok()` is a **closure**: a small function written in place, with its parameter between the bars. It tries to read the text as a number and gives `None` if it isn't one.
 
-How does `parse()` know to produce a `u64`? Because we wrote `Option<u64>` on the left. Rust works out the types in between.
+`parse()` knows to produce a `u64` because we wrote `Option<u64>` on the left, and Rust works out the types in between.
 
-Then `match` handles both cases. `Some(seed) => seed` takes the number out. `None` reads the clock instead: the time since 1970 in nanoseconds, cut down to a `u64`. Even the clock can fail (it may be set before 1970), so `unwrap_or(0)` gives a fallback.
+Then `match` handles both cases. `Some(seed) => seed` takes the number out. `None` reads the clock instead, taking the time since 1970 in nanoseconds and cutting it down to a `u64`. Even the clock can fail (it may be set before 1970), so `unwrap_or(0)` gives a fallback.
 
-There's no way to use the seed without saying what happens when there isn't one. That's `Option` earning its keep.
+With `Option` there's no way to use the seed without saying what happens when there isn't one.
 
 ## The random command
 
@@ -204,7 +204,7 @@ TERMINAL_OF_TINSEL_SEED=25 cargo run -q -- random
 Austrians sent each other Krampus greeting cards in the 1800s
 ```
 
-Run that as often as you like: with the seed set to 25 it's always this fact, on your machine and mine. (In PowerShell, set it first with `$env:TERMINAL_OF_TINSEL_SEED = "25"`, and remove it afterwards with `Remove-Item Env:TERMINAL_OF_TINSEL_SEED`.) From now on, whenever a lesson shows output that depends on chance, it sets the seed, so yours can match.
+Run that as often as you like. With the seed set to 25 it's always this fact, on your machine and mine. (In PowerShell, set it first with `$env:TERMINAL_OF_TINSEL_SEED = "25"`, and remove it afterwards with `Remove-Item Env:TERMINAL_OF_TINSEL_SEED`.) From now on, whenever a lesson shows output that depends on chance, it sets the seed, so yours can match.
 
 ```bash
 git add .
@@ -220,13 +220,13 @@ git commit -m "feat: a seeded random fact"
 
 ## 🎄 Festive fact
 
-SplitMix64 comes from a 2014 paper by Guy Steele, Doug Lea and Christine Flood, and it's the generator behind Java's `SplittableRandom`. The constant it adds each step, `0x9E3779B97F4A7C15`, is 2 to the power 64 divided by the golden ratio, rounded to an odd number: adding it over and over visits every one of the 2^64 states before repeating. The finished generator is in [`src/rng.rs`](../src/rng.rs), with a shuffle and a die we'll need for the games.
+SplitMix64 comes from a 2014 paper by Guy Steele, Doug Lea and Christine Flood, and it's the generator behind Java's `SplittableRandom`. The constant it adds each step, `0x9E3779B97F4A7C15`, is 2 to the power 64 divided by the golden ratio, rounded to an odd number. Adding it over and over visits every one of the 2^64 states before repeating. The finished generator is in [`src/rng.rs`](../src/rng.rs), with a shuffle and a die we'll need for the games.
 
 ## 🕯️ Before morning
 
 Add a method `die` to `Rng` that rolls a six-sided die, returning 1 to 6 as a `u8`, and print three rolls at the end of `random`.
 
-Hint: `self.below(6)` gives 0 to 5. Convert with `as u8` and add one. The finished program has exactly this method, and uses it on Night 19 for the Snowball Showdown. Take both out again afterwards: a method nothing uses earns a compiler warning, and from Night 8 we treat warnings as errors.
+Hint: `self.below(6)` gives 0 to 5. Convert with `as u8` and add one. The finished program has exactly this method, and uses it on Night 19 for the Snowball Showdown. Take both out again afterwards, because a method nothing uses earns a compiler warning, and from Night 8 we treat warnings as errors.
 
 > 📺 *"A fair machine, and nobody can accuse it of having favourites. Tomorrow the guests stop living in the source code and move somewhere with more room: under the tree, in JSON."*
 

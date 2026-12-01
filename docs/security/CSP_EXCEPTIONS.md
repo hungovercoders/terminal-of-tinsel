@@ -6,7 +6,7 @@ page that needs a **relaxed** policy on top of that baseline. `hygiene:csp-excep
 
 ## Baseline (`/*`)
 
-No inline styles or scripts, nothing framed, and no third-party origins at all: scripts, styles, fonts and images
+No inline styles or scripts, nothing framed, and no third-party origins: scripts, styles, fonts and images
 come from the site itself, with `data:` allowed for images only (the favicon). The site's own tests check that no
 page needs more.
 

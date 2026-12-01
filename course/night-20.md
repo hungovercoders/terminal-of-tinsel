@@ -33,7 +33,7 @@ pub fn dir() -> Result<PathBuf> {
 }
 ```
 
-On Linux that is `~/.config/terminal-of-tinsel`, on macOS `~/Library/Application Support/terminal-of-tinsel`, and on Windows a folder under `AppData\Roaming`. `HOME_ENV` is `TERMINAL_OF_TINSEL_HOME`. The override exists for tests first: the end-to-end tests set it to a scratch directory on every command, so `cargo test` never touches your real stocking.
+On Linux that is `~/.config/terminal-of-tinsel`, on macOS `~/Library/Application Support/terminal-of-tinsel`, and on Windows a folder under `AppData\Roaming`. `HOME_ENV` is `TERMINAL_OF_TINSEL_HOME`. The override exists for tests first. The end-to-end tests set it to a scratch directory on every command, so `cargo test` never touches your real stocking.
 
 `ProjectDirs::from` returns an `Option`, because a machine may have no home directory, and `ok_or_else` turns `None` into an error with a hint.
 
@@ -58,7 +58,7 @@ pub struct Progress {
 }
 ```
 
-Three choices here are about the future. `#[serde(default)]` on the struct means a field missing from the file takes its default, so a file written before a field existed still loads. Serde ignores fields it does not know, so the reverse works too. The maps are `BTreeMap`, not `HashMap`: a `BTreeMap` keeps its keys in order, so the file comes out in the same order every time and a player can read it. And there is a `version`.
+Three choices here are about the future. `#[serde(default)]` on the struct means a field missing from the file takes its default, so a file written before a field existed still loads. Serde ignores fields it does not know, so the reverse works too. The maps are `BTreeMap`, not `HashMap`, because a `BTreeMap` keeps its keys in order, so the file comes out in the same order every time and a player can read it. And there is a `version`.
 
 ## Loading, and the newer file
 
@@ -87,9 +87,9 @@ pub fn load(dir: &Path) -> Result<Progress> {
 }
 ```
 
-The `match` has three outcomes. The file was read: parse it, and if it is not valid JSON, say so with a way out. The file is not there: that is a new player, not an error, so the answer is an empty `Progress`. Anything else, such as no permission to read, is an error.
+The `match` has three outcomes. If the file was read, it is parsed, and if it is not valid JSON the error says so with a way out. If the file is not there, that is a new player and no error, so the answer is an empty `Progress`. Anything else, such as no permission to read, is an error.
 
-Then the version check. Suppose a later release saves format 2 with a new map of trophies, and you open that file with today's program. It would load: serde ignores the unknown field. Then you play one showdown, the program saves, and it writes the struct it knows, which has no trophies. Loading was harmless and saving destroyed data. Refusing to load is the only place to stop that, so a newer file is an error and the file is left untouched. An older file with no `version` at all reads as 0, passes, and is stamped as 1.
+Then comes the version check. Suppose a later release saves format 2 with a new map of trophies, and you open that file with today's program. It would load, because serde ignores the unknown field. Then you play one showdown, the program saves, and it writes the struct it knows, which has no trophies. Loading was harmless and saving destroyed data. Refusing to load is the only place to stop that, so a newer file is an error and the file is left untouched. An older file with no `version` at all reads as 0, passes, and is stamped as 1.
 
 ## Saving, in two steps
 
@@ -114,7 +114,7 @@ pub fn save(dir: &Path, progress: &Progress) -> Result<()> {
 }
 ```
 
-Writing straight to `stocking.json` has a bad moment: the file is emptied, then filled. A crash or a full disk in between leaves half a file. So the new text goes to a temporary file beside the real one, is flushed to disk with `sync_all`, and is then renamed over it. The player has either the old stocking or the new one, never a torn one. The process id in the temporary name keeps two copies of the program from sharing it.
+Writing straight to `stocking.json` empties the file and then fills it, and a crash or a full disk in between leaves half a file. So the new text goes to a temporary file beside the real one, is flushed to disk with `sync_all`, and is then renamed over it. The player has either the old stocking or the new one, never a torn one. The process id in the temporary name keeps two copies of the program from sharing it.
 
 ## Never stop a game
 
@@ -138,7 +138,7 @@ Every game ends by calling one method in [`src/main.rs`](../src/main.rs):
     }
 ```
 
-Look at the return type: there is none. The command methods on `Show` return `Result<()>`, and `record` deliberately does not. The player came to play. If the disk is full or the file is damaged, the game they finished still happened, the output they saw was still right, and the exit code should still be success. So inside the closure `?` gathers any failure, and outside it the failure becomes a warning on stderr. The `stocking` command is different: looking in the stocking is its whole job, so there a broken file is an error.
+`record` has no return type. The command methods on `Show` return `Result<()>`, and `record` deliberately does not, because the player came to play. If the disk is full or the file is damaged, the game they finished still happened, the output they saw was still right, and the exit code should still be success. So inside the closure `?` gathers any failure, and outside it the failure becomes a warning on stderr. Looking in the stocking is the `stocking` command's whole job, so there a broken file is an error.
 
 ## From play to progress
 
@@ -204,7 +204,7 @@ pub const BADGES: [Badge; 17] = [
 ];
 ```
 
-`badge` is a `const fn`, a function the compiler can run while compiling, so the whole table is built into the program. The type is `[Badge; 17]`, an array, and an array's length is part of its type. Add an eighteenth badge without changing the 17 and the program does not compile. A slice, `&[Badge]`, would accept any number silently. The 17 is a small ceremony: the count appears in the README's badge table and in "1 of 17 badges", and the compiler makes you stop and look at it when it changes. The stocking page itself prints `BADGES.len()`, so it cannot be out of date.
+`badge` is a `const fn`, a function the compiler can run while compiling, so the whole table is built into the program. The type is `[Badge; 17]`, an array, and an array's length is part of its type. Add an eighteenth badge without changing the 17 and the program does not compile. A slice, `&[Badge]`, would accept any number silently. The 17 is a small ceremony. The count appears in the README's badge table and in "1 of 17 badges", and the compiler makes you stop and look at it when it changes. The stocking page itself prints `BADGES.len()`, so it cannot be out of date.
 
 Awarding goes through one method, so no badge can be given twice:
 
@@ -220,9 +220,9 @@ Awarding goes through one method, so no badge can be given twice:
     }
 ```
 
-That `&& let` is a let chain: two tests and a pattern match in one `if`.
+That `&& let` is a let chain, which puts two tests and a pattern match in one `if`.
 
-One last detail. `record` passes `self.everything.creatures`, not `self.vault.creatures`. `--pack nordic` narrows the creatures in play, and the badges count every built-in creature whatever was in play, so that playing with one pack cannot earn "Keeper of the Stocking" by capturing six creatures.
+`record` passes `self.everything.creatures`, not `self.vault.creatures`. `--pack nordic` narrows the creatures in play, and the badges count every built-in creature whatever was in play, so that playing with one pack cannot earn "Keeper of the Stocking" by capturing six creatures.
 
 ## Run it
 
@@ -274,7 +274,7 @@ The same failure is an error for `stocking` and a warning for `mash`, and the fi
 
 - Replace the file's contents with `{ not json` and run a showdown, then `cargo run -- stocking`. Follow the hint.
 - Run `cargo run -- stocking --json` in a fresh scratch directory, then list the directory. Looking creates nothing.
-- Read `filling_packs_and_then_the_whole_stocking` in `stocking.rs`: it fills the stocking pack by pack and names the badges each step earns.
+- Read `filling_packs_and_then_the_whole_stocking` in `stocking.rs`, which fills the stocking pack by pack and names the badges each step earns.
 
 ## 🎄 Festive fact
 
