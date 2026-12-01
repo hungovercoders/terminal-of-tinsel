@@ -78,7 +78,7 @@ pub enum Tab {
 }
 ```
 
-Not every creature has all seven. Most folklore never had a classic film, and tonight's guest has no quotations: the rule is that quotes come from public-domain sources, and nobody wrote Lussi's lines down. An empty section with a heading and nothing under it would be a poor page, so the tabs are worked out from the data:
+Not every creature has all seven. Most folklore never had a classic film, and tonight's guest has no quotations, because quotes must come from public-domain sources and nobody wrote Lussi's lines down. An empty section with a heading and nothing under it would be a poor page, so the tabs are worked out from the data:
 
 ```rust
 /// The sections a creature has something to say in.
@@ -135,11 +135,11 @@ The model stores the open section as `tab: usize`, an index into `tabs_for` the 
 
 `tabs` is the number of sections. `%` is the remainder, so `(self.tab + 1) % tabs` steps forward and wraps from the last to the first. Going backwards, the obvious `self.tab - 1` would panic at zero, because `usize` cannot be negative. Adding `tabs` first and *then* taking one away gives the same answer after the `%` and never dips below zero. You will find this same line in the gallery and in moving between guests.
 
-`c @ '1'..='9'` is two patterns in one. `'1'..='9'` is a range: it matches any character from `1` to `9`. `c @` keeps hold of whichever one matched. A `char` converts to its number with `as`, and the digits are consecutive, so `c as usize - '1' as usize` turns `'1'` into 0 and `'3'` into 2. Pressing `6` on Lussi's page does nothing, because `i < tabs` is false.
+`c @ '1'..='9'` is two patterns in one. `'1'..='9'` is a range that matches any character from `1` to `9`. `c @` keeps hold of whichever one matched. A `char` converts to its number with `as`, and the digits are consecutive, so `c as usize - '1' as usize` turns `'1'` into 0 and `'3'` into 2. Pressing `6` on Lussi's page does nothing, because `i < tabs` is false.
 
 ## The same section on the next guest
 
-Press the right arrow on Krampus's legend and you would expect the next guest's legend, not their facts. But an index is no good for that: section 3 is Myths for Krampus and On Screen for Marley. So `open` remembers the *kind* of section and looks it up again:
+Press the right arrow on Krampus's legend and you would expect the next guest's legend, not their facts. An index is no good for that, because section 3 is Myths for Krampus and On Screen for Marley. So `open` remembers the *kind* of section and looks it up again:
 
 ```rust
     fn open(&mut self, i: usize) {
@@ -155,9 +155,9 @@ Press the right arrow on Krampus's legend and you would expect the next guest's 
     }
 ```
 
-`bool::then` turns a condition into an `Option`: `Some(the tab)` if we were already on a page, `None` if we came from the gallery. After the creature changes, `position` searches the new creature's tabs for the same variant. `and_then` runs that search only if there was a previous tab, and `unwrap_or(0)` falls back to Facts, which every creature has.
+`bool::then` turns a condition into an `Option`, which is `Some(the tab)` if we were already on a page and `None` if we came from the gallery. After the creature changes, `position` searches the new creature's tabs for the same variant. `and_then` runs that search only if there was a previous tab, and `unwrap_or(0)` falls back to Facts, which every creature has.
 
-This is the reason `Tab` is an enum and not a number: `x == t` compares meanings.
+`Tab` is an enum and not a number so that `x == t` compares meanings.
 
 ## The tab bar
 
@@ -212,7 +212,7 @@ The harder part is drawing. The list is longer than the screen, and the cursor m
     let list = viewport(m, lines, offset, height);
 ```
 
-Each creature takes two lines, a name and a description, and last night's `viewport` overwrites its first and last rows with markers. So the window must end at least one line after the description, and start at least one line before the name. Notice what the model does *not* hold: a scroll position for the gallery. The offset is worked out from the cursor on every draw, so the two cannot drift apart.
+Each creature takes two lines, a name and a description, and last night's `viewport` overwrites its first and last rows with markers. So the window must end at least one line after the description, and start at least one line before the name. The model holds no scroll position for the gallery. The offset is worked out from the cursor on every draw, so the two cannot drift apart.
 
 A test, `the_selection_stays_on_screen_in_a_short_gallery`, walks the cursor down every creature at a height of ten rows and checks the `▶` is on screen each time.
 

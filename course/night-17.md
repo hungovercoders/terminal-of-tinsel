@@ -42,7 +42,7 @@ pub struct QuizApp {
 }
 ```
 
-There are two structs because there are two lifetimes of interest. `QuizResult` is what matters after the screen has gone: the questions and what was chosen. Everything else in `QuizApp` (where the cursor is, how wide the terminal is) only matters while the screen is up. `answers` is a `Vec<Option<usize>>`: `None` for a question not yet answered, `Some(2)` for one answered with the third option. The score is never stored. It is worked out from the answers each time, so it cannot disagree with them:
+There are two structs because there are two lifetimes of interest. `QuizResult` is what matters after the screen has gone: the questions and what was chosen. Everything else in `QuizApp` (where the cursor is, how wide the terminal is) only matters while the screen is up. `answers` is a `Vec<Option<usize>>`, with `None` for a question not yet answered and `Some(2)` for one answered with the third option. The score is never stored. It is worked out from the answers each time, so it cannot disagree with them:
 
 ```rust
     pub fn score(&self) -> (usize, usize) {
@@ -108,7 +108,7 @@ A quiz is always in one of three situations: a question is waiting, an answer is
     }
 ```
 
-Read it from the top. `q`, `esc` and `ctrl+c` always leave, and on the final screen any key does. A key pressed with ctrl or alt is ignored: without that rung, `ctrl+d` would arrive as the letter `d` and lock in option 4. While an answer is showing, only the "next" keys do anything. Otherwise the key may choose an option.
+Read it from the top. `q`, `esc` and `ctrl+c` always leave, and on the final screen any key does. A key pressed with ctrl or alt is ignored, because without that rung `ctrl+d` would arrive as the letter `d` and lock in option 4. While an answer is showing, only the "next" keys do anything. Otherwise the key may choose an option.
 
 Notice the last line. The host's quip is chosen once, when the answer is given, and kept in the state. `draw` takes `&self` and runs on every pass of the event loop, so a quip picked inside `draw` would need a mutable `Rng` it cannot have, and would change every time the terminal was resized. Anything random belongs in `on_key` or `on_tick`, never in drawing.
 
@@ -175,7 +175,7 @@ pub fn rank(percent: usize) -> &'static str {
 }
 ```
 
-`90..` is a range pattern with no upper end: 90 or more. Arms are tried in order, so 95 stops at the first and never reaches `70..`.
+`90..` is a range pattern with no upper end, meaning 90 or more. Arms are tried in order, so 95 stops at the first and never reaches `70..`.
 
 ## Wiring the command
 
@@ -199,13 +199,13 @@ The `Quiz` variant in [`src/cli.rs`](../src/cli.rs) carries a `creature: Vec<Str
         print(&render::quiz_summary(&self.painter, &result));
 ```
 
-The order is deliberate. The questions are generated first, so an empty quiz is an error before any screen opens. `--json` is answered before `require_terminal`, so a script with no terminal still gets its data. The `Rng` that made the questions is then moved into the app, where it picks the quips: one seed fixes the whole session. And the summary is printed after `tui::run` returns, because by then the alternate screen from Night 11 has been closed and the game has vanished with it. Two printed lines are what remains in your scrollback.
+The order is deliberate. The questions are generated first, so an empty quiz is an error before any screen opens. `--json` is answered before `require_terminal`, so a script with no terminal still gets its data. The `Rng` that made the questions is then moved into the app, where it picks the quips, so one seed fixes the whole session. The summary is printed after `tui::run` returns, because by then the alternate screen from Night 11 has been closed and the game has vanished with it. Two printed lines are what remains in your scrollback.
 
 ## Plain mode, full screen
 
 `--no-color` and `NO_COLOR` promise no colour, no emoji and ASCII borders. On printed output the `Painter` from Night 9 keeps that promise. A full-screen page has no `Painter`, so it is kept in three places.
 
-Colour: every style comes from `Ink` in [`src/tui.rs`](../src/tui.rs), which returns an unstyled `Style` when `colour` is false. Emoji: text is built with `ink.icon`, which gives the emoji and a space, or an empty string:
+For colour, every style comes from `Ink` in [`src/tui.rs`](../src/tui.rs), which returns an unstyled `Style` when `colour` is false. For emoji, text is built with `ink.icon`, which gives the emoji and a space, or an empty string:
 
 ```rust
     pub fn icon(self, emoji: &str) -> String {
@@ -230,7 +230,7 @@ pub fn plainify(buf: &mut Buffer) {
 }
 ```
 
-A ratatui `Buffer` is a grid of cells, and `ascii` looks each cell's symbol up in a table of 29 pairs: `╭` becomes `+`, `▶` becomes `>`, `✔` becomes `*`, and the `▒` of a masked name becomes `%`. A test in `games.rs` draws both games in plain mode and checks every cell: no symbol is two columns wide, none is in the table, and no cell has a foreground colour.
+A ratatui `Buffer` is a grid of cells, and `ascii` looks each cell's symbol up in a table of 29 pairs, so `╭` becomes `+`, `▶` becomes `>`, `✔` becomes `*`, and the `▒` of a masked name becomes `%`. A test in `games.rs` draws both games in plain mode and checks every cell: no symbol is two columns wide, none is in the table, and no cell has a foreground colour.
 
 ## Run it
 
@@ -267,7 +267,7 @@ Then play it for real: `cargo run -- quiz -n 5`.
 - Play with `cargo run -- quiz -n 3 --no-color` and compare the borders and marks.
 - Run `cargo run -- quiz | cat`. The pipe is not a terminal, so you get the `no-terminal` error and its hint, not a hung program.
 - Shrink your terminal to twelve rows mid-question. The title and the options stay.
-- Read `a_perfect_quiz_ends_at_the_top_of_the_tree` in `games.rs`: it plays five questions by pressing keys and reading the screen back.
+- Read `a_perfect_quiz_ends_at_the_top_of_the_tree` in `games.rs`, which plays five questions by pressing keys and reading the screen back.
 
 ## 🎄 Festive fact
 

@@ -10,7 +10,7 @@
 - Private fields that keep a struct's promises
 - Plain mode when colour was doing a job
 
-**Where we are:** the quiz is playable. Tonight's game reuses its keys, its option lines and its layout, and adds one new idea: a picture revealed in stages.
+**Where we are:** the quiz is playable. Tonight's game reuses its keys, its option lines and its layout, and adds one new idea, a picture revealed in stages.
 
 ## The rules, as data
 
@@ -26,7 +26,7 @@ pub const POINTS: [usize; 5] = [100, 80, 60, 40, 20];
 pub const CLEAR: usize = CLEARED.len() - 1;
 ```
 
-A stage is an index, 0 to 4, into both arrays. `CLEAR` is computed from the array's length at compile time, so adding a sixth stage means editing the two arrays and nothing else. The `5` is part of each array's type: six numbers in an array declared as five is a compile error, not a surprise at run time.
+A stage is an index, 0 to 4, into both arrays. `CLEAR` is computed from the array's length at compile time, so adding a sixth stage means editing the two arrays and nothing else. The `5` is part of each array's type, so six numbers in an array declared as five is a compile error, not a surprise at run time.
 
 ## A round
 
@@ -49,7 +49,7 @@ pub struct Round<'a> {
 }
 ```
 
-A quiz `Question` owns its text, because the text was made up by the generator. A `Round` points at a creature that already lives in the `Vault`, so it borrows it: `&'a Creature`. The `'a` is a lifetime, a name for "how long the thing I point at is alive". Writing `Round<'a>` tells the compiler that a round must not outlive the creatures it was made from, and the signature of the generator ties the two together:
+A quiz `Question` owns its text, because the text was made up by the generator. A `Round` points at a creature that already lives in the `Vault`, so it borrows it, as `&'a Creature`. The `'a` is a lifetime, a name for "how long the thing I point at is alive". Writing `Round<'a>` tells the compiler that a round must not outlive the creatures it was made from, and the signature of the generator ties the two together:
 
 ```rust
 pub fn rounds<'a>(rng: &mut Rng, all: &'a [Creature], n: usize) -> Vec<Round<'a>> {
@@ -61,7 +61,7 @@ Read it as: the rounds live no longer than `all`. You rarely write lifetimes on 
 
 ## Frost that never comes back
 
-The obvious way to hide 85% of a picture is to roll a die for each cell on each draw. Then the picture would shimmer: a cell clear at one stage could be frosted at the next, and the player would lose what they had paid for. The fix is to decide everything once, when the round is made:
+The obvious way to hide 85% of a picture is to roll a die for each cell on each draw. Then the picture would shimmer, because a cell clear at one stage could be frosted at the next, and the player would lose what they had paid for. The fix is to decide everything once, when the round is made:
 
 ```rust
             let width = creature.ascii.lines().map(|l| l.chars().count()).max();
@@ -102,9 +102,9 @@ The portrait's lines are different lengths, so each row is padded with spaces to
     }
 ```
 
-At stage 0 the slice is the first 15% of `order`. At stage 1 it is the first 30%, which contains the first 15%. A longer prefix always includes a shorter one, so a cleared cell stays clear, with no bookkeeping. `frosted` takes `&self` and changes nothing: ask for stage 2 twice and you get the same grid twice.
+At stage 0 the slice is the first 15% of `order`. At stage 1 it is the first 30%, which contains the first 15%. A longer prefix always includes a shorter one, so a cleared cell stays clear, with no bookkeeping. `frosted` takes `&self` and changes nothing, so asking for stage 2 twice gives the same grid twice.
 
-The result is a grid of `Option<char>`: `Some('/')` where the glass is clear, `None` where it is frosted. `then_some` is a method on `bool` that makes that in one step: `true.then_some(x)` is `Some(x)` and `false.then_some(x)` is `None`. Returning `Option` keeps this module ignorant of what frost looks like. That is the screen's business.
+The result is a grid of `Option<char>`, with `Some('/')` where the glass is clear and `None` where it is frosted. `then_some` is a method on `bool` that makes that in one step: `true.then_some(x)` is `Some(x)` and `false.then_some(x)` is `None`. Returning `Option` means this module need not know what frost looks like, which is left to the screen.
 
 The frost itself has no state either, the same trick as the snow on Night 15:
 
@@ -190,9 +190,9 @@ Drawing the window turns each `Option<char>` into a styled span:
                         })
 ```
 
-In colour, frost is dim and the portrait is bright, so `*` can be both a frost character and part of a drawing. Plain mode takes the colour away, and after last night's `plainify` the frost would be `:`, `%` and `*`, when four of the built-in portraits are drawn with `*`. So in plain mode the frost is `?` everywhere, and a test, `plain_frost_is_one_character_no_portrait_uses`, checks that no portrait in the packs contains a question mark. `None if !ink.colour` is a match guard: the arm applies only when the condition holds, and otherwise the next arm is tried.
+In colour, frost is dim and the portrait is bright, so `*` can be both a frost character and part of a drawing. Plain mode takes the colour away, and after last night's `plainify` the frost would be `:`, `%` and `*`, when four of the built-in portraits are drawn with `*`. So in plain mode the frost is `?` everywhere, and a test, `plain_frost_is_one_character_no_portrait_uses`, checks that no portrait in the packs contains a question mark. `None if !ink.colour` is a match guard, so the arm applies only when the condition holds, and otherwise the next arm is tried.
 
-One layout decision is worth reading in `lines()`: the options sit beside the window if the widest option fits there, and below it if not. That is judged once for the whole round from the option names, not from what is on screen now, so a clue arriving at stage 2 can never make the layout jump.
+One layout decision in `lines()` is that the options sit beside the window if the widest option fits there, and below it if not. That is judged once for the whole round from the option names, not from what is on screen now, so a clue arriving at stage 2 can never make the layout jump.
 
 ## Testing a promise
 
@@ -245,11 +245,11 @@ Half the window is still frosted, but two ears are showing at the top corners, a
 
 ## 🎄 Festive fact
 
-`bool::then_some` was stabilised in Rust 1.62, in 2022. Its older sibling `bool::then`, which takes a closure and so only does the work when the answer is `true`, arrived in Rust 1.50. `pick_option` on Night 17 used `then`; `frosted` uses `then_some` because copying one `char` is cheaper than a closure is worth.
+`bool::then_some` was stabilised in Rust 1.62, in 2022. Its older sibling `bool::then`, which takes a closure and so only does the work when the answer is `true`, arrived in Rust 1.50. `pick_option` on Night 17 used `then`. `frosted` uses `then_some` because copying one `char` is cheaper than a closure is worth.
 
 ## 🕯️ Before morning
 
-Add a third clue at the last stage: the creature's pack. Hint: `Creature` has a `pack` field holding the pack's id; push `format!("Pack: {}", self.creature.pack)` when `stage >= 4`, then add a line to the test `clues_arrive_at_the_third_and_fourth_stages` asserting that Marley has three clues at stage 4.
+Add a third clue at the last stage: the creature's pack. Hint: `Creature` has a `pack` field holding the pack's id. Push `format!("Pack: {}", self.creature.pack)` when `stage >= 4`, then add a line to the test `clues_arrive_at_the_third_and_fourth_stages` asserting that Marley has three clues at stage 4.
 
 > 📺 *"It was the cat. It's usually the cat. Tomorrow night the guests settle an old argument on the frozen pond, three rounds, and I've been asked to say there will be no refunds."*
 
