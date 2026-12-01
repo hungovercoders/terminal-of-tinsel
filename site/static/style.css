@@ -359,7 +359,7 @@ strong { font-weight: 600; }
   background: linear-gradient(165deg, #3A2018, #20110C 55%, #140A07);
   box-shadow: 0 0 0 1px rgba(227, 191, 106, 0.28), 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 90px -30px rgba(227, 191, 106, 0.35);
 }
-.tv img {
+.tv img, .tv video {
   display: block;
   width: 100%;
   height: auto;
@@ -824,7 +824,7 @@ body.engraving, .card.engraving { --primary: #D9B98A; --accent: #B89B74; }
 @media (max-width: 40rem) {
   .topbar { position: static; }
   .tv { border-radius: 14px; padding: 0.4rem 0.4rem 0; }
-  .tv img { border-radius: 9px; }
+  .tv img, .tv video { border-radius: 9px; }
   .tv figcaption span + span { display: none; }
   .code code { font-size: 0.76rem; }
   .stats { grid-template-columns: max-content 1fr max-content; }

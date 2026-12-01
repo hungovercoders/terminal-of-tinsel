@@ -10,6 +10,8 @@
 
 - The website's own address, and each folder's, showed the 404 page: the builder now writes the
   rewrites that serve `index.html` there.
+- The website's home page paints much sooner: its recording is now a video a third of the size, behind a
+  still.
 - On the website, the host's name under the closing line was too faint to read, and code blocks that scroll
   sideways could not be reached from the keyboard.
 

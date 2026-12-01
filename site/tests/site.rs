@@ -63,6 +63,8 @@ fn there_is_a_page_for_everything() {
         "static/themes.css",
         "static/fonts/fonts.css",
         "static/og-image.png",
+        "static/hero.mp4",
+        "static/hero-poster.webp",
         "night-school/index.html",
         "assets/hero.gif",
     ] {

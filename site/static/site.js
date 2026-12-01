@@ -1,6 +1,7 @@
 // Terminal of Tinsel's only script. The pages work without it: it adds a
-// copy button to each block of terminal text and, in December, opens
-// tonight's door on the advent calendar.
+// copy button to each block of terminal text, in December opens tonight's
+// door on the advent calendar, and starts the recording once the page has
+// loaded.
 
 (function () {
   "use strict";
@@ -53,6 +54,38 @@
     }
   }
 
+  // The recording starts once the page has finished loading, so its download
+  // never holds up the first paint. Until then, and for anyone who has asked
+  // for less motion, it is a still with controls to start it.
+  function playRecording() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    document.querySelectorAll(".tv video").forEach(function (video) {
+      var start = function () {
+        video.controls = false;
+        var playing = video.play();
+        if (playing && playing.catch) {
+          playing.catch(function () {
+            // The browser won't play it unasked: leave the controls.
+            video.controls = true;
+          });
+        }
+      };
+      // A moment after the load, not at it: on a quick connection the still
+      // has not been painted yet when the load event fires.
+      var soon = function () {
+        setTimeout(start, 1500);
+      };
+      if (document.readyState === "complete") {
+        soon();
+      } else {
+        window.addEventListener("load", soon);
+      }
+    });
+  }
+
   copyButtons();
   tonightsDoor();
+  playRecording();
 })();
