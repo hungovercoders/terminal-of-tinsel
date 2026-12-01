@@ -8,9 +8,9 @@
 
 ### Fixed
 
-- The website's own address, and each folder's, showed the 404 page: the builder now writes the
+- The website's own address, and each folder's, showed the 404 page. The builder now writes the
   rewrites that serve `index.html` there.
-- The website's home page paints much sooner: its recording is now a video a third of the size, behind a
+- The website's home page paints much sooner, because its recording is now a video a third of the size, behind a
   still.
 - On the website, the host's name under the closing line was too faint to read, and code blocks that scroll
   sideways could not be reached from the keyboard.
@@ -57,20 +57,20 @@ and eight new guests.
 - **The Christmas Cracker Quiz.** `quiz [creature]` asks multiple-choice questions built from the creature
   data (`-n` sets how many), explains every answer and ends with a rank from Stocking Filler to Star of
   the Tree.
-- **Guess the Guest.** `guess` hides a portrait behind a frosted window: `space` clears more frost and
+- **Guess the Guest.** `guess` hides a portrait behind a frosted window, where `space` clears more frost and
   brings clues, at the cost of points (`-n` sets the rounds).
 - **The Snowball Showdown.** `mash [creature] [creature]` stages three rounds between two creatures,
-  decided by their stats and a die; `--fast` skips the pauses.
+  decided by their stats and a die. `--fast` skips the pauses.
 - All three games take `--json`, and `TERMINAL_OF_TINSEL_SEED` now fixes every random choice. A seed that
   isn't a whole number is ignored with a warning.
 - **The Stocking.** Three correct answers about a creature, in the quiz or Guess the Guest, put it in
-  your stocking. `stocking` shows what you've caught, 17 badges and your records; `stocking reset` (`-y`
-  to skip the question) starts again. The games and the explorer record what was seen and won.
+  your stocking. `stocking` shows what you've caught, 17 badges and your records, and `stocking reset`
+  (`-y` to skip the question) starts again. The games and the explorer record what was seen and won.
 - Progress is saved as `stocking.json` in your config directory, or in `TERMINAL_OF_TINSEL_HOME` if set.
-  A broken save file never stops a game: it warns and carries on.
+  A broken save file gets a warning and the game carries on.
 - A `store` error code when saved progress can't be read or written.
 - **Tonight's double bill.** `tonight` prints a cinema ticket for the night's two features, the same all
-  day and different tomorrow; `--shuffle` deals another, `--date` looks ahead. In advent, the guest
+  day and different tomorrow. `--shuffle` deals another and `--date` looks ahead. In advent, the guest
   behind the night's door tops the bill.
 - `countdown` shows tonight's moon and the next special night: the nearer of the next feast of the
   season and the next film anniversary. `countdown --json` gains `moon` and `nextSpecialNight`.

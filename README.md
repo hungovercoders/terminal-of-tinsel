@@ -289,7 +289,7 @@ terminal-of-tinsel packs new office-party
 
 This creates `~/.config/terminal-of-tinsel/packs/office-party/` (or your system's equivalent, or `$TERMINAL_OF_TINSEL_HOME/packs`) with an example creature to edit and a portrait to draw over. Every pack there loads automatically, and its creatures join the explorer, the quiz, Guess the Guest, the Showdown and everything else.
 
-Only `name`, `description` and `facts` are required; everything else gets a sensible default. A file that's broken, a creature that's incomplete or an id that's already taken is skipped with a warning, and never stops the show. Portraits must be printable ASCII. Community creatures stay out of the advent calendar, whose doors are hand-picked.
+Only `name`, `description` and `facts` are required, and everything else gets a default. A file that's broken, a creature that's incomplete or an id that's already taken is skipped with a warning, and never stops the show. Portraits must be printable ASCII. Community creatures stay out of the advent calendar, whose doors are hand-picked.
 
 ## 🤖 For scripts
 
@@ -324,19 +324,19 @@ cargo test                 # the data tests check every creature, portrait and a
 cargo clippy --all-targets -- -D warnings
 ```
 
-Or with [Task](https://taskfile.dev): `task check`, `task run -- creature krampus`. The explorer is drawn with [ratatui](https://ratatui.rs); `DUMP=1 cargo test dump_screens -- --nocapture` prints sample screens without a terminal.
+Or with [Task](https://taskfile.dev): `task check`, `task run -- creature krampus`. The explorer is drawn with [ratatui](https://ratatui.rs), and `DUMP=1 cargo test dump_screens -- --nocapture` prints sample screens without a terminal.
 
 The website generator lives in `site/`: `cargo run -p tinsel-site -- --out dist` builds it, and [docs/website.md](docs/website.md) explains it.
 
 ### Releasing
 
-The man pages and completion scripts in `man/` and `completions/` are generated from the command tree and committed, because cargo-dist copies files into the archives but can't generate them. `cargo test` fails if they're stale; `UPDATE_SHELLDOCS=1 cargo test shell_docs` rewrites them. Do that after changing a command or a flag, and when the version changes.
+The man pages and completion scripts in `man/` and `completions/` are generated from the command tree and committed, because cargo-dist copies files into the archives but can't generate them. `cargo test` fails if they're stale, and `UPDATE_SHELLDOCS=1 cargo test shell_docs` rewrites them. Do that after changing a command or a flag, and when the version changes.
 
 Releases are built by [cargo-dist](https://opensource.axo.dev/cargo-dist/) for macOS, Linux and Windows on Intel and ARM. Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the archives and installers, creates the GitHub release and pushes a formula to `hungovercoders/homebrew-tap`. That last step needs a `HOMEBREW_TAP_TOKEN` secret with write access to the tap. Run `dist plan` to preview a release.
 
 ## 🎓 Night School
 
-[Auntie Aerial's Night School](course/README.md) is a course that teaches Rust by building this program from an empty folder, one lesson for each night of advent. Nights 1 to 10 are build-along; the rest explain the finished code.
+[Auntie Aerial's Night School](course/README.md) is a course that teaches Rust by building this program from an empty folder, one lesson for each night of advent. Nights 1 to 10 are build-along and the rest explain the finished code.
 
 ## 🤝 Contributing
 

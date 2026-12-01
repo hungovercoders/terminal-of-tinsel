@@ -68,16 +68,16 @@ Then add the id to `order` in the pack's `pack.json`, run `cargo test`, and add 
 
 Guidelines:
 
-- **Accuracy matters.** This is a teaching tool, so check facts, dates and credits against more than one source. Where folklore varies, say so ("in some tellings"); where sources disagree on a date, leave it out or hedge it.
+- This is a teaching tool, so check facts, dates and credits against more than one source. Where folklore varies, say so ("in some tellings"). Where sources disagree on a date, leave it out or hedge it.
 - **Quotes must come from public-domain sources**, such as Dickens, and must be word for word. Check them against the text. No lines from copyrighted films, songs or modern poems, and no copyrighted characters.
-- `debut` needs a `year` or an `era`. Its `medium` should say `folklore`, `novella`, `film` and so on: the quiz asks about it.
-- `film` is only for a creature with a classic screen outing. Give a `releaseDate` only if you have checked it: it drives the anniversary notes.
+- `debut` needs a `year` or an `era`. Its `medium` should say `folklore`, `novella`, `film` and so on, because the quiz asks about it.
+- `film` is only for a creature with a classic screen outing. Give a `releaseDate` only if you have checked it, because it drives the anniversary notes.
 - Built-in creatures need 5 or more facts and 3 or more myths. Keep every fact about the creature or its story.
 - Every fact, myth, quote and film credit becomes quiz material, so write facts that make good questions. Don't give two creatures of the same tradition a fact that fits them both.
 - Myth claims are shown with the creature's name beside them, so "He only comes on Christmas Eve" is fine.
-- Stats are 1 to 10 and just for fun. They decide the Snowball Showdown.
+- Stats are 1 to 10 and only for fun. They decide the Snowball Showdown.
 - Choose an emoji that is two columns wide and needs no variation selector, or boxes will misalign.
-- **Portraits** are original ASCII art: printable ASCII only, at most 46 columns by 20 lines, no trailing spaces.
+- Portraits are original ASCII art in printable ASCII only, at most 46 columns by 20 lines, no trailing spaces.
 - Treat folklore from living traditions with respect: explain where it comes from and what it means to the people who tell it.
 
 To put a creature behind an advent door, edit `packs/advent.json`. There are 24 doors, and each needs a creature and a note for the night.
@@ -90,7 +90,7 @@ You can try a pack without touching the repository:
 terminal-of-tinsel packs new my-pack
 ```
 
-This creates a pack in your config directory (`$TERMINAL_OF_TINSEL_HOME/packs` if that's set). Community creatures only need `name`, `description` and `facts`; everything else gets a sensible default. Broken files are skipped with a warning. When your pack is polished, it can be moved into `packs/`, added to `PACK_ORDER` in `src/creatures.rs` and contributed as a built-in pack. Built-in creatures need every field.
+This creates a pack in your config directory (`$TERMINAL_OF_TINSEL_HOME/packs` if that's set). Community creatures only need `name`, `description` and `facts`, and everything else gets a default. Broken files are skipped with a warning. When your pack is ready, it can be moved into `packs/`, added to `PACK_ORDER` in `src/creatures.rs` and contributed as a built-in pack. Built-in creatures need every field.
 
 ## Changing the code
 
@@ -109,7 +109,7 @@ docs/demos/render.sh              # everything
 docs/demos/render.sh hero quiz    # just some
 ```
 
-You'll need `cargo`, `python3`, `node` with [Playwright](https://playwright.dev) and its Chromium, `ffmpeg`, the **JetBrains Mono** font and **Noto Color Emoji**. Record on Linux: the recordings draw emoji with the system's font, and Noto's licence lets its glyphs ship in the GIFs while Apple's and Microsoft's don't. The script builds the program, uses a scratch home directory, sets `TERMINAL_OF_TINSEL_SEED` to 25 so the keys a tape presses always get the same result, and writes to `docs/assets/`. Look at the results before committing them: the quiz tape's answers move when the roster changes. The recorder understands only the tape commands the demos use (`Type`, `Enter`, `Tab`, `Space`, the arrows, `Sleep` and the size settings).
+You'll need `cargo`, `python3`, `node` with [Playwright](https://playwright.dev) and its Chromium, `ffmpeg`, the **JetBrains Mono** font and **Noto Color Emoji**. Record on Linux, because the recordings draw emoji with the system's font, and Noto's licence lets its glyphs ship in the GIFs while Apple's and Microsoft's don't. The script builds the program, uses a scratch home directory, sets `TERMINAL_OF_TINSEL_SEED` to 25 so the keys a tape presses always get the same result, and writes to `docs/assets/`. Look at the results before committing them, because the quiz tape's answers move when the roster changes. The recorder understands only the tape commands the demos use (`Type`, `Enter`, `Tab`, `Space`, the arrows, `Sleep` and the size settings).
 
 If you change the seed or the creature data, check that each tape still shows what it should.
 
@@ -119,17 +119,17 @@ Releases are built by [cargo-dist](https://opensource.axo.dev/cargo-dist/) when 
 
 **Never push a `v*` tag without the maintainer's go-ahead.**
 
-1. **Pick the version** by [semantic versioning](https://semver.org) and set it in `Cargo.toml`. Run `cargo check` so `Cargo.lock` follows.
-2. **Regenerate the man pages**, which carry the version: `task shelldocs`.
-3. **Update CHANGELOG.md.** [git-cliff](https://git-cliff.org) turns the conventional commits since the last tag into a new section:
+1. Pick the version by [semantic versioning](https://semver.org) and set it in `Cargo.toml`. Run `cargo check` so `Cargo.lock` follows.
+2. Regenerate the man pages, which carry the version: `task shelldocs`.
+3. Update CHANGELOG.md. [git-cliff](https://git-cliff.org) turns the conventional commits since the last tag into a new section:
 
    ```bash
    git cliff --unreleased --tag v0.2.0 --strip all
    ```
 
    CHANGELOG.md is written by hand, so don't let git-cliff edit it. Rename its `## [Unreleased]` heading to the new version and date, check the list git-cliff printed for anything the section has missed, and make sure it reads well for players, not only for developers.
-4. **Commit** (`chore(release): prepare for v0.2.0`) and merge it into `main`.
-5. **Tag** from an up-to-date `main`:
+4. Commit (`chore(release): prepare for v0.2.0`) and merge it into `main`.
+5. Tag from an up-to-date `main`:
 
    ```bash
    git tag v0.2.0
@@ -140,11 +140,11 @@ Run `dist plan` to see what a release would build without publishing anything. T
 
 ## Commits and pull requests
 
-Use [conventional commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`. Keep a pull request to one piece of work, say what you tested, and say what you didn't. The slopstopper checks (`ss-*.yml`) run on every pull request; `task ss:hygiene:test` runs the static ones locally, and they are also the pre-push hook (`git config core.hooksPath .githooks` to turn it on).
+Use [conventional commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`. Keep a pull request to one piece of work, say what you tested, and say what you didn't. The slopstopper checks (`ss-*.yml`) run on every pull request. `task ss:hygiene:test` runs the static ones locally, and they are also the pre-push hook (`git config core.hooksPath .githooks` to turn it on).
 
 ## Reporting issues
 
-Open an issue with what you ran, what you expected and what happened. `--json` output and the value of `TERMINAL_OF_TINSEL_SEED` make a bug much easier to reproduce.
+Open an issue with what you ran, what you expected and what happened. `--json` output and the value of `TERMINAL_OF_TINSEL_SEED` make a bug easier to reproduce.
 
 ## Licence
 

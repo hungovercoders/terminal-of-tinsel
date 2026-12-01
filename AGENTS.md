@@ -46,11 +46,11 @@ tests/cli.rs       End-to-end tests of the binary
 - **Quotes must come from public-domain sources** (such as Dickens). No lines from copyrighted films,
   songs or modern poems, and no copyrighted characters (Rudolph, Frosty, the Grinch).
 - Facts must be accurate. Hedge folklore that varies ("in some tellings").
-- Avoid emoji that need a variation selector: terminals disagree on their width and break boxes. The tests
+- Avoid emoji that need a variation selector, because terminals disagree on their width and break boxes. The tests
   check every creature's emoji is two columns wide.
 - Portraits are original ASCII art in printable ASCII only, at most 46 columns by 20 lines, with no
   trailing spaces. Built-in ones match Terror's style: `x` and spaces only, on a 44-column grid. The
-  tests check it: a double-width character would misalign the portrait.
+  tests check it, because a double-width character would misalign the portrait.
 - Explorer keys stay consistent with Terror's (h/l and arrows, j/k, tab and 1-7, r, /, g, ?, q). Screens
   that take over the terminal call `require_terminal` first, and fail with the `no-terminal` code.
 - Every random choice goes through `Rng` (`src/rng.rs`), seeded by `TERMINAL_OF_TINSEL_SEED`, so a run
