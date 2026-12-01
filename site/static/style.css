@@ -141,6 +141,16 @@ a:hover { color: var(--gold-soft); }
   line-height: 1;
 }
 .brand-name em { font-style: normal; color: #FF6B76; }
+/* The home page opens with the title at full size, so the bar above it
+   keeps the name for screen readers only. */
+.section-home .brand-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .onair {
   display: inline-flex;
@@ -176,7 +186,14 @@ a:hover { color: var(--gold-soft); }
   transition: color 0.15s, background-color 0.15s;
 }
 .topnav a:hover { color: var(--text); background: var(--line-soft); }
-.topnav a[aria-current="page"] { color: var(--bg); background: var(--gold); }
+/* Marked with a rule, not filled: the only gold button on a page is its
+   call to action. */
+.topnav a[aria-current="page"] {
+  color: var(--gold);
+  background: none;
+  box-shadow: inset 0 -2px 0 var(--gold);
+  border-radius: 0;
+}
 
 /* A string of fairy lights under the bar: a wire and small bulbs in four
    colours, with a second set that glows in turn. */
@@ -823,6 +840,12 @@ body.engraving, .card.engraving { --primary: #D9B98A; --accent: #B89B74; }
 }
 @media (max-width: 40rem) {
   .topbar { position: static; }
+  /* One row that scrolls sideways, in place of two. */
+  .topnav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; margin-inline: -0.5rem; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a { flex: none; padding-inline: 0.55rem; }
+  /* The footer links to the source as well, and four fit where five don't. */
+  .topnav a[rel="noopener"] { display: none; }
   .tv { border-radius: 14px; padding: 0.4rem 0.4rem 0; }
   .tv img, .tv video { border-radius: 9px; }
   .tv figcaption span + span { display: none; }

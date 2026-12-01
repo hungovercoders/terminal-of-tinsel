@@ -12,6 +12,8 @@
   rewrites that serve `index.html` there.
 - The website's home page paints much sooner, because its recording is now a video a third of the size, behind a
   still.
+- The top of the website's home page no longer says its name twice, the menu marks the current page with
+  a rule and stays on one row on a phone, and the recording no longer flashes play controls before it starts.
 - On the website, the host's name under the closing line was too faint to read, and code blocks that scroll
   sideways could not be reached from the keyboard.
 
