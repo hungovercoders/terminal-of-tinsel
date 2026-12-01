@@ -17,8 +17,15 @@
   // for a custom domain on the first deploy; the zone must be on the same
   // account. BASE_URL in site/src/lib.rs has to match.
   "routes": [{ "pattern": "terminaloftinsel.com", "custom_domain": true }],
-  // Served on the custom domain only, with no workers.dev address beside it.
+  // Pull requests are put up with `wrangler preview`
+  // (.github/workflows/site-preview.yml), which needs this block even when
+  // it is empty.
+  "previews": {},
+  // Production is served on the custom domain only, with no workers.dev
+  // address beside it. Previews of pull requests do get workers.dev
+  // addresses, which Cloudflare marks noindex.
   "workers_dev": false,
+  "preview_urls": true,
   // Workers Logs stay off: the Worker only serves the built site, and off
   // means Cloudflare keeps no per-request records that the maintainers can
   // read. The privacy page and the footer say so.

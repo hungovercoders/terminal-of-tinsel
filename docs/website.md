@@ -46,7 +46,9 @@ wrangler.jsonc       Cloudflare's configuration: serve dist/ as static assets
   at any address.
 - **Lessons are Markdown.** Raw HTML in a lesson is shown as text, not passed through, and a table with
   aligned columns would need an inline style, so lessons don't align columns.
-- **Fonts** are self-hosted from the `@fontsource` packages, each with its OFL text beside it. A new
+- **Fonts** are self-hosted, from the `@fontsource` packages: Mountains of Christmas for titles
+  (Apache 2.0), and the variable fonts Fraunces for other headings, Inter for text and JetBrains Mono
+  for the terminal (OFL), each with its licence beside it. A new
   font needs its licence file and an entry in `static/fonts/fonts.css`.
 - The house rules still hold: British English, no em dashes, and no copyrighted characters or quotes.
 
@@ -76,5 +78,18 @@ built in GitHub Actions, not by Cloudflare's own builds, because the build needs
   Edit" on the zone so that the first deploy can attach the domain.
 - **wrangler** is pinned in `package-lock.json`; dependabot proposes its updates.
 - To deploy by hand, run the "Website" workflow from the Actions tab.
+
+### Previews
+
+`.github/workflows/site-preview.yml` builds every pull request and puts it up with `wrangler preview`
+as a Cloudflare Preview called `pr-<number>`. The address goes in a comment on the pull request, which
+is updated on each push, and the Preview is deleted when the pull request closes.
+
+- Previews are served on `workers.dev`, switched on by `preview_urls` in `wrangler.jsonc`. Cloudflare
+  applies that setting when `main` is deployed, so a change to it does nothing until it is merged. A
+  pull request whose comment says the Preview has no address is waiting for that deploy.
+- Cloudflare marks `workers.dev` Previews `noindex`. The pages are still built for the real address,
+  so their canonical links, sitemap and llms.txt point at the live site.
+- Pull requests from forks and from dependabot get no Preview: GitHub gives them no secrets.
 
 [website-plan.md](website-plan.md) lists what is still left.

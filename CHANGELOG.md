@@ -9,6 +9,10 @@
 
 ### Changed
 
+- **The website is redesigned**: titles hand-lettered in Mountains of Christmas, with Fraunces, Inter
+  and JetBrains Mono in place of the old typefaces, a
+  two-column opening with the recording beside the title, install instructions as tabs, and calmer
+  cards, tables and lessons.
 - **Every portrait is redrawn** in the style of Terminal of Terror's: bold pictures stamped out of the
   letter `x`, in place of the thin line drawings.
 
@@ -16,6 +20,7 @@
 
 - A workflow that builds the website and deploys it to Cloudflare, at terminaloftinsel.com, on every
   push to `main`.
+- Every pull request gets a preview of the website on Cloudflare, with its address in a comment.
 - The website is dressed for Christmas: fairy lights, heavier snow, a gold-foil title, the recording
   in a television set, gift-wrapped cards, advent doors in red and green and a snowy treeline.
 
