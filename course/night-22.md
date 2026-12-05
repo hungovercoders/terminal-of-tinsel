@@ -56,7 +56,7 @@ struct CountdownJson<'a> {
 }
 ```
 
-`rename_all = "camelCase"` turns `sleeps_until_christmas` into `sleepsUntilChristmas`, as it did for the creature files on Night 5. `skip_serializing_if` names a function, and when it returns true the field is left out altogether, so on a night outside the Twelve Days there is no `"twelveDays": null` to trip over. The `'a` is a lifetime. `AdventJson<'a>` holds `&'a str` fields that point into the vault instead of copying the strings. The struct lives for one function call, the vault outlives it, and the compiler checks that.
+`rename_all = "camelCase"` turns `sleeps_until_christmas` into `sleepsUntilChristmas`, as it did for the creature files on Night 5. `skip_serializing_if` names a function, and when it returns true the field is left out, so on a night outside the Twelve Days there is no `"twelveDays": null` to trip over. The `'a` is a lifetime. `AdventJson<'a>` holds `&'a str` fields that point into the vault instead of copying the strings. The struct lives for one function call, the vault outlives it, and the compiler checks that.
 
 The calendar's own types are not serialised directly, because the JSON is a promise to other people's scripts, and a separate struct lets `calendar::Moon` change inside without changing what a script sees.
 
@@ -201,7 +201,7 @@ fn read_pack(files: &dyn PackFiles, dir: &str, source: &str) -> (Pack, Vec<Creat
 
 `&dyn PackFiles` is a **trait object**: a reference to some value that implements `PackFiles`, with the concrete type decided at run time. The call `files.read("pack.json")` looks up the right `read` through a small table of function pointers. The other way to write it, `files: &impl PackFiles`, would have the compiler make two copies of `read_pack`, one per type. Either works here. `dyn` keeps one copy of a long function, and the cost of the lookup is nothing next to reading a file.
 
-Notice too that `read_pack` doesn't return a `Result`. It returns the pack, the creatures it could read, and a list of problems as text. One broken file should not sink the whole pack, so problems are collected and the caller decides how serious they are. The two callers decide differently:
+`read_pack` doesn't return a `Result`. It returns the pack, the creatures it could read, and a list of problems as text. One broken file should not sink the whole pack, so problems are collected and the caller decides how serious they are. The two callers decide differently:
 
 ```rust
             let (pack, members, problems) = read_pack(&Embedded(dir), pack_id, BUILT_IN);

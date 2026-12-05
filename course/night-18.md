@@ -49,7 +49,7 @@ pub struct Round<'a> {
 }
 ```
 
-A quiz `Question` owns its text, because the text was made up by the generator. A `Round` points at a creature that already lives in the `Vault`, so it borrows it, as `&'a Creature`. The `'a` is a lifetime, a name for "how long the thing I point at is alive". Writing `Round<'a>` tells the compiler that a round must not outlive the creatures it was made from, and the signature of the generator ties the two together:
+A quiz `Question` owns its text, because the generator made it up. A `Round` points at a creature that already lives in the `Vault`, so it borrows it, as `&'a Creature`. The `'a` is a lifetime, a name for "how long the thing I point at is alive". Writing `Round<'a>` tells the compiler that a round must not outlive the creatures it was made from, and the signature of the generator ties the two together:
 
 ```rust
 pub fn rounds<'a>(rng: &mut Rng, all: &'a [Creature], n: usize) -> Vec<Round<'a>> {
@@ -104,7 +104,7 @@ The portrait's lines are different lengths, so each row is padded with spaces to
 
 At stage 0 the slice is the first 15% of `order`. At stage 1 it is the first 30%, which contains the first 15%. A longer prefix always includes a shorter one, so a cleared cell stays clear, with no bookkeeping. `frosted` takes `&self` and changes nothing, so asking for stage 2 twice gives the same grid twice.
 
-The result is a grid of `Option<char>`, with `Some('/')` where the glass is clear and `None` where it is frosted. `then_some` is a method on `bool` that makes that in one step: `true.then_some(x)` is `Some(x)` and `false.then_some(x)` is `None`. Returning `Option` means this module need not know what frost looks like, which is left to the screen.
+The result is a grid of `Option<char>`, with `Some('/')` where the glass is clear and `None` where it is frosted. `then_some` is a method on `bool` that makes that in one step: `true.then_some(x)` is `Some(x)` and `false.then_some(x)` is `None`. Returning `Option` means this module need not know what frost looks like. The screen decides that.
 
 The frost itself has no state either, the same trick as the snow on Night 15:
 
@@ -192,7 +192,7 @@ Drawing the window turns each `Option<char>` into a styled span:
 
 In colour, frost is dim and the portrait is bright, so `*` can be both a frost character and part of a drawing. Plain mode takes the colour away, and after last night's `plainify` the frost would be `:`, `%` and `*`, when four of the built-in portraits are drawn with `*`. So in plain mode the frost is `?` everywhere, and a test, `plain_frost_is_one_character_no_portrait_uses`, checks that no portrait in the packs contains a question mark. `None if !ink.colour` is a match guard, so the arm applies only when the condition holds, and otherwise the next arm is tried.
 
-One layout decision in `lines()` is that the options sit beside the window if the widest option fits there, and below it if not. That is judged once for the whole round from the option names, not from what is on screen now, so a clue arriving at stage 2 can never make the layout jump.
+In `lines()`, the options sit beside the window if the widest option fits there, and below it if not. That is judged once for the whole round from the option names, not from what is on screen now, so a clue arriving at stage 2 can never make the layout jump.
 
 ## Testing a promise
 

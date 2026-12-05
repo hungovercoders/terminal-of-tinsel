@@ -89,7 +89,7 @@ pub fn load(dir: &Path) -> Result<Progress> {
 
 The `match` has three outcomes. If the file was read, it is parsed, and if it is not valid JSON the error says so with a way out. If the file is not there, that is a new player and no error, so the answer is an empty `Progress`. Anything else, such as no permission to read, is an error.
 
-Then comes the version check. Suppose a later release saves format 2 with a new map of trophies, and you open that file with today's program. It would load, because serde ignores the unknown field. Then you play one showdown, the program saves, and it writes the struct it knows, which has no trophies. Loading was harmless and saving destroyed data. Refusing to load is the only place to stop that, so a newer file is an error and the file is left untouched. An older file with no `version` at all reads as 0, passes, and is stamped as 1.
+Then comes the version check. Suppose a later release saves format 2 with a new map of trophies, and you open that file with today's program. It would load, because serde ignores the unknown field. Then you play one showdown, the program saves, and it writes the struct it knows, which has no trophies. Loading was harmless and saving destroyed data. Loading is the only place to stop that, so a newer file is an error and the file is left untouched. An older file with no `version` at all reads as 0, passes, and is stamped as 1.
 
 ## Saving, in two steps
 
@@ -178,7 +178,7 @@ A creature goes in the stocking after three right answers about it, from either 
     }
 ```
 
-`entry(...).or_default()` gives a mutable reference to the count for that id, inserting 0 first if there was none. The `!p.captured.contains_key` is what stops a creature being announced twice.
+`entry(...).or_default()` gives a mutable reference to the count for that id, inserting 0 first if there was none. The `!p.captured.contains_key` stops a creature being announced twice.
 
 ## Badges
 
@@ -282,7 +282,7 @@ Arrays of any length have not always been full citizens. Before Rust 1.47, in 20
 
 ## 🕯️ Before morning
 
-Add a badge, "Hat Trick", for finishing three quizzes. Hint: follow "Adding a badge" in `AGENTS.md`. Add it to `BADGES` (and change the 17), award it in the `Kind::Quiz` arm of `game_badges`, and test it in `stocking.rs`. Work out `p.quizzes_played >= 3` into a variable before calling `give`, as `collection_badges` does with its conditions, or the borrow checker will object to reading `p` while it is lent out. One existing test plays three quizzes and will need to hear about your badge.
+Add a badge, "Hat Trick", for finishing three quizzes. Hint: follow "Adding a badge" in `AGENTS.md`. Add it to `BADGES` (and change the 17), award it in the `Kind::Quiz` arm of `game_badges`, and test it in `stocking.rs`. Put `p.quizzes_played >= 3` in a variable before calling `give`, as `collection_badges` does with its conditions, or the borrow checker will object to reading `p` while it is lent out. One existing test plays three quizzes and will need to hear about your badge.
 
 > 📺 *"There. Whatever you catch from now on stays caught. Tomorrow is the longest night of the year, and we shall spend it counting: the sleeps until Christmas, the phase of the moon, and which door is next."*
 
