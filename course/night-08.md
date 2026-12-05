@@ -215,7 +215,7 @@ mod tests {
 
 ## End-to-end tests
 
-Unit tests call functions. An **end-to-end** test runs the compiled program, as a player would, and looks at what comes out. Two crates help, and they're only needed for testing, so they go in a separate section of `Cargo.toml`:
+Unit tests call functions. An **end-to-end** test runs the compiled program, as a player would, and looks at what comes out. Two crates help. Only the tests need them, so they go in a separate section of `Cargo.toml`:
 
 ```bash
 cargo add --dev assert_cmd@2.2.2 predicates@3.1.4
@@ -350,7 +350,7 @@ git commit -m "test: unit, data and end-to-end tests"
 
 ## 🎄 Festive fact
 
-`cargo test` runs the tests inside each test binary in parallel, on several threads, which is why they finish in a different order each time you run them. It's also why tests mustn't share anything they change, such as a file or an environment variable. If you ever need them one at a time, `cargo test -- --test-threads=1` does it. The finished program's end-to-end tests give each test that saves progress its own scratch folder for this reason, as [`tests/cli.rs`](../tests/cli.rs) shows.
+`cargo test` runs the tests inside each test binary in parallel, on several threads, which is why they finish in a different order each time you run them. It's also why tests mustn't share anything they change, such as a file or an environment variable. If you need them one at a time, `cargo test -- --test-threads=1` does it. The finished program's end-to-end tests give each test that saves progress its own scratch folder for this reason, as [`tests/cli.rs`](../tests/cli.rs) shows.
 
 ## 🕯️ Before morning
 

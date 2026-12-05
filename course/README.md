@@ -4,9 +4,9 @@
 
 > 📺 *"Good evening, and welcome to Night School. You've watched the Midwinter Special. Now you'll see how the picture gets made. Twenty-four nights, one door each, and by Christmas Eve you'll have built the whole thing yourself. Bring a pencil and a mince pie. Mind the tinsel."*
 
-This is a course in writing a real Rust command-line application, taught by building **Terminal of Tinsel** from an empty folder to a released program. Every night opens one door and adds one idea. Along the way you'll meet the standard library, [clap](https://docs.rs/clap) for commands, [serde](https://serde.rs) for data, [ratatui](https://ratatui.rs) for interactive screens and [jiff](https://docs.rs/jiff) for dates, and you'll learn how to test, ship and release the lot.
+This is a course in writing a real Rust command-line application, taught by building **Terminal of Tinsel** from an empty folder to a released program. Every night opens one door and adds one idea. You'll meet the standard library, [clap](https://docs.rs/clap) for commands, [serde](https://serde.rs) for data, [ratatui](https://ratatui.rs) for interactive screens and [jiff](https://docs.rs/jiff) for dates, and you'll learn how to test, ship and release the lot.
 
-**Who it's for:** anyone who can open a terminal and has written a little code in any language. No Rust experience is needed, because Rust is taught as we go, ownership and borrowing included. If you already know Rust, skip to Night 11, where the interactive terminal starts.
+**Who it's for:** anyone who can open a terminal and has written a little code in any language. You need no Rust, because we teach it as we go, ownership and borrowing included. If you already know Rust, skip to Night 11, where the interactive terminal starts.
 
 **How it works:** each night takes 30 to 60 minutes. Nights 1 to 10 are *build-along*, where you type the code, run it and see it work. From Night 11 the program is too big to type, so those nights teach the *ideas* with the key code, and point at the finished files in this repository for the rest. Every night ends with an exercise ("Before morning") and a Rust fact ("Festive fact").
 

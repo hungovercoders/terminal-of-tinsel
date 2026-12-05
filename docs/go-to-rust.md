@@ -57,11 +57,11 @@ The two libraries disagree about almost everything, which makes this the most in
   draws, so the loop in `src/explorer/mod.rs` is Tinsel's own: draw, wait for a key or a tick, update,
   go round again. It's 30 lines.
 - Terror asks for animation frames with `tea.Tick`, which sends a `tickMsg` later, and has to remember
-  whether a tick is already in flight. Tinsel's tick is a timeout on the loop's wait for a key. If the
+  whether a tick is already pending. Tinsel's tick is a timeout on the loop's wait for a key. If the
   screen is animated (`Model::tick_every` returns `Some`), the timeout is the time to the next frame.
   If it's still, the loop blocks on the keyboard and uses no CPU.
 - Bubble Tea's `Update` takes the model by value and returns a new one, so Terror's methods are a mix
-  of value receivers and pointer receivers that have to be kept straight. In Rust
+  of value receivers and pointer receivers that are easy to confuse. In Rust
   `on_key(&mut self, ...)` changes the model in place, and the borrow checker guarantees nothing is
   drawing from it at the same time.
 - Lip Gloss builds a screen as one big string: style a piece, measure it, join pieces side by side.
@@ -70,8 +70,8 @@ The two libraries disagree about almost everything, which makes this the most in
   and for two columns side by side, and only the last step lays those lines on the frame. That keeps a
   page a pure function of the model, as it is in Go.
 - Lip Gloss has a process-wide colour profile that Terror flips for plain mode. ratatui has no
-  globals, so the model carries `colour: bool` and every style goes through one function. `NO_COLOR`
-  therefore works inside Tinsel's explorer too, which it doesn't in Terror's.
+  globals, so the model carries `colour: bool` and every style goes through one function. So `NO_COLOR`
+  works inside Tinsel's explorer too, which it doesn't in Terror's.
 - Bubble Tea hands over keys as strings (`"shift+tab"`, `"pgdown"`), so a typo in a `case` compiles
   and never matches. crossterm's `KeyCode` is an enum, so `KeyCode::BackTab` either exists or the build
   fails, and `KeyCode::Char('1'..='9')` is a pattern.

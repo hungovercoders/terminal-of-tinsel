@@ -10,7 +10,7 @@
 
 - The website's own address, and each folder's, showed the 404 page. The builder now writes the
   rewrites that serve `index.html` there.
-- The website's home page paints much sooner, because its recording is now a video a third of the size, behind a
+- The website's home page appears much sooner, because its recording is now a video a third of the size, behind a
   still.
 - The top of the website's home page no longer says its name twice, the menu marks the current page with
   a rule and stays on one row on a phone, and the recording no longer flashes play controls before it starts.

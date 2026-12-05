@@ -56,7 +56,7 @@ wrangler.jsonc       Cloudflare's configuration: serve dist/ as static assets
 
 Write a function in `site/src/pages.rs` that returns a `Page`, add it to `pages()` in `site/src/lib.rs`,
 link to it from the navigation in `html.rs` if it belongs there, and add its path to
-`there_is_a_page_for_everything` in the tests. The sitemap and llms.txt pick it up from `pages()`;
+`there_is_a_page_for_everything` in the tests. The sitemap picks it up from `pages()`.
 llms.txt lists the fixed pages by hand, so add a line there too.
 
 ## Looking at it

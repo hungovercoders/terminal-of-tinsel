@@ -90,7 +90,7 @@ You can try a pack without touching the repository:
 terminal-of-tinsel packs new my-pack
 ```
 
-This creates a pack in your config directory (`$TERMINAL_OF_TINSEL_HOME/packs` if that's set). Community creatures only need `name`, `description` and `facts`, and everything else gets a default. Broken files are skipped with a warning. When your pack is ready, it can be moved into `packs/`, added to `PACK_ORDER` in `src/creatures.rs` and contributed as a built-in pack. Built-in creatures need every field.
+This creates a pack in your config directory (`$TERMINAL_OF_TINSEL_HOME/packs` if that's set). Community creatures need only `name`, `description` and `facts`, and everything else gets a default. Broken files are skipped with a warning. When your pack is ready, move it into `packs/`, add it to `PACK_ORDER` in `src/creatures.rs` and contribute it as a built-in pack. Built-in creatures need every field.
 
 ## Changing the code
 
@@ -102,7 +102,7 @@ This creates a pack in your config directory (`$TERMINAL_OF_TINSEL_HOME/packs` i
 
 ## Recording the demos
 
-The README's GIFs and screenshots are recorded from scripts in [`docs/demos/`](docs/demos): one `.tape` file per demo, written in the language of [VHS](https://github.com/charmbracelet/vhs), and `docs/demos/render.sh` to play them. VHS itself isn't used: `pty_record.py` plays a tape into a real shell, and `record.cjs` draws the frames with xterm.js in a headless browser, which gets emoji widths right where older terminals don't.
+The README's GIFs and screenshots are recorded from scripts in [`docs/demos/`](docs/demos): one `.tape` file per demo, written in the language of [VHS](https://github.com/charmbracelet/vhs), and `docs/demos/render.sh` to play them. The demos don't run VHS itself: `pty_record.py` plays a tape into a real shell, and `record.cjs` draws the frames with xterm.js in a headless browser, which gets emoji widths right where older terminals don't.
 
 ```bash
 docs/demos/render.sh              # everything

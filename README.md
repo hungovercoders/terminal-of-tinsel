@@ -116,7 +116,7 @@ The explorer needs a terminal. From a script, a pipe or CI it stops with the err
 
 ## 🧝 The creature pages
 
-Name a creature and its page is printed instead, which suits a quick look or a pipe:
+Name a creature and Tinsel prints its page instead, which suits a quick look or a pipe:
 
 ```bash
 terminal-of-tinsel creature yule cat
@@ -289,7 +289,7 @@ terminal-of-tinsel packs new office-party
 
 This creates `~/.config/terminal-of-tinsel/packs/office-party/` (or your system's equivalent, or `$TERMINAL_OF_TINSEL_HOME/packs`) with an example creature to edit and a portrait to draw over. Every pack there loads automatically, and its creatures join the explorer, the quiz, Guess the Guest, the Showdown and everything else.
 
-Only `name`, `description` and `facts` are required, and everything else gets a default. A file that's broken, a creature that's incomplete or an id that's already taken is skipped with a warning, and never stops the show. Portraits must be printable ASCII. Community creatures stay out of the advent calendar, whose doors are hand-picked.
+Only `name`, `description` and `facts` are required, and everything else gets a default. A broken file, an incomplete creature or an id that's already taken is skipped with a warning, and never stops the show. Portraits must be printable ASCII. Community creatures stay out of the advent calendar, whose doors are hand-picked.
 
 ## 🤖 For scripts
 
