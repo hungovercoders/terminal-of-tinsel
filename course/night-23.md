@@ -91,7 +91,7 @@ clap_complete = { version = "=4.6.11", features = ["unstable-dynamic"] }
 
 In Cargo, `"4.6.7"` does not mean exactly 4.6.7. It means "4.6.7 or any later release that semantic versioning calls compatible", which is anything below 5.0.0. That is normally what you want, since bug fixes arrive without asking.
 
-`CompleteEnv` lives behind a feature called `unstable-dynamic`, and the name is a warning from its authors that this part of the crate may change in any release, even a patch release. The promise that makes `"4.6.11"` safe doesn't cover it. `"=4.6.11"` means that version and no other. An upgrade then only happens as a pull request from Dependabot, where the tests run and any change to the generated scripts shows up in the diff.
+`CompleteEnv` lives behind a feature called `unstable-dynamic`, and the name is a warning from its authors that this part of the crate may change in any release, even a patch release. The promise that makes `"4.6.11"` safe doesn't cover it. `"=4.6.11"` means that version and no other. An upgrade then happens only as a pull request from Dependabot, where the tests run and any change to the generated scripts shows up in the diff.
 
 ## The manual
 
@@ -199,7 +199,7 @@ After `cargo test --workspace --locked`, the job runs a smoke test, a shell scri
 
 ## 🎄 Festive fact
 
-Cargo's `rust-version` field does more than document. Edition 2024, which this project uses, makes dependency resolver 3 the default, and that resolver takes `rust-version` into account. When it chooses versions for `Cargo.lock`, it prefers releases of your dependencies that say they support your minimum Rust, and falls back to newer ones only when there is no such release.
+Cargo's `rust-version` field does more than document. Edition 2024, which this project uses, makes dependency resolver 3 the default, and that resolver reads `rust-version`. When it chooses versions for `Cargo.lock`, it prefers releases of your dependencies that say they support your minimum Rust, and falls back to newer ones only when there is no such release.
 
 ## 🕯️ Before morning
 

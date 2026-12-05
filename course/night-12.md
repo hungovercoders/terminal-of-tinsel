@@ -115,7 +115,7 @@ fn viewport(m: &Model, mut lines: Lines, offset: usize, height: usize) -> Lines 
 }
 ```
 
-The two early returns come first, so by the subtraction `lines.len() - height` the answer cannot be below zero. `usize` has no negative numbers. `drain` moves a range of items out of a vector without copying them.
+The two early returns come first, so the subtraction `lines.len() - height` cannot go below zero. `usize` has no negative numbers. `drain` moves a range of items out of a vector without copying them.
 
 The keys only change the number. Down adds one, `End` sets it to `usize::MAX / 2`, which is "further than any page", and then one function in [`src/explorer/model.rs`](../src/explorer/model.rs) pulls it back into range:
 

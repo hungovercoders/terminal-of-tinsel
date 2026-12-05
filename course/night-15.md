@@ -129,7 +129,7 @@ If `at` is the row being asked about, there is a flake. `h >> 8` shifts the bits
 pub fn mix(seed: u64, a: u64, b: u64) -> u64 {
 ```
 
-There is no `&mut self`. It keeps nothing, so the same inputs always give the same output. That property is useful in four ways:
+There is no `&mut self`. It keeps nothing, so the same inputs always give the same output. That is useful in four ways:
 
 - Drawing stays read-only, because `draw` takes `&self` and there is no list of flakes to move.
 - Resizing costs nothing. Drag the window wider and the new columns already have their flakes.

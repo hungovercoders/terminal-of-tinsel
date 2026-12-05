@@ -113,7 +113,7 @@ pub fn moon_age(d: Date) -> f64 {
 }
 ```
 
-Count the days since a known new moon, then take the remainder after dividing by the length of a lunar month. `rem_euclid` is used instead of `%` because it never returns a negative number, so dates before 2000 work too.
+Count the days since a known new moon, then take the remainder after dividing by the length of a lunar month. The code uses `rem_euclid`, not `%`, because it never returns a negative number, so dates before 2000 work too.
 
 This is an approximation and the doc comment says so. The real time between new moons varies by several hours either side of the average, because the moon's orbit is not a circle. Expect the answer to be right to within about a day, which is good enough to say "the Cold Moon is full tonight" (the Cold Moon being a traditional name for December's full moon) and not good enough to plan an eclipse. The test asks only for what the method can deliver, so the full moon of 24 December 2026 must be reported on the 23rd or the 24th.
 
@@ -201,7 +201,7 @@ Tonight's moon: Waxing Gibbous (94% lit)
 Next special night: Christmas Eve on 24 December (3 sleeps)
 ```
 
-The lines under the door come from `calendar::notes`, which gathers whatever is true of the date: a feast, a film anniversary, a full moon, the Yule Lads, the Twelve Days. The solstice note is hedged in the code as well as on screen, because the solstice usually falls on 21 or 22 December, depending on the year, and the table holds one fixed date. (Under the old Julian calendar the longest night had drifted to about 13 December, which is why St Lucy's night is also Lussi's long night.)
+The lines under the door come from `calendar::notes`, which gathers whatever is true of the date: a feast, a film anniversary, a full moon, the Yule Lads, the Twelve Days. The solstice note is hedged in the code as well as on screen, because the solstice usually falls on 21 or 22 December and the table holds one fixed date. (Under the old Julian calendar the longest night had drifted to about 13 December, which is why St Lucy's night is also Lussi's long night.)
 
 `render::ticket` draws `tonight`'s double bill as a cinema ticket, using the box from Night 9 with a double border and rows of `- - -` for the perforation. As everywhere, `calendar.rs` decides what is true of a date and `render.rs` only turns those values into lines.
 

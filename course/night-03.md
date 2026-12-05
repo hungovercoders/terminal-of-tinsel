@@ -83,7 +83,7 @@ Those three kinds of `self` are Rust's central idea at work. It has four rules.
 1. Every value has exactly one **owner**: a variable, a field, or a list it sits in.
 2. When the owner goes away (the variable goes out of scope at a closing brace), the value is cleaned up. There's no garbage collector, and you never free memory by hand.
 3. Assigning a value to another variable, or passing it to a function, **moves** it. The old name can't be used afterwards.
-4. If you want to let a function use a value without giving it away, you **borrow** it with `&`. Any number of readers may borrow at once (`&`), or exactly one writer (`&mut`), never both.
+4. To let a function use a value without giving it away, you **borrow** it with `&`. Any number of readers may borrow at once (`&`), or exactly one writer (`&mut`), never both.
 
 The compiler checks all four, and that is how Rust gets memory safety without a garbage collector. You pay for it with some arguments at compile time.
 
@@ -200,7 +200,7 @@ git commit -m "feat: three creatures and a list command"
 
 ## 🎄 Festive fact
 
-Rust's string types expose how text is stored. A `String` is UTF-8, so `"Grýla".len()` is 6, not 5, because `len` counts bytes and `ý` takes two. To count characters you write `"Grýla".chars().count()`. That's also why Rust won't let you write `name[0]` to get the first letter of a string, because the first byte isn't always a whole character. We'll need this on Night 7, when Grýla has to be found by people who can't type the accent, and on Night 9, when emoji turn out to be two columns wide.
+Rust's string types expose how text is stored. A `String` is UTF-8, so `"Grýla".len()` is 6, not 5, because `len` counts bytes and `ý` takes two. To count characters you write `"Grýla".chars().count()`. That's also why Rust won't let you write `name[0]` to get the first letter of a string: the first byte isn't always a whole character. We'll need this on Night 7, when Grýla has to be found by people who can't type the accent, and on Night 9, when emoji turn out to be two columns wide.
 
 ## 🕯️ Before morning
 

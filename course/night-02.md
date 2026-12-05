@@ -21,7 +21,7 @@ terminal-of-tinsel creature krampus
 terminal-of-tinsel random --json
 ```
 
-The first word after the program's name is a **subcommand**. Words after it are **arguments**, and words starting with `--` are **flags**. Reading those by hand from the raw list of words is tedious and error-prone, so nearly every Rust command-line program uses a crate called **clap** to do it.
+The first word after the program's name is a **subcommand**. Words after it are **arguments**, and words starting with `--` are **flags**. Reading those by hand from the raw list of words is dull and easy to get wrong, so nearly every Rust command-line program uses a crate called **clap**.
 
 ## Add clap
 
@@ -38,7 +38,7 @@ clap = { version = "4.6.7", features = ["derive", "wrap_help"] }
 
 A **crate** is a Rust library, published on [crates.io](https://crates.io). The version `4.6.7` means "4.6.7 or any newer 4.x", because Cargo trusts that releases with the same first number are compatible. `Cargo.lock` records the one it picked.
 
-**Features** are optional parts of a crate. `derive` is the part of clap that lets us describe the command line as a struct, and `wrap_help` makes the help text wrap to the width of the terminal. We use the same versions and features as the finished program all the way through, so its code and yours stay interchangeable.
+**Features** are optional parts of a crate. `derive` is the part of clap that lets us describe the command line as a struct, and `wrap_help` makes the help text wrap to the width of the terminal. We use the same versions and features as the finished program throughout, so its code and yours stay interchangeable.
 
 ## Describe the command line
 

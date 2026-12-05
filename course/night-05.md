@@ -52,7 +52,7 @@ cargo add serde_json@1.0.154
 
 ## The struct learns to read
 
-In `src/main.rs`, add `use serde::Deserialize;` under the clap import. Then delete everything from the `Creature` struct down to the end of the `creatures` function: the struct, its `impl` block and the hand-typed list. Three blocks go in their place. Here is the first, and the other two follow below:
+In `src/main.rs`, add `use serde::Deserialize;` under the clap import. Then delete everything from the `Creature` struct down to the end of the `creatures` function: the struct, its `impl` block and the hand-typed list. Three blocks go in their place. Here is the first, and the other two follow:
 
 ```rust
 /// A single creature and what we know about it.
@@ -110,7 +110,7 @@ This line configures the `Deserialize` derive.
 
 **`default`** tells serde to use the type's `Default` value when a field is missing from the JSON, instead of failing. That's why `Default` is in the derive list. Tonight every file has every field, but on Night 22 people will write their own creatures, and a creature three lines long should still load.
 
-As for the fields the struct *doesn't* have, serde ignores JSON fields it has no place for. So we can grow `Creature` a field at a time as we need them, which is how the next five nights go.
+As for the fields the struct *doesn't* have, serde ignores them. So we can grow `Creature` a field at a time as we need them, which is how the next five nights go.
 
 ## Compiling the files in
 

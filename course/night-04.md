@@ -14,7 +14,7 @@
 
 ## Why write our own?
 
-Rust's standard library has no stable way to make random numbers. Most programs add the `rand` crate. We won't, for two reasons. The first is that the generator we need is ten lines long, and writing it teaches integers, mutation and `Option` in one go. The second matters more. Later in the course the program shows a Fact of the Night that's the same for everybody all day. That only works if the numbers never change between releases, and the way to be certain is to own the code that makes them.
+Rust's standard library has no stable way to make random numbers. Most programs add the `rand` crate. We won't, for two reasons. First, the generator we need is ten lines long, and writing it teaches integers, mutation and `Option` in one go. The second matters more. Later in the course the program shows a Fact of the Night that's the same for everybody all day. That only works if the numbers never change between releases, and the way to be certain is to own the code that makes them.
 
 ## The generator
 

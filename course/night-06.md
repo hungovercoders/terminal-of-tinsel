@@ -336,7 +336,7 @@ fn random(vault: &Vault) {
 }
 ```
 
-The four `mod` lines are what make the other files part of the program, because a file in `src/` that no `mod` names is not compiled. `for (pack, creatures) in vault.by_pack()` unpacks each pair as it goes.
+The four `mod` lines make the other files part of the program, because a file in `src/` that no `mod` names is not compiled. `for (pack, creatures) in vault.by_pack()` unpacks each pair as it goes.
 
 ## Run it
 

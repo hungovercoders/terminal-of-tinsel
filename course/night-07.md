@@ -84,7 +84,7 @@ impl std::error::Error for TinselError {}
 pub type Result<T> = std::result::Result<T, TinselError>;
 ```
 
-**`Code`** is an enum of the things that can go wrong. A script can't be expected to read our prose, and we'd like to be free to reword it, so each failure gets a code that will never change. The finished program has eight, and we need three.
+**`Code`** is an enum of the things that can go wrong. We can't expect a script to read our prose, and we want to be free to reword it, so each failure gets a code that will never change. The finished program has eight, and we need three.
 
 **`TinselError`** carries a code, a message, and sometimes a hint about what to try.
 
@@ -176,7 +176,7 @@ Second, an **exact match** on any of those wins at once. `if let Some(c) = ...` 
 
 Third, a **partial match**, where every word of the query must appear in one of the creature's names. `any` and `all` are iterator methods that answer yes or no. Then a `match` on a slice sorts out what we found. `[one]` fits a list of exactly one item, `[]` an empty list, and a bare name such as `many` fits anything else.
 
-`suggest` is only reached when nothing matched. It scores every creature by the smallest edit distance from the query to any of its names, keeps those within three edits (more for a long query) and takes the nearest three.
+`suggest` runs only when nothing matched. It scores every creature by the smallest edit distance from the query to any of its names, keeps those within three edits (more for a long query) and takes the nearest three.
 
 The helpers go at the end of the file, outside the `impl`:
 
@@ -393,7 +393,7 @@ git commit -m "feat: find a creature by name, with errors and exit codes"
 
 ## 🎄 Festive fact
 
-The `?` operator arrived in Rust 1.13, in November 2016. Before that the same job was done by a macro, written `try!(expression)`, and old code is full of it. When the 2018 edition reserved `try` as a keyword for future use, the macro had to be called by its raw name, `r#try!`, which was a strong hint to stop using it.
+The `?` operator arrived in Rust 1.13, in November 2016. Before that a macro did the same job, written `try!(expression)`, and old code is full of it. When the 2018 edition reserved `try` as a keyword for future use, the macro had to be called by its raw name, `r#try!`, which was a strong hint to stop using it.
 
 ## 🕯️ Before morning
 

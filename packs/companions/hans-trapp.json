@@ -6,7 +6,7 @@
   "description": "The Alsatian bogeyman who comes with the Christkindel to frighten the naughty",
   "origin": "Folklore of Alsace and Lorraine",
   "debut": {"medium": "folklore", "title": "Alsatian Christmas tradition", "era": "legend built on a real knight of the late 1400s"},
-  "legend": "In Alsace the Christkindel, a figure in white bearing gifts, doesn't visit alone. Behind it comes Hans Trapp, a dark, frightening figure who growls at the children and threatens the naughty. His legend borrows the name of a real man, Hans von Trotha, a knight of the late 1400s who fought a bitter feud with the abbey of Wissembourg and was excommunicated for it. In the folk telling he became a greedy, godless brute who was finally struck down by heaven and now comes back each Christmas to scare children into being good.",
+  "legend": "In Alsace the Christkindel, a figure in white bearing gifts, doesn't visit alone. Behind it comes Hans Trapp, a dark, frightening figure who growls at the children and threatens the naughty. His legend borrows the name of a real man, Hans von Trotha, a knight of the late 1400s who feuded with the abbey of Wissembourg and was excommunicated for it. In the folk telling he became a greedy, godless brute who was finally struck down by heaven and now comes back each Christmas to scare children into being good.",
   "myths": [
     {"claim": "Hans Trapp is based on a real person.", "true": true, "explanation": "His name comes from Hans von Trotha, a knight who feuded with the abbey of Wissembourg in the late 1400s."},
     {"claim": "Hans Trapp brings the presents in Alsace.", "true": false, "explanation": "The Christkindel brings the gifts. Hans Trapp is the threat that comes with them."},

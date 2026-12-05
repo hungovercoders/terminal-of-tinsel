@@ -191,7 +191,7 @@ pub fn creature(p: &Painter, c: &Creature, pack_name: &str) -> String {
 }
 ```
 
-It has nothing new, only lines pushed onto a `Vec`, each wrapped and painted by the `Painter`. The difference from last night is the colours. The title and the portrait use the creature's `primary`, and the headings its `accent`. The portrait's lines are painted but never wrapped, because a drawing has to keep its shape.
+Nothing here is new, only lines pushed onto a `Vec`, each wrapped and painted by the `Painter`. The difference from last night is the colours. The title and the portrait use the creature's `primary`, and the headings its `accent`. The portrait's lines are painted but never wrapped, because a drawing has to keep its shape.
 
 The other pages should wear the creature's colours too. In `list`, change `p.bold(&name, SNOW)` to:
 
@@ -227,7 +227,7 @@ pub fn fact_card(p: &Painter, title: &str, c: &Creature, fact: &str, quip: &str)
 
 ## Speaking to machines
 
-A person wants a page and a script wants data, so `--json` gives every command a second output, the same information as JSON with no decoration.
+A person wants a page and a script wants data, so `--json` gives every command a second output: the same information as JSON, undecorated.
 
 In `src/cli.rs`, add a flag as the first field of `Cli`:
 
@@ -549,7 +549,7 @@ That's the last line you type from a lesson. You have a small, complete program:
 
 It's also a faithful miniature of the finished one. Your seven files have the same names, and most of your functions the same signatures, as [`src/cli.rs`](../src/cli.rs), [`src/creatures.rs`](../src/creatures.rs), [`src/error.rs`](../src/error.rs), [`src/host.rs`](../src/host.rs), [`src/render.rs`](../src/render.rs), [`src/rng.rs`](../src/rng.rs) and [`src/main.rs`](../src/main.rs). Open any of them beside yours. The finished `Creature` reads the fields we skipped (`debut`, `film`, `myths`, `quotes`, `stats`, `powers`, `weaknesses`, `legacy`), and its page has sections for them. One difference is deliberate. The finished page doesn't print the portrait, because its home is the full-screen explorer.
 
-**From tomorrow the lessons change.** The program becomes too big to type in an evening, so Nights 11 to 24 teach each idea with the key code quoted from the finished repository, the clone you made on Night 5, and point at the file for the rest. Keep your own project, as it's the best place to try things.
+**From tomorrow the lessons change.** The program becomes too big to type in an evening, so Nights 11 to 24 teach each idea with the key code quoted from the finished repository, the clone you made on Night 5, and point at the file for the rest. Keep your own project: it's the best place to try things.
 
 ## Try it
 
@@ -559,7 +559,7 @@ It's also a faithful miniature of the finished one. Your seven files have the sa
 
 ## 🎄 Festive fact
 
-When serde serialises a struct, the keys come out in the order the fields are declared, which is why `id` is first in `creature --json`. A `json!` object is different, as serde_json keeps it in a map sorted by key, so the welcome's keys come out alphabetically, `channel`, `greeting`, `host`, whatever order you wrote them in. (serde_json has an optional feature, `preserve_order`, that keeps insertion order instead.)
+When serde serialises a struct, the keys come out in the order the fields are declared, which is why `id` is first in `creature --json`. A `json!` object is different: serde_json keeps it in a map sorted by key, so the welcome's keys come out alphabetically (`channel`, `greeting`, `host`), whatever order you wrote them in. (serde_json has an optional feature, `preserve_order`, that keeps insertion order instead.)
 
 ## 🕯️ Before morning
 

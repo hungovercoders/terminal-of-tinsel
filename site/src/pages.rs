@@ -533,7 +533,7 @@ pub fn advent(vault: &Vault) -> Page {
         r##"<section class="prose">
   <p class="kicker">{channel} · 1 to 24 December</p>
   <h1>The Advent Calendar</h1>
-  <p>One guest behind each door. Open them here in any order you like; in your terminal the calendar keeps the days honestly, and a door stays shut until its night.</p>
+  <p>One guest behind each door. Open them here in any order you like. In your terminal the calendar keeps to the date, and a door stays shut until its night.</p>
   {command}
 </section>
 <ol class="doors">{doors}</ol>
@@ -563,7 +563,7 @@ pub fn privacy() -> Page {
   <p>Nothing of its own. There are no accounts, no forms, no cookies and no analytics or tracking scripts. The site is a set of static pages whose only script is its own <code>site.js</code>, which adds the copy buttons and opens tonight's advent door. Its <a href="{REPO}/blob/main/public/_headers">Content-Security-Policy</a> allows scripts and styles from this site alone and none inline.</p>
 
   <h2>Hosting</h2>
-  <p>The pages are served by <a href="https://www.cloudflare.com/">Cloudflare</a>. Like any host, Cloudflare processes your IP address and browser details to deliver each page, and it keeps aggregate traffic statistics (how many requests, from which countries, with which status codes). Per-request logging is switched off for this site, so no record of your individual visit is kept for the maintainers to read. Cloudflare's handling of that data is described in its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
+  <p>The pages are served by <a href="https://www.cloudflare.com/">Cloudflare</a>. Like any host, Cloudflare processes your IP address and browser details to deliver each page, and it keeps aggregate traffic statistics (how many requests, from which countries, with which status codes). Per-request logging is switched off for this site, so no record of your individual visit is kept for the maintainers to read. Cloudflare's <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a> says how it handles that data.</p>
 
   <h2>Other services the pages talk to</h2>
   <p>None. Links go to GitHub, which has its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">own privacy statement</a>, but nothing is loaded from it. Fonts are served from this site, not from a font service.</p>

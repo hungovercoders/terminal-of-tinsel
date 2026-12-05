@@ -42,7 +42,7 @@ pub struct QuizApp {
 }
 ```
 
-There are two structs because there are two lifetimes of interest. `QuizResult` is what matters after the screen has gone: the questions and what was chosen. Everything else in `QuizApp` (where the cursor is, how wide the terminal is) only matters while the screen is up. `answers` is a `Vec<Option<usize>>`, with `None` for a question not yet answered and `Some(2)` for one answered with the third option. The score is never stored. It is worked out from the answers each time, so it cannot disagree with them:
+There are two structs because some state outlives the screen. `QuizResult` is what matters after the screen has gone: the questions and what was chosen. Everything else in `QuizApp` (where the cursor is, how wide the terminal is) only matters while the screen is up. `answers` is a `Vec<Option<usize>>`, with `None` for a question not yet answered and `Some(2)` for one answered with the third option. The score is never stored. It is worked out from the answers each time, so it cannot disagree with them:
 
 ```rust
     pub fn score(&self) -> (usize, usize) {
@@ -139,7 +139,7 @@ fn pick_option(code: KeyCode, cursor: &mut usize, n: usize) -> Option<usize> {
 
 ## Drawing from the bottom up
 
-As in the explorer, the screen is a `Vec<Line>` built by a plain method, `lines()`, and only the last step touches the frame. `lines()` is long but flat: a title bar, then either the final score, or the prompt, the clue, the options and the verdict. The laying out is shared by both games:
+As in the explorer, the screen is a `Vec<Line>` built by a plain method, `lines()`, and only the last step touches the frame. `lines()` is long but flat: a title bar, then either the final score, or the prompt, the clue, the options and the verdict. Both games share the layout code:
 
 ```rust
 fn place(mut lines: Lines, width: usize, ink: Ink, frame: &mut Frame) {
@@ -158,7 +158,7 @@ fn place(mut lines: Lines, width: usize, ink: Ink, frame: &mut Frame) {
 }
 ```
 
-If there are more lines than rows, the title stays and lines are removed from directly below it. The explorer scrolls, but a game should not make you scroll to find the answer keys. So when the terminal is short, it is the top of the clue that gives way, and the choices, the verdict and the keys stay on screen. `drain(1..cut)` removes that range from the `Vec` in place.
+If there are more lines than rows, the title stays and lines are removed from directly below it. The explorer scrolls, but a game should not make you scroll to find the answer keys. So when the terminal is short, the top of the clue gives way, and the choices, the verdict and the keys stay on screen. `drain(1..cut)` removes that range from the `Vec` in place.
 
 ## Ranks
 
@@ -199,7 +199,7 @@ The `Quiz` variant in [`src/cli.rs`](../src/cli.rs) carries a `creature: Vec<Str
         print(&render::quiz_summary(&self.painter, &result));
 ```
 
-The order is deliberate. The questions are generated first, so an empty quiz is an error before any screen opens. `--json` is answered before `require_terminal`, so a script with no terminal still gets its data. The `Rng` that made the questions is then moved into the app, where it picks the quips, so one seed fixes the whole session. The summary is printed after `tui::run` returns, because by then the alternate screen from Night 11 has been closed and the game has vanished with it. Two printed lines are what remains in your scrollback.
+The order is deliberate. The questions are generated first, so an empty quiz is an error before any screen opens. `--json` is answered before `require_terminal`, so a script with no terminal still gets its data. The `Rng` that made the questions is then moved into the app, where it picks the quips, so one seed fixes the whole session. The summary is printed after `tui::run` returns, because by then the alternate screen from Night 11 has been closed and the game has vanished with it. Two printed lines remain in your scrollback.
 
 ## Plain mode, full screen
 

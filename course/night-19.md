@@ -74,9 +74,9 @@ pub fn fight<'a>(rng: &mut Rng, a: &'a Creature, b: &'a Creature) -> Bout<'a> {
 
 Shuffling `[0, 1, 2, 3]` and taking three gives three different contests in a random order, with no "have we had this one?" check.
 
-`.min(10)` is there because a `u8` holds up to 255 and nothing in the type says a stat stops at 10. The loader turns away a community creature with a stat over 10 (Night 22), but `fight` is a public function and does not lean on that. Without the cap, `255 + rng.die()` would overflow, which is a panic in a debug build and a small wrapped number in a release build. With it, the largest roll is 16.
+`.min(10)` is there because a `u8` holds up to 255 and nothing in the type says a stat stops at 10. The loader turns away a community creature with a stat over 10 (Night 22), but `fight` is a public function and does not rely on that. Without the cap, `255 + rng.die()` would overflow, which is a panic in a debug build and a small wrapped number in a release build. With it, the largest roll is 16.
 
-`roll` is a closure that borrows `rng` mutably, so it is declared `let mut`, because calling it changes something it captured. A tie is re-rolled up to five times. If the rolls still match, the better stat takes it, and if the stats match too, the round goes to the first creature. A loop that re-rolled "until different" would almost always stop, and "almost always" is a poor property for a loop. `u8::from(true)` is 1 and `u8::from(false)` is 0, so the long condition yields the winner's side directly.
+`roll` is a closure that borrows `rng` mutably, so it is declared `let mut`, because calling it changes something it captured. A tie is re-rolled up to five times. If the rolls still match, the better stat takes it, and if the stats match too, the round goes to the first creature. A loop that re-rolled "until different" would almost always stop, and "almost always" is a poor property for a loop. `u8::from(true)` is 1 and `u8::from(false)` is 0, so the long condition gives the winner's side directly.
 
 After three rounds:
 
@@ -169,7 +169,7 @@ fn fill(line: &str, a: &Creature, b: &Creature, w: &Creature, l: &Creature) -> S
         self.record(&Outcome::new(Kind::Mash, calendar::now()));
 ```
 
-The suspense is theatre, since the result was settled before the first line appeared. That also makes `--json` simple, because the same `Bout` is serialised and returned a few lines earlier, with no pauses to skip. `pause` sleeps only if `--fast` was not given and the output is a terminal. A script piping the output has no use for drama, and an end-to-end test, `piped_mash_is_plain_and_does_not_pause`, runs a showdown through a pipe and fails if it takes three seconds.
+The suspense is theatre, since the result was settled before the first line appeared. That also makes `--json` simple: the same `Bout` is serialised and returned a few lines earlier, with no pauses to skip. `pause` sleeps only if `--fast` was not given and the output is a terminal. A script piping the output has no use for drama, and an end-to-end test, `piped_mash_is_plain_and_does_not_pause`, runs a showdown through a pipe and fails if it takes three seconds.
 
 One detail in `Round`: the signature move is a field called `signature`, written to JSON as `"move"` with `#[serde(rename = "move")]`, because `move` is a Rust keyword.
 

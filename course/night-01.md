@@ -22,7 +22,7 @@ Over 24 nights we build Terminal of Tinsel: a program about the creatures of Chr
 
 ## Install Rust
 
-Rust is installed with **rustup**, a small tool that fetches the compiler and keeps it up to date. On macOS or Linux:
+You install Rust with **rustup**, a small tool that fetches the compiler and keeps it up to date. On macOS or Linux:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -157,7 +157,7 @@ The commit message follows a convention called [Conventional Commits](https://ww
 - Change the message and run `cargo run -q` again.
 - Break something: delete the closing `"` and run it. Read the whole error. Rust's compiler errors name the file, the line and the column, draw an arrow at the spot and often suggest the fix. They're long because they're trying to help.
 - Print two things: `println!("{} sleeps until {}", 24, "Christmas");`. Each `{}` is filled by the next argument. If you give it too few, the program won't compile, which is the macro doing its checking.
-- Run `cargo run` twice in a row. The second time there's no "Compiling" line, because nothing changed and so nothing was rebuilt.
+- Run `cargo run` twice in a row. The second time there's no "Compiling" line, because nothing changed, so nothing was rebuilt.
 
 ## 🎄 Festive fact
 
