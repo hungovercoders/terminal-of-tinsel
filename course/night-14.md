@@ -119,7 +119,7 @@ pub fn fold(ch: char) -> char {
 }
 ```
 
-The doc comment states the design, which is one character in and exactly one out. The search depends on that promise.
+The doc comment states the design: one character in and exactly one out. The search depends on that promise.
 
 ## Finding the needle
 
@@ -181,7 +181,7 @@ fn fields(c: &Creature) -> Vec<(&'static str, String)> {
 }
 ```
 
-There is no scoring. A creature whose name matches is reported as a name match, even if a fact mentions the word as well. Between creatures, the results stay in the order of the gallery. A few lines of Rust that call `search` on the built-in vault and print each hit's creature, field and snippet give this for three queries:
+There is no scoring. A creature whose name matches is reported as a name match, even if a fact mentions the word as well. Between creatures, the results stay in the order of the gallery. Here are three queries, run by a few lines of Rust that call `search` on the built-in vault and print each hit's creature, field and snippet:
 
 ```
 == porridge

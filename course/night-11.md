@@ -131,7 +131,7 @@ fn event_loop(terminal: &mut DefaultTerminal, app: &mut impl App) -> io::Result<
 
 Each time round, the loop does three things:
 
-1. It measures and draws. The app is told the terminal's size, then asked to draw. `terminal.draw` hands the closure a `Frame`, and the app paints the *entire* screen onto it, every time. This is called immediate mode, in which there are no widgets that live between frames and need updating, only a function from the state to a picture. ratatui keeps the previous frame and sends the terminal only the cells that changed.
+1. It measures and draws. The app is told the terminal's size, then asked to draw. `terminal.draw` hands the closure a `Frame`, and the app paints the *entire* screen onto it, every time. This is called immediate mode: there are no widgets that live between frames and need updating, only a function from the state to a picture. ratatui keeps the previous frame and sends the terminal only the cells that changed.
 
 2. It waits. `event::read()` blocks until something happens. A still screen (`tick_every()` is `None`) goes straight to it and sleeps there, using no processor at all. An animated screen first calls `event::poll` with the time left until its next tick, which returns `true` if an event arrived in that time and `false` if the time ran out.
 
@@ -162,7 +162,7 @@ impl App for Model<'_> {
 }
 ```
 
-Each method passes straight through to the model, except `draw`, which goes to a separate `view` module. The model knows nothing about the trait or the terminal. The only code that needs a real terminal is `run` and `event_loop` above, and that is what lets everything else be tested.
+Each method passes straight through to the model, except `draw`, which goes to a separate `view` module. The model knows nothing about the trait or the terminal. The only code that needs a real terminal is `run` and `event_loop` above, so everything else can be tested.
 
 ## When there is no terminal
 

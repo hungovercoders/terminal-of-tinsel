@@ -74,7 +74,7 @@ First it gathers the terms to hide:
         .collect();
 ```
 
-`strip_prefix` returns an `Option<&str>`, and an `Option` can be chained onto an iterator, where it yields one item or none. So "The Yule Cat" contributes itself and "Yule Cat". `fold` is the accent folding from Night 7. It lowercases and turns `ý` into `y`, always one character for one character, so a position in the folded text is the same position in the original. That is why the terms are `Vec<char>`, since a match found in the folded text is the same range in the real one.
+`strip_prefix` returns an `Option<&str>`, and an `Option` can be chained onto an iterator, where it yields one item or none. So "The Yule Cat" contributes itself and "Yule Cat". `fold` is the accent folding from Night 7. It lowercases and turns `ý` into `y`, always one character for one character, so a position in the folded text is the same position in the original. That is why the terms are `Vec<char>`: a match found in the folded text is the same range in the real one.
 
 Then each telling word of the name is added on its own (the `bool` marks these), because the facts say "the Mari" and "the Lads". Small words such as "the" and "of" are skipped, terms shorter than three characters are dropped, and the list is sorted longest first, so "Yule Cat" is hidden as one blank before "Cat" can leave "Yule ▒▒▒▒" behind.
 

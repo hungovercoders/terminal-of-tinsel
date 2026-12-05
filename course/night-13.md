@@ -78,7 +78,7 @@ pub enum Tab {
 }
 ```
 
-Not every creature has all seven. Most folklore never had a classic film, and tonight's guest has no quotations, because quotes must come from public-domain sources and nobody wrote Lussi's lines down. An empty section with a heading and nothing under it would be a poor page, so the tabs are worked out from the data:
+Not every creature has all seven. Most folklore never had a classic film, and tonight's guest has no quotations, because quotes must come from public-domain sources and nobody wrote Lussi's lines down. A heading with nothing under it would be a poor page, so the tabs are worked out from the data:
 
 ```rust
 /// The sections a creature has something to say in.
