@@ -89,7 +89,7 @@ pub fn load(dir: &Path) -> Result<Progress> {
 
 The `match` has three outcomes. If the file was read, it is parsed, and if it is not valid JSON the error says so with a way out. If the file is not there, that is a new player and no error, so the answer is an empty `Progress`. Anything else, such as no permission to read, is an error.
 
-Then comes the version check. Suppose a later release saves format 2 with a new map of trophies, and you open that file with today's program. It would load, because serde ignores the unknown field. Then you play one showdown, the program saves, and it writes the struct it knows, which has no trophies. Loading was harmless and saving destroyed data. Loading is the only place to stop that, so a newer file is an error and the file is left untouched. An older file with no `version` at all reads as 0, passes, and is stamped as 1.
+Then comes the version check. Suppose a later release saves format 2 with a new map of trophies, and you open that file with today's program. It would load, because serde ignores the unknown field. Then you play one showdown, the program saves, and it writes the struct it knows, which has no trophies. Loading was harmless and saving destroyed data. The only place to stop that is at load, so a newer file is an error and the file is left untouched. An older file with no `version` at all reads as 0, passes, and is stamped as 1.
 
 ## Saving, in two steps
 
