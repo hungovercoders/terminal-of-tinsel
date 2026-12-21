@@ -66,7 +66,8 @@ tests/cli.rs       End-to-end tests of the binary
 - Plain mode (`--no-color`, `NO_COLOR`) means no colour, no emoji and ASCII borders everywhere, the
   full-screen pages included: build emoji with `icon`, and add any new drawing character to
   `src/plain.rs`.
-- Never push a `v*` tag without the maintainer's go-ahead: it publishes a release.
+- Never date a section of CHANGELOG.md or push a `v*` tag without the maintainer's go-ahead: merging a
+  dated section publishes a release.
 - Keep dependencies few, and check what their default features pull in.
 - Return `Result<_, TinselError>` with a message a player can act on; don't panic on player input.
 - British English, no em dashes.
@@ -96,7 +97,7 @@ DUMP=1 cargo test dump_ -- --nocapture   # print sample explorer and game screen
   `every_command_runs` in `tests/cli.rs`.
 
 Before you add or edit a creature or a pack, read [CONTRIBUTING.md](CONTRIBUTING.md) for every creature field with a full example.
-Before you cut a release, read [CONTRIBUTING.md](CONTRIBUTING.md) "Releasing" for the git-cliff changelog and tagging steps.
+Before you cut a release, read [CONTRIBUTING.md](CONTRIBUTING.md) "Releasing" for the changelog steps and the merge that tags and publishes.
 Before you change the explorer or a game screen, read [docs/ui.md](docs/ui.md) for the files, the screen tests and plain mode.
 Before you change the website, read [docs/website.md](docs/website.md) for how it is built, tested and styled.
 For any task not covered above, read [`docs/README.md`](./docs/README.md) for the routing table for every doc in this repo.
