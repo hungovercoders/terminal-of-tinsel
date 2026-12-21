@@ -26,9 +26,10 @@ concurrency:
 
 jobs:
   # Tag the newest dated section of CHANGELOG.md, if no tag has it yet,
-  # then start the release on that tag. The commit tagged is the one that
-  # dated the section on main, not this push's, which may be a later merge
-  # whose changes sit under Unreleased. A push that only added lines under
+  # then start the release on that tag. On a push the commit tagged is the
+  # one that dated the section on main, not this push's, which may be a
+  # later merge whose changes sit under Unreleased. A run by hand tags the
+  # commit it runs on. A push that only added lines under
   # Unreleased finds the tag there already and stops. Pushed with
   # GITHUB_TOKEN, the tag starts no run of its own; workflow_dispatch is
   # the one event that token may start.
@@ -51,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Only whether it is set is read here. release.yml pushes the
           # Homebrew formula with it, after the GitHub release is public.
-          HAS_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN != '' }}
+          HAS_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN != '' }}
         run: |
           version="$(sh scripts/notes.sh --latest)"
           if [ -z "$version" ]; then
@@ -102,7 +103,7 @@ jobs:
             exit 0
           fi
           if [ "$HAS_TAP_TOKEN" != true ]; then
-            echo "::error::the HOMEBREW_TAP_TOKEN secret is not set, so the release could not publish its Homebrew formula; add it, then run this workflow by hand on main"
+            echo "::error::the HOMEBREW_TAP_GITHUB_TOKEN secret is not set, or this repository is not allowed to read it, so the release could not publish its Homebrew formula; add it, then run this workflow by hand on main"
             exit 1
           fi
           # Refuse an undated section, empty notes, or a version lower than
@@ -115,8 +116,15 @@ jobs:
             echo "::error::CHANGELOG.md dates $version but Cargo.toml says $crate"
             exit 1
           fi
-          # The commit on main that dated the section.
-          commit="$(sh scripts/notes.sh --dated-at "$version")"
+          # On a push: the commit on main that dated the section. By hand:
+          # the commit this run is on, because the release runs release.yml
+          # as the tagged commit has it, and a hand run is how a release
+          # that needed a fix to the pipeline goes out.
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            commit="$GITHUB_SHA"
+          else
+            commit="$(sh scripts/notes.sh --dated-at "$version")"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag -a "$tag" -m "Terminal of Tinsel $version" "$commit"

@@ -332,7 +332,7 @@ The website generator lives in `site/`: `cargo run -p tinsel-site -- --out dist`
 
 The man pages and completion scripts in `man/` and `completions/` are generated from the command tree and committed, because cargo-dist copies files into the archives but can't generate them. `cargo test` fails if they're stale, and `UPDATE_SHELLDOCS=1 cargo test shell_docs` rewrites them. Do that after changing a command or a flag, and when the version changes.
 
-Releases are built by [cargo-dist](https://opensource.axo.dev/cargo-dist/) for macOS, Linux and Windows on Intel and ARM. Merging a pull request that dates a section of CHANGELOG.md tags that version and runs `.github/workflows/release.yml`, which builds the archives and installers, creates the GitHub release and pushes a formula to `hungovercoders/homebrew-tap`. That last step needs a `HOMEBREW_TAP_TOKEN` secret with write access to the tap. Run `dist plan` to preview a release.
+Releases are built by [cargo-dist](https://opensource.axo.dev/cargo-dist/) for macOS, Linux and Windows on Intel and ARM. Merging a pull request that dates a section of CHANGELOG.md tags that version and runs `.github/workflows/release.yml`, which builds the archives and installers, creates the GitHub release and pushes a formula to `hungovercoders/homebrew-tap`. That last step needs a `HOMEBREW_TAP_GITHUB_TOKEN` secret with write access to the tap. Run `dist plan` to preview a release.
 
 ## 🎓 Night School
 
