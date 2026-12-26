@@ -44,7 +44,7 @@ jobs:
         run: |
           echo "::error::tag-release.yml tags a release from main; run it on main"
           exit 1
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # main's history, to find the commit to tag, and the tags
       - name: Tag the release and start it
