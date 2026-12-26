@@ -8,7 +8,7 @@
   "debut": {"medium": "folklore", "title": "Scandinavian farm tradition", "era": "a household spirit for centuries, a Christmas figure from the 1800s"},
   "legend": "Every good farm in Scandinavia had a tomte, or nisse: a little old man, no taller than a child, with a long grey beard and a red cap. He looked after the animals and kept the farm prosperous, as long as he was treated with respect. On Christmas Eve the family left out a bowl of porridge for him with a knob of butter on top. Forget the butter and there'd be trouble: in one well-known tale, a nisse who found no butter killed the farm's best cow, then found the butter hidden at the bottom of the bowl and was sorry. In the 1800s poems and paintings turned him into the jultomte, Sweden's Christmas gift-bringer.",
   "myths": [
-    {"claim": "The tomte is a kind of Santa's elf.", "true": false, "explanation": "He's an old household and farm spirit. His Christmas gift-giving role only grew up in the 1800s."},
+    {"claim": "The tomte is a kind of Santa's elf.", "true": false, "explanation": "He's an old household and farm spirit. He only began bringing Christmas presents in the 1800s."},
     {"claim": "You should leave porridge out for the tomte on Christmas Eve.", "true": true, "explanation": "A bowl of rice porridge with butter is his traditional thank-you for a year of work."},
     {"claim": "A tomte will happily take any insult.", "true": false, "explanation": "He's quick to take offence, and an offended tomte plays tricks or brings bad luck to the farm."}
   ],

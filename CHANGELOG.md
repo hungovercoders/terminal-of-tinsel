@@ -2,19 +2,7 @@
 
 ## [Unreleased]
 
-### Changed
-
-- **Every portrait is redrawn** in the style of Terminal of Terror's: bold pictures stamped out of the
-  letter `x`, in place of the thin line drawings.
-
-### For contributors
-
-- A workflow that builds the website and deploys it to Cloudflare, at terminaloftinsel.com, on every
-  push to `main`.
-- The website is dressed for Christmas: fairy lights, heavier snow, a gold-foil title, the recording
-  in a television set, gift-wrapped cards, advent doors in red and green and a snowy treeline.
-
-## [0.2.0] - 2026-11-20
+## [0.2.0] - 2026-12-21
 
 The Midwinter Special goes interactive: an explorer, three games, a stocking to fill, community packs
 and eight new guests.
@@ -37,20 +25,20 @@ and eight new guests.
 - **The Christmas Cracker Quiz.** `quiz [creature]` asks multiple-choice questions built from the creature
   data (`-n` sets how many), explains every answer and ends with a rank from Stocking Filler to Star of
   the Tree.
-- **Guess the Guest.** `guess` hides a portrait behind a frosted window: `space` clears more frost and
+- **Guess the Guest.** `guess` hides a portrait behind a frosted window, where `space` clears more frost and
   brings clues, at the cost of points (`-n` sets the rounds).
 - **The Snowball Showdown.** `mash [creature] [creature]` stages three rounds between two creatures,
-  decided by their stats and a die; `--fast` skips the pauses.
+  decided by their stats and a die. `--fast` skips the pauses.
 - All three games take `--json`, and `TERMINAL_OF_TINSEL_SEED` now fixes every random choice. A seed that
   isn't a whole number is ignored with a warning.
 - **The Stocking.** Three correct answers about a creature, in the quiz or Guess the Guest, put it in
-  your stocking. `stocking` shows what you've caught, 17 badges and your records; `stocking reset` (`-y`
-  to skip the question) starts again. The games and the explorer record what was seen and won.
+  your stocking. `stocking` shows what you've caught, 17 badges and your records, and `stocking reset`
+  (`-y` to skip the question) starts again. The games and the explorer record what was seen and won.
 - Progress is saved as `stocking.json` in your config directory, or in `TERMINAL_OF_TINSEL_HOME` if set.
-  A broken save file never stops a game: it warns and carries on.
+  A broken save file gets a warning and the game carries on.
 - A `store` error code when saved progress can't be read or written.
 - **Tonight's double bill.** `tonight` prints a cinema ticket for the night's two features, the same all
-  day and different tomorrow; `--shuffle` deals another, `--date` looks ahead. In advent, the guest
+  day and different tomorrow. `--shuffle` deals another and `--date` looks ahead. In advent, the guest
   behind the night's door tops the bill.
 - `countdown` shows tonight's moon and the next special night: the nearer of the next feast of the
   season and the next film anniversary. `countdown --json` gains `moon` and `nextSpecialNight`.
@@ -74,6 +62,34 @@ and eight new guests.
 - Auntie Aerial has sign-off lines, and a special greeting on Christmas Eve and Christmas Day.
 - **Auntie Aerial's Night School**, in `course/`: 24 lessons that teach Rust by building Terminal of
   Tinsel from an empty folder, one for each night of advent. The website renders them.
+- Links to the website now show a share card on social sites and in chat apps.
+
+### Changed
+
+- `--pack` accepts any pack that's loaded, and an unknown one gets a "did you mean" and the list to
+  choose from.
+- "Did you mean" now offers up to three names, nearest first, and matches ids as well as names.
+- `--no-color` and `NO_COLOR` apply inside the explorer too: the terminal's own colours, no emoji and
+  ASCII borders.
+- **The website is redesigned**: titles hand-lettered in Mountains of Christmas, with Fraunces, Inter
+  and JetBrains Mono in place of the old typefaces, a
+  two-column opening with the recording beside the title, install instructions as tabs, and calmer
+  cards, tables and lessons.
+- **Every portrait is redrawn** in the style of Terminal of Terror's: bold pictures stamped out of the
+  letter `x`, in place of the thin line drawings.
+- Five of those portraits are drawn again to read more clearly: the Wild Hunt, the Yule Lads, Lussi, the
+  Ghost of Christmas Past and the Ghost of Christmas Yet to Come.
+
+### Fixed
+
+- The website's own address, and each folder's, showed the 404 page. The builder now writes the
+  rewrites that serve `index.html` there.
+- The website's home page appears much sooner, because its recording is now a video a third of the size, behind a
+  still.
+- The top of the website's home page no longer says its name twice, the menu marks the current page with
+  a rule and stays on one row on a phone, and the recording no longer flashes play controls before it starts.
+- On the website, the host's name under the closing line was too faint to read, and code blocks that scroll
+  sideways could not be reached from the keyboard.
 
 ### For contributors
 
@@ -89,14 +105,13 @@ and eight new guests.
   shows the first of them.
 - The demos are recorded with a small recorder of our own (`docs/demos/record.cjs` and
   `pty_record.py`) in place of VHS, so that emoji are drawn two cells wide.
-
-### Changed
-
-- `--pack` accepts any pack that's loaded, and an unknown one gets a "did you mean" and the list to
-  choose from.
-- "Did you mean" now offers up to three names, nearest first, and matches ids as well as names.
-- `--no-color` and `NO_COLOR` apply inside the explorer too: the terminal's own colours, no emoji and
-  ASCII borders.
+- A workflow that builds the website and deploys it to Cloudflare, at terminaloftinsel.com, on every
+  push to `main`.
+- Every pull request gets a preview of the website on Cloudflare, with its address in a comment.
+- slopstopper now checks the website too (the `ui` profile): accessibility, SEO, broken links, smoke and
+  navigation tests, Core Web Vitals, a security scan and the privacy page.
+- The website is dressed for Christmas: fairy lights, heavier snow, a gold-foil title, the recording
+  in a television set, gift-wrapped cards, advent doors in red and green and a snowy treeline.
 
 ## [0.1.0] - not published
 
