@@ -16,7 +16,7 @@
 
 Rust's standard library can measure time (`std::time::Instant`, `SystemTime`) but it has no calendar. For that the program uses the **jiff** crate, and mostly one type from it, `jiff::civil::Date`: a year, a month and a day, with no time of day and no time zone.
 
-"Is it Christmas?" is a question about a date. With a full timestamp, an hour's difference between two time zones could give two answers. So [`src/calendar.rs`](../src/calendar.rs) touches the clock in two small functions, `today()` and `now()`, and everything else takes a `Date`. `today()` is one line, `jiff::Zoned::now().date()`, which takes the moment and the zone and keeps only the day. Here is the function that decides which date a command is about:
+"Is it Christmas?" is a question about a date. With a full timestamp, an hour's difference between two time zones could give two answers. So [`src/calendar.rs`](../src/calendar.rs) touches the clock in two small functions, `today()` and `now()`, and everything else takes a `Date`. `today()` is one line, `jiff::ZonedDateTime::now().date()`, which takes the moment and the zone and keeps only the day. Here is the function that decides which date a command is about:
 
 ```rust
 /// Parses `--date YYYY-MM-DD`, or returns today when it's absent.

@@ -9,12 +9,12 @@ use crate::rng::Rng;
 
 /// Today's date in the local time zone.
 pub fn today() -> Date {
-    jiff::Zoned::now().date()
+    jiff::ZonedDateTime::now().date()
 }
 
 /// The date and time now, in the local time zone.
 pub fn now() -> jiff::civil::DateTime {
-    jiff::Zoned::now().datetime()
+    jiff::ZonedDateTime::now().datetime()
 }
 
 /// Parses `--date YYYY-MM-DD`, or returns today when it's absent.
