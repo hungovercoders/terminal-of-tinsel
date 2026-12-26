@@ -208,12 +208,12 @@ Badge emoji will be checked against the two-column rule before they land.
 | [x] | `.editorconfig`, `.gitattributes` | add, with Rust in place of Go | done (P7) |
 | [x] | `.github/dependabot.yml`: gomod, npm, github-actions | cargo and github-actions | done (P7) |
 | [x] | `cliff.toml` and the git-cliff release step | the same | done (P7) |
-| [ ] | VHS tapes, a render script and a theme; hero, quiz, guess and mash GIFs; list, random, countdown, tonight and crypt stills | the tapes, the render script and the theme are in `docs/demos/` (P7); the GIFs and stills are not recorded yet, because that needs ttyd 1.7.7 or newer | P7, recording to do |
+| [x] | VHS tapes, a render script and a theme; hero, quiz, guess and mash GIFs; list, random, countdown, tonight and crypt stills | tapes in VHS's language in `docs/demos/`, played by the repository's own recorder in place of VHS; the GIFs and stills are in `docs/assets/`, with the advent calendar and the stocking in place of the crypt | done (P7) |
 | [x] | `docs/README.md` routing table, `docs/ui.md` | the same | done (P7) |
-| [ ] | README: programme table, keys, games, badges, rituals, roster by pack, command reference | grow with each phase | P1 to P7 |
-| [ ] | slopstopper: `.slopstopper.yml` (profile `ui`), `Taskfile.ss.yml`, `ss-*.yml`, `.githooks/pre-push`, the `slopstopper-cli` pin, two Claude skills | the same installer: profile `library` in P7, switched to `ui` when the website lands | P7, P8 |
-| [ ] | `package.json`, `.markdownlint.json`, `.zap/`, `public/_headers`, `wrangler.jsonc` | website tooling, with the website | P8 |
-| [x] | website: a Go generator, a page per monster, the course, Cloudflare Workers Builds | a Rust generator in `site/`, a page per creature, the course; not deployed yet: see [website-plan.md](website-plan.md) | P8 |
+| [x] | README: programme table, keys, games, badges, rituals, roster by pack, command reference | the same | done (P1 to P7) |
+| [x] | slopstopper: `.slopstopper.yml` (profile `ui`), `Taskfile.ss.yml`, `ss-*.yml`, `.githooks/pre-push`, the `slopstopper-cli` pin, two Claude skills | the same installer, with profile `library` in P7 and `ui` since the website went live | P7, P8 |
+| [x] | `package.json`, `.markdownlint.json`, `.zap/`, `public/_headers`, `wrangler.jsonc` | the same | done (P8) |
+| [x] | website: a Go generator, a page per monster, the course, Cloudflare Workers Builds | a Rust generator in `site/`, a page per creature, the course, deployed from GitHub Actions to terminaloftinsel.com; see [website-plan.md](website-plan.md) | P8 |
 | [x] | Count Cathode's Night School, 31 nights | Auntie Aerial's Night School in `course/`, 24 nights, one per advent door | stretch |
 | [x] | `TUTORIAL.md` pointing at the course | the same | stretch |
 | [x] | no equivalent | `docs/go-to-rust.md`, updated every phase | ongoing |

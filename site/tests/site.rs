@@ -62,6 +62,9 @@ fn there_is_a_page_for_everything() {
         "static/site.js",
         "static/themes.css",
         "static/fonts/fonts.css",
+        "static/og-image.png",
+        "static/hero.mp4",
+        "static/hero-poster.webp",
         "night-school/index.html",
         "assets/hero.gif",
     ] {
@@ -157,6 +160,12 @@ fn every_page_has_what_a_search_engine_and_a_screen_reader_need() {
             html.contains("<link rel=\"canonical\" href=\"https://"),
             "{name}"
         );
+        assert!(
+            html.contains(&format!(
+                "<meta property=\"og:image\" content=\"{BASE_URL}static/og-image.png\">"
+            )),
+            "{name}"
+        );
         let start = html.find("<title>").unwrap() + 7;
         let title = &html[start..html.find("</title>").unwrap()];
         assert!(
@@ -233,6 +242,22 @@ fn the_engraving_palette_outranks_a_creature_colours() {
     // themes.css loads after style.css, so a rule of equal weight would win.
     let css = fs::read_to_string(built("engraving").join("static/style.css")).unwrap();
     assert!(css.contains("body.engraving, .card.engraving {"));
+}
+
+#[test]
+fn every_folder_serves_its_index() {
+    // Without these the site's own address is a 404.
+    let rewrites = fs::read_to_string(built("rewrites").join("_redirects")).unwrap();
+    for line in [
+        "/ /index.html 200",
+        "/creatures/ /creatures/index.html 200",
+        "/night-school/ /night-school/index.html 200",
+    ] {
+        assert!(
+            rewrites.lines().any(|l| l == line),
+            "_redirects is missing {line:?}:\n{rewrites}"
+        );
+    }
 }
 
 #[test]

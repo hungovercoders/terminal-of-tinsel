@@ -12,7 +12,7 @@
 5. If the change shows in the README demos, re-record them (see "Recording the demos" in CONTRIBUTING.md).
 
 Colours come from `Ink` in `src/tui.rs` and each creature's `theme`. Plain mode (`--no-color`, `NO_COLOR`) means
-no colour, no emoji and ASCII borders: build an emoji with `icon`, so it disappears in plain mode, and add any
+no colour, no emoji and ASCII borders. Build an emoji with `icon`, so it disappears in plain mode, and add any
 new drawing character to `src/plain.rs`, which swaps them for ASCII once the screen is drawn. Avoid emoji
 that need a variation selector, because terminals disagree on their width and they break box alignment.
 
