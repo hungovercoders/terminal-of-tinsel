@@ -2,43 +2,7 @@
 
 ## [Unreleased]
 
-### Added
-
-- Links to the website now show a share card on social sites and in chat apps.
-
-### Fixed
-
-- The website's own address, and each folder's, showed the 404 page. The builder now writes the
-  rewrites that serve `index.html` there.
-- The website's home page appears much sooner, because its recording is now a video a third of the size, behind a
-  still.
-- The top of the website's home page no longer says its name twice, the menu marks the current page with
-  a rule and stays on one row on a phone, and the recording no longer flashes play controls before it starts.
-- On the website, the host's name under the closing line was too faint to read, and code blocks that scroll
-  sideways could not be reached from the keyboard.
-
-### Changed
-
-- **The website is redesigned**: titles hand-lettered in Mountains of Christmas, with Fraunces, Inter
-  and JetBrains Mono in place of the old typefaces, a
-  two-column opening with the recording beside the title, install instructions as tabs, and calmer
-  cards, tables and lessons.
-- **Every portrait is redrawn** in the style of Terminal of Terror's: bold pictures stamped out of the
-  letter `x`, in place of the thin line drawings.
-- Five of those portraits are drawn again to read more clearly: the Wild Hunt, the Yule Lads, Lussi, the
-  Ghost of Christmas Past and the Ghost of Christmas Yet to Come.
-
-### For contributors
-
-- A workflow that builds the website and deploys it to Cloudflare, at terminaloftinsel.com, on every
-  push to `main`.
-- Every pull request gets a preview of the website on Cloudflare, with its address in a comment.
-- slopstopper now checks the website too (the `ui` profile): accessibility, SEO, broken links, smoke and
-  navigation tests, Core Web Vitals, a security scan and the privacy page.
-- The website is dressed for Christmas: fairy lights, heavier snow, a gold-foil title, the recording
-  in a television set, gift-wrapped cards, advent doors in red and green and a snowy treeline.
-
-## [0.2.0] - 2026-11-20
+## [0.2.0] - 2026-12-21
 
 The Midwinter Special goes interactive: an explorer, three games, a stocking to fill, community packs
 and eight new guests.
@@ -98,6 +62,34 @@ and eight new guests.
 - Auntie Aerial has sign-off lines, and a special greeting on Christmas Eve and Christmas Day.
 - **Auntie Aerial's Night School**, in `course/`: 24 lessons that teach Rust by building Terminal of
   Tinsel from an empty folder, one for each night of advent. The website renders them.
+- Links to the website now show a share card on social sites and in chat apps.
+
+### Changed
+
+- `--pack` accepts any pack that's loaded, and an unknown one gets a "did you mean" and the list to
+  choose from.
+- "Did you mean" now offers up to three names, nearest first, and matches ids as well as names.
+- `--no-color` and `NO_COLOR` apply inside the explorer too: the terminal's own colours, no emoji and
+  ASCII borders.
+- **The website is redesigned**: titles hand-lettered in Mountains of Christmas, with Fraunces, Inter
+  and JetBrains Mono in place of the old typefaces, a
+  two-column opening with the recording beside the title, install instructions as tabs, and calmer
+  cards, tables and lessons.
+- **Every portrait is redrawn** in the style of Terminal of Terror's: bold pictures stamped out of the
+  letter `x`, in place of the thin line drawings.
+- Five of those portraits are drawn again to read more clearly: the Wild Hunt, the Yule Lads, Lussi, the
+  Ghost of Christmas Past and the Ghost of Christmas Yet to Come.
+
+### Fixed
+
+- The website's own address, and each folder's, showed the 404 page. The builder now writes the
+  rewrites that serve `index.html` there.
+- The website's home page appears much sooner, because its recording is now a video a third of the size, behind a
+  still.
+- The top of the website's home page no longer says its name twice, the menu marks the current page with
+  a rule and stays on one row on a phone, and the recording no longer flashes play controls before it starts.
+- On the website, the host's name under the closing line was too faint to read, and code blocks that scroll
+  sideways could not be reached from the keyboard.
 
 ### For contributors
 
@@ -113,14 +105,13 @@ and eight new guests.
   shows the first of them.
 - The demos are recorded with a small recorder of our own (`docs/demos/record.cjs` and
   `pty_record.py`) in place of VHS, so that emoji are drawn two cells wide.
-
-### Changed
-
-- `--pack` accepts any pack that's loaded, and an unknown one gets a "did you mean" and the list to
-  choose from.
-- "Did you mean" now offers up to three names, nearest first, and matches ids as well as names.
-- `--no-color` and `NO_COLOR` apply inside the explorer too: the terminal's own colours, no emoji and
-  ASCII borders.
+- A workflow that builds the website and deploys it to Cloudflare, at terminaloftinsel.com, on every
+  push to `main`.
+- Every pull request gets a preview of the website on Cloudflare, with its address in a comment.
+- slopstopper now checks the website too (the `ui` profile): accessibility, SEO, broken links, smoke and
+  navigation tests, Core Web Vitals, a security scan and the privacy page.
+- The website is dressed for Christmas: fairy lights, heavier snow, a gold-foil title, the recording
+  in a television set, gift-wrapped cards, advent doors in red and green and a snowy treeline.
 
 ## [0.1.0] - not published
 

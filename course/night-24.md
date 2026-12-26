@@ -72,7 +72,7 @@ include = ["man/", "completions/"]
 # ...
 # A custom Homebrew tap to publish the formula to (the same tap as Terminal of Terror)
 tap = "hungovercoders/homebrew-tap"
-# Publish jobs to run in CI (needs the HOMEBREW_TAP_TOKEN secret)
+# Publish jobs to run in CI (needs the HOMEBREW_TAP_GITHUB_TOKEN secret)
 publish-jobs = ["homebrew"]
 ```
 
