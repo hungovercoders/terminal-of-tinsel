@@ -37,9 +37,15 @@ updates:
   # edited by hand) and the ss-*.yml workflows (copied in by slopstopper's
   # installer). Take those bumps by upgrading the tool that wrote the file,
   # and drop that file's changes from the dependabot PR.
+  #
+  # dtolnay/rust-toolchain is left alone: its tag is the Rust version, and
+  # the one pinned in ci.yml is the minimum the crate supports
+  # (rust-version in Cargo.toml), not a version to keep current.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "dtolnay/rust-toolchain"
     commit-message:
       prefix: "chore"
